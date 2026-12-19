@@ -2,7 +2,7 @@
 
 Path of Exile 2 build guides made for Mads, with numbers from Path of Building (PoE2) run headless.
 
-Website: https://kongjarl.github.io/poe2-builder/
+Website: https://kongjarl.github.io/PoE2-Builder/
 
 Open the pages on claude.ai:
 - Infernal Army guide: https://claude.ai/artifact/1XkQY5WKMeHxWA3udFfNTP (source: `infernal-army/out/`)
