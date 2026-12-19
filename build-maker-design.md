@@ -27,7 +27,7 @@ Mads wants more than the one Infernal Army guide. Mads says what a build should 
 1. Mads writes a request in the project, e.g. "tanky bosser, max two buttons, cheap start, no minions".
 2. If something that changes the result is missing (budget, league start or not, classes to avoid), I ask once, otherwise I state my assumptions.
 3. **Candidates page** (one artifact per request): 2-3 builds side by side, each with class/ascendancy, main skill, buttons pressed, mapping DPS and boss DPS at a set level and gear tier, life/ES/res, a cost tier, how it plays, and why it fits the request. All numbers come from PoB. The page has a short chart comparing them.
-4. Mads picks one (or asks for a mix). I make the **full guide**: stages from Act 1 to endgame, passive tree, gem links, pixel gear, roadmap, gear stat weights, damage by stage, 1.0 changes, alternatives, PoB codes, and Play overview, exactly like Infernal Army.
+4. Mads picks one (or asks for a mix). I make the **full guide**: stages from Act 1 to endgame, passive tree, gem links, gear with real game art, roadmap, gear stat weights, damage by stage, 1.0 changes, alternatives, PoB codes, and Play overview, exactly like Infernal Army. Stage tab names say where you are in the game (act or level, e.g. "Act 1 boss", "Acts 2-3", "Early maps"), never a generic word like "Campaign" repeated.
 5. The build is added to the **library page**: a card per build (name, class, play style tags, DPS/defence at endgame, link to its guide and PoB code).
 
 ## Parts to build

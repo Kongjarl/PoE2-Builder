@@ -418,7 +418,7 @@ addEventListener('scroll',()=>{if(!tipPinned)tip.style.display='none'},{passive:
 document.addEventListener('keydown',e=>{if(e.key=='Escape')tipHide()});
 
 /* ---------- stage bar ---------- */
-$('stagebar').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}" aria-pressed="false"><b>0${i+1}</b><i>${n}</i></button>`).join('');
+$('stagebar').innerHTML=NAMES.map((n,i)=>`<button data-i="${i}" aria-pressed="false" title="${esc(LONG[i])}"><b>0${i+1}</b><i>${esc(n)}</i></button>`).join('');
 $('stagebar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStage(+b.dataset.i)});
 
 /* ---------- hero stats ---------- */
