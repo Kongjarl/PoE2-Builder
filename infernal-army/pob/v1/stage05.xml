@@ -1,0 +1,516 @@
+<?xml version='1.0' encoding='utf-8'?>
+<PathOfBuilding2>
+  <Build targetVersion="0_1" viewMode="TREE" level="90" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" characterLevelAutoMode="true"><Spectre id="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" /></Build>
+  <Notes>^xE8B86BINFERNAL ARMY - 1.0 ONE-BUTTON EDITION (for Mads)^7
+Based on Dia's Infernal Army v0.14. Recalculated in Path of Building 0.26.0 (PoE2 1.0 data), 14 Dec 2026.
+Changes vs v0.14 (only Skeletal Arsonist supports changed; tree, gear and config unchanged):
+- 03: Rapid Attacks I -&gt; Elemental Armament I.  04: Rapid Attacks II -&gt; Elemental Armament II.
+- 05: Minion Mastery -&gt; Elemental Penetration (+27% DPS).
+- 06/08: Fire Attunement, Feeding Frenzy II, Elemental Armament II, Elemental Penetration, Muster (+33% DPS without curse).
+- 06/08 also: 3 Arsonists swapped for 2 Vaal Guard spectres (idea from the alternatives check); 06 total +52% vs v0.14.
+- 07/09: Fire Attunement, Feeding Frenzy II, Elemental Penetration, Xoph's Pyre, Muster (+13%).
+Play: Flame Wall is the only button. Elemental Weakness on bosses is optional (+50% boss DPS).
+Try later (not modeled in PoB yet): reworked Umbilicus Immortalis belt - Undead minions cannot be killed.
+Avoid Covenant of K'Tash (stops ES recharge). Default loadout: 05.
+
+----- Original notes by Dia below -----
+^xE8B86BDIA'S INFERNAL ARMY v0.14^7
+PoE2 1.0  |  Witch / Infernalist  |  Campaign to level 96
+
+^xE8B86B01  |  HOW TO USE THIS BUILD^7
+^x88D9A0ALWAYS use the Build Loadouts dropdown at the top of PoB.^7
+- It changes Tree, Skills, Items and Configuration together. Do not change only the individual
+  Skill Set when progressing to another stage.
+- Skeletal Warriors are granted by the equipped Rattling Sceptre. In v0.14 the source links
+  use the exact name PoB exports: normal/magic = Rattling Sceptre; rare = title, base type.
+  If you mix item and skill sets, PoB may show an unsupported Warrior from the wrong sceptre.
+- Default loadout: 05 Early mapping. The campaign labels refer to ordinary allocated passive
+  points, not character level.
+- PoB 0.25.0 still models old Interlude rewards and 24 quest points. Use actual 1.0 in-game
+  passive points and Spirit; do not force the modeled count.
+  01 | Act 1 start | 6 points
+  02 | Campaign | 25 points
+  03 | Campaign | 50 points
+  04 | Campaign | 75 points
+  05 | Level 90 | Early mapping
+  06 | Level 96 | Endgame
+  07 | Level 96 | Premium
+- Optional Skill Sets 08 and 09 are boss tests; use them with the corresponding 06 and 07
+  Tree/Items/Config. Manual Elemental Weakness and Frost Bomb exposure proxy are assumed.
+
+^xE8B86B02  |  QUEST REWARDS^7
+^x90C5E8Act 2^7
+- Ancient Vows - Valley of the Titans: choose Kabala Clan Relic (+1 Charm Slot; 30% increased
+  Charm Charges gained). Both relics are collected; the Medallion choice can be switched.
+^x90C5E8Act 3^7
+- A Slithering Dead - The Venom Crypts / Servi: choose Venom Draught of Stone (25% increased Stun
+  Threshold). Confirm before consuming.
+^x90C5E8Act 4^7
+- Tribal Medicine - Whakapanu Island / Kaimana: choose Kaom's Lesson (30% increased Global Armour,
+  Evasion and Energy Shield).
+- Halls of the Dead - Tawhoa: Lightning Tattoo (+5% Lightning Resistance).
+- Halls of the Dead - Tasalio: Cold Tattoo (+5% Cold Resistance).
+- Halls of the Dead - Ngamahu: Fire Tattoo (+5% Fire Resistance).
+- Goddess of Justice - Abandoned Prison / Solitary Confinement: choose 30% increased Life Recovery
+  from Flasks. Can be switched at the shrine.
+- Act 1, 5 and 6: no additional pick-one campaign stat reward identified as of 12 Dec 2026.
+  Collect all fixed Life, Mana, resistance and passive point rewards. Check /passives.
+
+^xE8B86B03  |  SPIRIT CHECKLIST - DO NOT SKIP^7
+- Act 1 - The King in the Mists, Freythorn: Gembloom Skull (+30 Spirit).
+- Act 3 - Ignagduk, the Bog Witch, Azak Bog: Gemrot Skull (+30 Spirit).
+- Act 5 - The Blighted, Heart of the Blight, Blighted Crypt: Gemcrust Skull (+40 Spirit). Replaces
+  the old Interlude reward.
+^x88D9A0Total: +100 campaign Spirit. Consume each reward item.^7
+- Uhtred's Boon near Ruins of Kingsmarch reportedly grants +10 additional Spirit; verify in game.
+  Not included in the modeled minion counts.
+
+^xE8B86B04  |  CAMPAIGN LOADOUTS^7
+^x90C5E801 - Act 1 start / 6 points^7
+- Rattling Sceptre gives two free Skeletal Warriors. Use Unearth early; switch to Skeletal
+  Arsonist at character level 6 / tier 3 Uncut Skill Gem.
+- Arsonist: Fire Attunement + Rapid Attacks I when available. Model: two Arsonists at base 100
+  Spirit and gem level 3. Adjust to actual Spirit.
+^x90C5E802 - Campaign / 25 points^7
+- After King in the Mists: gain +30 Spirit and cut Raging Spirits at tier 4 / level 10+. SRS
+  reserves 30 Spirit; Fire Attunement + Prolonged Duration I.
+- Flame Wall is the sole regular active button: Fortress I + Rapid Casting I. Fortress I is a tier
+  1 support; use it as soon as available.
+- Example: three Arsonists with modest Spirit gear. If SRS crowds out an Arsonist, disable SRS or
+  use only for bosses until more Spirit.
+^x90C5E803 - Campaign / 50 points^7
+- Arsonist: Fire Attunement + Rapid Attacks I + Feeding Frenzy I when a Lesser Jeweller's Orb and
+  the relevant supports are available.
+- SRS stays at two supports; Flame Wall: Fortress I + Rapid Casting I. If Int is too low, keep
+  Fortress and drop Rapid Casting first.
+- After Vassal of K'Tash: Frost Bomb + Living Bomb; add Firestorm only once character level 41
+  AND an Uncut Skill Gem 11 are available. Until then use Meat Shield if a third socket is open.
+- Elemental Weakness: SELF CAST on bosses and difficult fights; Efficiency I + Prolonged Duration II.
+- Collect +30 Spirit from Ignagduk. Example: six Arsonists. Remove Feeding Frenzy if minions die
+  too often.
+^x90C5E804 - Campaign / 75 points^7
+- Arsonist: three supports; upgrade to Rapid Attacks II when available. SRS: two supports.
+  Example: six Arsonists + one Cleric.
+- Flame Wall: Fortress I. Add Rapid Casting I if you have enough Intelligence (the saved v0.9
+  example has only 2 spare Int, not enough for both).
+- Skeletal Cleric is mandatory from level 52 / Uncut Skill Gem 13: reserve Spirit for one.
+  Meat Shield II + Rapid Casting II (lower tiers until available; check attributes).
+  Reduce Arsonist count first if needed. Cleric heals and revives skeletons automatically.
+- Keep Magus setup from 03. Upgrade curse to Efficiency II at level 45+ when available.
+- Use available ascendancy points if not yet at six. Prioritise life, ES, resists and movement
+  speed. Complete all optional Spirit rewards and skill points.
+^x90C5E8Socket progression^7
+- Two support slots normally. Lesser Jeweller's Orb -&gt; 3; Greater -&gt; 4; Perfect -&gt; 5. First Lesser
+  goes to Arsonist; no Perfect, unique or expensive gems expected in campaign.
+
+^xE8B86B05  |  MAPPING AND ENDGAME^7
+^x90C5E805 - Level 90 / Early mapping^7
+- Arsonist: four supports (Greater Orb; remove Minion Mastery until available). SRS: three
+  supports (Lesser Orb). Example gems level 19, no quality required.
+- Two modest rare Sapphires. Sceptre +2 minion levels / Spirit; helm +1; amulet +1 / Spirit.
+  Aim for an affordable 55% ally damage roll and 8% ally attack speed; prioritise Spirit/levels.
+  Optional Bones of Ullr; use rare boots and fewer minions otherwise.
+- Example: 13 Arsonists + one Cleric. Cleric: Meat Shield II + Rapid Casting II.
+  Flame Wall: Rapid Casting II + Fortress I.
+^x90C5E806 - Level 96 / Endgame^7
+- 119 ordinary passive points in PoB; minion AoE/protection and Dependable Ward for ES recharge.
+  Arsonist: five standard supports; SRS: four. Cleric: add Last Gasp (Lesser Orb); target 20% quality.
+- Two rare jewels, level 20/20 gems, Bones of Ullr, Prism Guardian, high-Spirit rare chest, +3
+  sceptre, +2 helm and +2 amulet.
+- Rattling target: 55% Spirit, +3 minion levels, 90% ally damage, 14% ally attack speed,
+  20–31 added ally attack fire damage, 38% minion life. Example: 17 Arsonists. Optional boss Skill Set 08: self-cast curse, Frost Bomb exposure proxy and four active SRS. No
+  Lineage gems needed.
+^x90C5E807 - Level 96 / Premium^7
+- Same 119 points; Voices with four Sinister sockets, four max-roll rare Sapphires, +3 Skeletal
+  Arsonist Prism of Belief.
+- +4 sceptre, +3 amulet, corrupted level 21 Arsonist/SRS, one Xoph's Pyre; SRS five supports.
+  Aspirational Rattling: 65% Spirit, +4 minion levels, 119% ally damage, 16% ally attack speed,
+  29–45 added ally attack fire damage and 50% minion life. Example: 18 Arsonists.
+  Cleric: add Minion Mastery if a fourth socket is affordable (Greater Orb). Optional boss Skill Set 09.
+- Premium gear is aspirational, not required for league start.
+
+^xE8B86B06  |  GEAR AND GAMEPLAY PRIORITIES^7
+- Minion gem levels and Spirit first, then ES, resistance caps and charms. Minion Life is useful
+  for survival and DPS uptime, but is not a primary damage stat for our automatic attacks.
+- Explosive Demise is a manual command that scales with the detonated minion's maximum Life. Our
+  low-click build does not rely on it; no command spam.
+- Bones of Ullr: 20-30% increased reservation efficiency for Undead minion skills, max 15% move
+  speed. Prism Guardian: +50 Spirit and resistance/buff efficiency.
+- Enfolding Dawn: optional +100 Spirit / 10-20% all elemental resistances in 1.0; lower defence.
+  Do not assume old +100 Spirit Alpha's Howl; reworked to +60 and werewolf skill.
+^x90C5E8Free frontline minions^7
+- Use available sceptre support slots only: item skill levels 1-9 = 2, 10-14 = 3, 15-19 = 4, level
+  20 = 5. Level 20 requires a high item-level sceptre or Perfect Flux.
+- 01 Warriors: Last Gasp + Elemental Army. 02: Meat Shield I + Last Gasp. 03/04: add Maim. 05-07:
+  Meat Shield II, Last Gasp, Maim, Hulking Minions, Culling Strike II.
+- 1.0 Blind II was renamed Blinding Potency and no longer applies Blind on hit. Blind I is now
+  Surprise Attack (only blinds full-life enemies). Neither is part of our standard setup.
+- Infernal Hound: 2 slots before character level 36 (Meat Shield I, Last Gasp); 3 at 36 (add
+  Elemental Army); 4 at 64 (upgrade Meat Shield II, add Hulking Minions); 5 at 90 (Minion Mastery).
+  Defensive/life supports; no extra buttons or guaranteed cull/maim assumed in DPS.
+- Sceptre skill slots depend on item-granted skill level, not character level; since 0.5.0
+  Jeweller's Orbs can add sockets to item-granted skills. Use available sockets only.
+- If actual reservation differs, remove Hulking Minions first. If a Warrior appears without
+  supports, select the correct complete Build Loadout.
+^x90C5E8Demon Magus and manual boss curse (03-07)^7
+- Ascendancy order: Infernal Hound first, then Vassal of K'Tash. Both skills automatically gain
+  2 slots initially, 3 at character level 36, 4 at 64, and 5 at 90. No Jeweller's Orbs needed.
+- Magus: Frost Bomb + Living Bomb from unlock. Add Firestorm at character level 41 AND when
+  Uncut Skill Gem 11 is available; before then use Meat Shield if there is a third socket.
+  At level 64 add Meat Shield II; at 90 add Last Gasp. These defensive supports are provisional
+  and may reduce Magus's own damage; test actual AI and uptime before optimizing further.
+- Frost Bomb: priority for automatic elemental exposure and Cold Infusions. Living Bomb: fire
+  explosions/Fire Infusions. Firestorm: consumes infusions for extra damage. Keep Frost Bomb
+  sufficiently levelled for enemy-level exposure cap. Use highest usable levels within mana/Int.
+- If mana drains too fast, remove Firestorm first; reduce other spell levels only when their
+  mechanics still work. Do NOT socket Elemental Weakness in Magus (repeated casts drain player mana).
+- Elemental Weakness is SELF CAST for bosses and difficult fights only: Efficiency I + Prolonged
+  Duration II (tier 3); upgrade to Efficiency II at level 45+. Add Heightened Curse (now tier 5
+  in 1.0) in endgame when a third support socket is available. Optional later Rapid Casting II
+  and Fire Mastery if useful and affordable; prioritize the main minion links.
+- Keep Elemental Weakness level high enough for the enemy-level cap; check Int/Str requirements.
+  Curse and Frost Bomb are disabled in normal PoB calculation sets, not instructions to remove
+  these gems in game. Enable the boss test skill set for conditional debuff estimates.
+- PoB 0.25.0 does not model Demon Magus. All his gems are listed together in a DISABLED reference
+  group in Skills (not a real PoB meta gem). Socket them into Magus in game, not as self-casts.
+  Only boss sets 08/09 have a separate enabled Frost Bomb exposure proxy; no Potent Exposure
+  is assumed, as it was not verified to support Magus. Magus damage, AI, infusions and mana usage
+  are not numerically verified. Actual exposure uptime and support effects may differ.
+^x90C5E8Defensive upgrades^7
+- Rare Enlightened Robe with +50 Spirit, % ES and flat ES; rare armour/ES shield, gloves and
+  helmet, flat ES on amulet. Use hybrid chest until acquired.
+- Greater Iron Runes: two in body, one each in helm/gloves/shield; Greater Body Rune in Bones of
+  Ullr. Charms: Thawing, Staunching, then Grounding.
+- Instil Dependable Ward (Ire, Fear, Envy) for mapping; Spiral into Depression (Envy, Despair,
+  Suffering) at 96.
+- Level 96 tree includes three-node Dependable Ward branch (24% faster start of ES recharge).
+  Illustrative gear, not mandatory or guaranteed prices.
+
+^xE8B86B07  |  DAMAGE ASSUMPTIONS AND VERSION HISTORY^7
+- PoB 0.25.0 still has older support data. Prior tested numbers are comparisons, not verified
+  exact PoE2 1.0 DPS. Actual Spirit/minion count, gem tiers and requirements may differ.
+- 1.0 Feeding Frenzy II: 35% more damage, 30% more damage taken. Rapid Attacks II: 20% increased
+  attack speed. Muster counts reviving Undead, not SRS or Hound.
+- Mapping DPS excludes temporary SRS; optional boss sets include four active SRS, self-cast curse
+  and a conditional Frost Bomb exposure proxy. No Magus DPS assumed.
+- v0.7: ES defence pass, 75% elemental/chaos resistance in sample gear, Dependable Ward branch at
+  96; minor modeled DPS tradeoff.
+- v0.8: matched Skeletal Warrior source identifiers; supports for sceptre Warriors and Infernal
+  Hound. Attribute travel changes at 25 pts and early mapping.
+- v0.9: quest reward choices and Act 5 Spirit location; identical prior numeric results.
+- v0.10: clearer Notes, full loadout instructions, Fortress I for leveling. No changes to trees,
+  equipment, configs or main minion supports. All nine calculated sets verified against v0.9 (identical output).
+- v0.11: offensive Rattling sceptres in 05–07; matching Arsonist counts in boss sets.
+  Campaign, passive trees, defenses and active skills remain unchanged.
+- Warriors remain valuable as an extra reviving Undead type for Muster, and provide utility.
+  Stoic is a defensive alternative; Omen lost DPS at matching rolls in the 0.25.0 audit.
+- Multishot II is optional for campaign clear; not adopted for bosses without overlap evidence.
+- Elemental Penetration (1.0) is a priority experiment instead of Minion Mastery, but
+  absent from PoB 0.25.0. Do not import the obsolete Fire Penetration gems as replacements.
+- v0.12: self-cast Elemental Weakness links and documented Magus setup from loadout 03.
+  Tree, gear, configuration and primary minion links unchanged. Static checks only; the
+  headless engine was not available for a fresh numeric audit. Previous DPS figures belong to v0.11.
+- v0.13: Magus socket progression visible in Skills; mandatory Cleric from level 52 (04);
+  six Arsonists in 04 instead of seven. Cleric support/quality upgrades, Warrior Maim replaces
+  obsolete Blind II, separate unsupported Magus group and boss exposure proxy (no Potent Exposure).
+  Main DPS links, gear, passive trees and configs unchanged. Static checks only: headless engine
+  unavailable. Previous DPS figures cannot be claimed for v0.13.
+- On the v0.11 campaign baseline, 04 had 14 free Spirit. One Cleric costs about 21 base Spirit,
+  so replace one Arsonist and use remaining Spirit as shown in game. Counts are examples.
+- v0.14: fixed Warrior item-granted skill source IDs after comparing the user's actual GUI export.
+  Normal/magic sceptres use base names, rare sceptres retain title and base name. Normalized
+  Warrior/Hound, Efficiency I/II, Living Bomb and Firestorm gem IDs from the exported build.
+  No intentional changes to stats, skill links, DPS counts, trees or configs. GUI re-import pending.
+- Demon Magus spells cost player mana and do not trigger our SRS; Hellhound remains first.
+
+^xE8B86B08  |  SOURCES^7
+  https://pathofexile.gg/campaign/
+  https://poe2db.tw/Quest_Items
+  https://poe2db.tw/Fortress_I
+  https://poe2db.tw/Demon_Magus
+  https://poe2db.tw/Elemental_Weakness
+  https://poe2db.tw/Frost_Bomb
+  https://poe2db.tw/Living_Bomb
+  https://poe2db.tw/Firestorm
+  https://poe2db.tw/Skeletal_Cleric
+  https://www.poe2wiki.net/wiki/Gem_socket
+  https://poecaddy.com/patch-notes/changes/skill/blind
+  https://allthings.how/path-of-exile-2-permanent-quest-bonuses/
+  https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases
+Quest data and Fortress I checked 12 Dec 2026; user-facing rewards are not necessarily modeled by
+PoB 0.25.0.
+</Notes>
+  <Tree activeSpec="1">
+    <Spec title="05 | Level 90 | Early mapping" treeVersion="1_0" classId="1" ascendClassId="1" classInternalId="1" ascendancyInternalId="Witch1" secondaryAscendClassId="0" nodes="95,229,517,752,1433,1447,1755,1928,2254,3215,3443,3823,3894,4061,4140,4725,4739,5777,7793,8357,8737,8854,8983,9065,9642,10192,10320,10742,11048,11672,11679,13174,14033,14548,14666,15358,15782,15885,17501,17754,18348,18845,19006,22314,22393,22783,22821,23382,23880,26614,27491,28458,28544,29123,29148,29432,30720,30979,31238,33240,33612,34058,34493,34531,34840,36286,36507,37594,38856,38972,39037,39461,39470,40200,40783,41130,41905,41965,41991,44098,44344,44495,44733,44951,46275,46358,46644,47155,47420,48030,48552,48565,49357,49593,50104,50423,51184,53675,54036,54453,54632,54814,54964,55180,56284,56935,56956,57710,58651,59093,59376,59498,59541,60230,61026,61042,61842,62436,63545,64653,65328" masteryEffects="">
+      <Sockets>
+        <Socket nodeId="28544" itemId="6" />
+        <Socket nodeId="29123" itemId="7" />
+      </Sockets>
+      <Overrides>
+        <AttributeOverride strNodes="1433,4140,11672,29148,50104,56935,59376,61042" dexNodes="39037,44733,15782" intNodes="11679,15885,23382,30979,31238,34058,34840,38856,40783,44344,44495,46358,48552,49357,50423,57710,59093" />
+      </Overrides>
+    </Spec>
+    </Tree>
+  <Items activeItemSet="1" weaponSet="1" showStatDifferences="true">
+    <Item id="1">
+Rarity: RARE
+Dia Flameguard
+Vaal Crest Shield
+Quality: 20
+Sockets: S
+Rune: Greater Iron Rune
+Implicits: 0
+80% increased Armour and Energy Shield
++70 to maximum Life
++30% to Fire Resistance
++30% to Cold Resistance
++20% to Lightning Resistance
++80 to Armour
++24 to maximum Energy Shield
+</Item>
+    <Item id="2">
+Rarity: RARE
+Dia Ruby
+Ruby Ring
+Quality: 0
+Implicits: 1
++25% to Fire Resistance
++65 to maximum Life
++25 to Intelligence
++25 to Strength
++25% to Lightning Resistance
+</Item>
+    <Item id="3">
+Rarity: MAGIC
+Grand Life Flask
+Quality: 0
+Implicits: 0
+Life Flasks gain 0.1 charges per Second
+</Item>
+    <Item id="4">
+Rarity: MAGIC
+Grand Mana Flask
+Quality: 0
+Implicits: 0
+Mana Flasks gain 0.1 charges per Second
+</Item>
+    <Item id="5">
+Rarity: UNIQUE
+Bones of Ullr
+Lattice Sandals
+Quality: 20
+Sockets: S
+Rune: Greater Body Rune
+Implicits: 0
+55% increased Energy Shield
++35 to maximum Life
++35 to maximum Mana
+25% increased Reservation Efficiency of Skills which create Undead Minions
+15% increased Movement Speed
+</Item>
+    <Item id="6">
+Rarity: RARE
+Dia Mapping Sapphire 1
+Sapphire
+Quality: 0
+Implicits: 0
+Minions deal 12% increased Damage
+Minions have 3% increased Attack and Cast Speed
+15% increased maximum Energy Shield
+</Item>
+    <Item id="7">
+Rarity: RARE
+Dia Mapping Sapphire 2
+Sapphire
+Quality: 0
+Implicits: 0
+Minions deal 12% increased Damage
+Minions have 3% increased Attack and Cast Speed
+15% increased maximum Energy Shield
+</Item>
+    <Item id="8">
+Rarity: RARE
+Dia Mapping Firecaller
+Rattling Sceptre
+Quality: 20
+Implicits: 1
+Grants Skill: Level 20 Skeletal Warrior Minion
+38% increased Spirit
++2 to Level of all Minion Skills
+Minions have 38% increased maximum Life
+Allies in your Presence deal 55% increased Damage
+Allies in your Presence have 8% increased Attack Speed</Item>
+    <Item id="9">
+Rarity: RARE
+Dia Mapping Crown
+Saintly Crown
+Quality: 20
+Sockets: S
+Rune: Greater Iron Rune
+Implicits: 0
+60% increased Armour and Energy Shield
++65 to maximum Life
++1 to Level of all Minion Skills
++30% to Lightning Resistance
++20 to Intelligence
++80 to Armour
++24 to maximum Energy Shield
+</Item>
+    <Item id="10">
+Rarity: RARE
+Dia Mapping Soul
+Bloodstone Amulet
+Quality: 0
+Implicits: 2
+{enchant}Allocates Dependable Ward
++35 to maximum Life
++30 to Spirit
++1 to Level of all Minion Skills
++60 to maximum Life
++25 to Intelligence
++25% to Lightning Resistance
++45 to maximum Energy Shield
+</Item>
+    <Item id="11">
+Rarity: RARE
+Dia Cuffs
+Ancient Cuffs
+Quality: 20
+Sockets: S
+Rune: Greater Iron Rune
+Implicits: 0
+60% increased Armour and Energy Shield
++65 to maximum Life
++25 to Strength
++35% to Cold Resistance
++30% to Chaos Resistance
++65 to Armour
++20 to maximum Energy Shield
+</Item>
+    <Item id="12">
+Rarity: RARE
+Dia Sapphire
+Sapphire Ring
+Quality: 0
+Implicits: 1
++25% to Cold Resistance
++65 to maximum Life
++25 to Intelligence
++35% to Fire Resistance
++25% to Chaos Resistance
+</Item>
+    <ItemSet id="1" title="05 | Level 90 | Early mapping" weaponSet="1">
+      <Slot name="Weapon 1" itemId="8" active="false" itemPbURL="" />
+      <Slot name="Weapon 2" itemId="1" active="false" itemPbURL="" />
+      <Slot name="Helmet" itemId="9" active="false" itemPbURL="" />
+      <Slot name="Body Armour" itemId="13" active="false" itemPbURL="" />
+      <Slot name="Gloves" itemId="11" active="false" itemPbURL="" />
+      <Slot name="Boots" itemId="5" active="false" itemPbURL="" />
+      <Slot name="Amulet" itemId="10" active="false" itemPbURL="" />
+      <Slot name="Belt" itemId="16" active="false" itemPbURL="" />
+      <Slot name="Ring 1" itemId="2" active="false" itemPbURL="" />
+      <Slot name="Ring 2" itemId="12" active="false" itemPbURL="" />
+      <Slot name="Flask 1" itemId="3" active="false" itemPbURL="" />
+      <Slot name="Flask 2" itemId="4" active="false" itemPbURL="" />
+      <Slot name="Charm 1" itemId="14" active="false" itemPbURL="" />
+      <Slot name="Charm 2" itemId="15" />
+    </ItemSet>
+    <Item id="13">
+Rarity: RARE
+Dia Spirit Mantle
+Enlightened Robe
+Quality: 20
+Sockets: S S
+Rune: Greater Iron Rune
+Rune: Greater Iron Rune
+Implicits: 0
++50 to Spirit
+90% increased Energy Shield
++55 to maximum Energy Shield
++25% to Fire Resistance
++25% to Cold Resistance
++25% to Lightning Resistance
+</Item>
+    <Item id="14">
+Rarity: NORMAL
+Thawing Charm
+Quality: 0
+Implicits: 1
+Used when you become Frozen
+</Item>
+    <Item id="15">
+Rarity: NORMAL
+Staunching Charm
+Quality: 0
+Implicits: 1
+Used when you start Bleeding
+</Item>
+    <Item id="16">
+Rarity: RARE
+Dia Cord
+Rawhide Belt
+Quality: 0
+Implicits: 2
+25% increased Life Recovery from Flasks
+Has 2 Charm Slots
++70 to maximum Life
++25% to Fire Resistance
++25% to Cold Resistance
++20% to Chaos Resistance
+</Item>
+    </Items>
+  <Skills activeSkillSet="1" defaultGemLevel="characterLevel" defaultGemQuality="0" sortGemsByDPS="true" showSupportGemTypes="ALL" sortGemsByDPSField="CombinedDPS">
+    <SkillSet id="1" title="05 | Level 90 | Early mapping">
+      <Skill enabled="true" includeInFullDPS="true" groupCount="13" label="13 Arsonists | adjust to actual Spirit" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+        <Gem nameSpec="Skeletal Arsonist" skillId="SummonSkeletalArsonistsPlayer" gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" variantId="SkeletalArsonist" level="19" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Fire Attunement" skillId="SupportAddedFireDamagePlayer" gemId="Metadata/Items/Gems/SkillGemAddedFireDamageSupport" variantId="AddedFireDamageSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Feeding Frenzy II" skillId="SupportFeedingFrenzyPlayerTwo" gemId="Metadata/Items/Gems/SkillGemFeedingFrenzySupportTwo" variantId="FeedingFrenzySupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Rapid Attacks II" skillId="SupportRapidAttacksPlayerTwo" gemId="Metadata/Items/Gems/SkillGemRapidAttacksSupportTwo" variantId="RapidAttacksSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Elemental Penetration" skillId="SupportElementalPenetrationPlayer" gemId="Metadata/Items/Gems/SkillGemElementalPenetrationSupport" variantId="ElementalPenetrationSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /></Skill>
+      <Skill enabled="true" includeInFullDPS="false" groupCount="4" label="SRS | excluded from mapping DPS; Flame Wall" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+        <Gem nameSpec="Raging Spirits" skillId="RagingSpiritsPlayer" gemId="Metadata/Items/Gem/SkillGemRagingSpirits" variantId="RagingSpirits" level="19" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Fire Attunement" skillId="SupportAddedFireDamagePlayer" gemId="Metadata/Items/Gems/SupportGemFireInfusion" variantId="AddedFireDamageSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Prolonged Duration II" skillId="ProlongedDurationSupportPlayerTwo" gemId="Metadata/Items/Gems/SupportGemPersistenceTwo" variantId="ProlongedDurationSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Rapid Attacks II" skillId="SupportRapidAttacksPlayerTwo" gemId="Metadata/Items/Gems/SupportGemMartialTempoTwo" variantId="RapidAttacksSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+      </Skill>
+      <Skill enabled="true" includeInFullDPS="false" groupCount="1" label="1 Skeletal Cleric | permanent healer / reviver" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+        <Gem nameSpec="Skeletal Cleric" skillId="SummonSkeletalClericsPlayer" gemId="Metadata/Items/Gems/SkillGemSkeletalCleric" variantId="SkeletalCleric" level="19" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Meat Shield II" skillId="SupportMeatShieldPlayerTwo" gemId="Metadata/Items/Gems/SupportGemMeatShieldTwo" variantId="MeatShieldSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+      <Gem nameSpec="Rapid Casting II" skillId="SupportRapidCastingPlayerTwo" gemId="Metadata/Items/Gems/SupportGemArcaneTempoTwo" variantId="RapidCastingSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        </Skill>
+      <Skill enabled="true" includeInFullDPS="false" groupCount="1" label="Flame Wall | one damage button" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+        <Gem nameSpec="Flame Wall" skillId="FlameWallPlayer" gemId="Metadata/Items/Gems/SkillGemFlameWall" variantId="FlameWall" level="12" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Rapid Casting II" skillId="SupportRapidCastingPlayerTwo" gemId="Metadata/Items/Gems/SupportGemArcaneTempoTwo" variantId="RapidCastingSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Fortress I" skillId="SupportWallFortressPlayer" gemId="Metadata/Items/Gems/SupportGemFortress" variantId="WallFortress" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+      </Skill>
+      <Skill enabled="false" includeInFullDPS="false" groupCount="1" label="Elemental Weakness | SELF CAST - bosses / hard fights" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+        <Gem nameSpec="Elemental Weakness" skillId="ElementalWeaknessPlayer" gemId="Metadata/Items/Gem/SkillGemElementalWeakness" variantId="ElementalWeakness" level="19" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Efficiency II" gemId="Metadata/Items/Gems/SupportGemInspirationTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" skillId="SupportEfficiencyPlayerTwo" variantId="EfficiencySupportTwo" /><Gem nameSpec="Prolonged Duration II" skillId="ProlongedDurationSupportPlayerTwo" gemId="Metadata/Items/Gems/SupportGemPersistenceTwo" variantId="ProlongedDurationSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        </Skill>
+      <Skill enabled="false" includeInFullDPS="false" groupCount="1" label="MAGUS | socket these gems in game (reference only)" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
+        <Gem nameSpec="Frost Bomb" skillId="FrostBombPlayer" gemId="Metadata/Items/Gems/SkillGemFrostBomb" variantId="FrostBomb" level="19" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Living Bomb" gemId="Metadata/Items/Gem/SkillGemLivingBombPlayer" level="19" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" skillId="LivingBombPlayer" variantId="LivingBombPlayer" /><Gem nameSpec="Firestorm" gemId="Metadata/Items/Gems/SkillGemFirestorm" level="19" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" skillId="FirestormPlayer" variantId="Firestorm" /><Gem nameSpec="Meat Shield II" skillId="SupportMeatShieldPlayerTwo" gemId="Metadata/Items/Gems/SupportGemMeatShieldTwo" variantId="MeatShieldSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+      <Gem nameSpec="Last Gasp" skillId="SupportLastGaspPlayer" gemId="Metadata/Items/Gem/SupportGemLastGasp" variantId="LastGaspSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        </Skill>
+      <Skill enabled="true" includeInFullDPS="false" groupCount="2" label="Sceptre Warriors (free frontline)" set1="true" set2="false" set3="false" mainActiveSkill="1" mainActiveSkillCalcs="1" source="Item:76:Dia Mapping Firecaller, Rattling Sceptre" slot="Weapon 1">
+        <Gem nameSpec="Skeletal Warrior" skillId="SummonSkeletalWarriorsPlayer" level="20" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" variantId="SkeletalWarrior" />
+        <Gem nameSpec="Meat Shield II" skillId="SupportMeatShieldPlayerTwo" gemId="Metadata/Items/Gems/SupportGemMeatShieldTwo" variantId="MeatShieldSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+      <Gem nameSpec="Last Gasp" skillId="SupportLastGaspPlayer" gemId="Metadata/Items/Gem/SupportGemLastGasp" variantId="LastGaspSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Maim" skillId="SupportMaimPlayer" gemId="Metadata/Items/Gems/SupportGemMaim" variantId="MaimSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+      <Gem nameSpec="Hulking Minions" skillId="SupportHulkingMinionsPlayer" gemId="Metadata/Items/Gem/SupportGemEnormity" variantId="HulkingMinionsSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Culling Strike II" skillId="SupportCullingStrikePlayerTwo" gemId="Metadata/Items/Gem/SupportGemCullingStrikeTwo" variantId="CullingStrikeSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+      </Skill>
+      <Skill enabled="true" includeInFullDPS="false" groupCount="1" label="Infernal Hound | free frontline" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1" source="Tree:17754">
+        <Gem nameSpec="Summon Infernal Hound" skillId="SummonInfernalHoundPlayer" level="20" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true" count="1" gemId="Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound" variantId="AscendancySummonInfernalHound" />
+        <Gem nameSpec="Meat Shield II" skillId="SupportMeatShieldPlayerTwo" gemId="Metadata/Items/Gems/SupportGemMeatShieldTwo" variantId="MeatShieldSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Last Gasp" skillId="SupportLastGaspPlayer" gemId="Metadata/Items/Gem/SupportGemLastGasp" variantId="LastGaspSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Hulking Minions" skillId="SupportHulkingMinionsPlayer" gemId="Metadata/Items/Gem/SupportGemEnormity" variantId="HulkingMinionsSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Elemental Army" skillId="SupportElementalArmyPlayer" gemId="Metadata/Items/Gems/SupportGemElementalArmy" variantId="ElementalArmySupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+        <Gem nameSpec="Minion Mastery" skillId="SupportMinionMasteryPlayer" gemId="Metadata/Items/Gems/SupportGemMinionMastery" variantId="MinionMasterySupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
+      </Skill>
+    </SkillSet>
+    </Skills>
+  <Config activeConfigSet="1">
+    <ConfigSet id="1" title="05 | Level 90 | Early mapping">
+      <Input name="enemyIsBoss" string="Pinnacle" />
+      <Input name="resistancePenalty" number="-60" />
+    </ConfigSet>
+    </Config>
+</PathOfBuilding2>

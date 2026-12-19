@@ -1,0 +1,23 @@
+# PoE2 build maker
+
+Path of Exile 2 build guides made for Mads, with numbers from Path of Building (PoE2) run headless.
+
+Open the pages:
+- Infernal Army guide: https://claude.ai/artifact/1XkQY5WKMeHxWA3udFfNTP (source: `infernal-army/out/`)
+- Build library: https://claude.ai/artifact/VQ6gi2zuMWxPT2i8keucyP (source: `library/out/`)
+- Budget endgame candidates: https://claude.ai/artifact/UXwFF1TiiZJQVCTUPSYGe3 (source: `requests/2026-12-15-budget-endgame/out/`)
+
+Path of Building codes are in each build's `pob/` folder (`.pob.txt` to paste into PoB's Import, `.xml` for the raw build).
+Each `out/` folder also works locally: run `python3 -m http.server` inside it and open http://localhost:8000.
+
+Game art (passive tree, items, gems, ascendancy portraits) is from Path of Exile 2 by Grinding Gear Games.
+
+## Folders
+- _template/: guide, candidates and library page templates
+- tools/: setup_pob.sh, pob_run.py (PoB headless numbers), assemble.py (template + data -> publishable folder), tests (pytest from /tmp)
+- infernal-army/: Infernal Army data for the template (stages.js, build.js, tree.json, pob/). Artifact 044b1018-2717-4e54-a383-56c0a1d95e3e
+- infernal-army-v1.0/: untouched snapshot from before the build maker
+- library/: lib.js. Artifact e5f97e11-9cf4-47c5-8028-5a95b5068d42
+- requests/<date>-<slug>/: candidate comparisons
+- build-maker-design.md, build-maker-plan.md
+- tools/game_art.py: real PoE2 art (PoB 0.26 tree sheets, item/gem icons from github.com/FURYER/poe2-icons, ascendancy portraits). Run `python3 -I game_art.py guide <data_dir>` or `cards <data_dir> cands.js CANDS` before assemble.py; it writes <data_dir>/art/ + art.js.

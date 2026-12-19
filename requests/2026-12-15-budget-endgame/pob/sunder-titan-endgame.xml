@@ -1,0 +1,1727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build ascendClassName="Titan" characterLevelAutoMode="false" className="Warrior" level="96" mainSocketGroup="1" targetVersion="0_1" viewMode="TREE">
+		<PlayerStat stat="AverageDamage" value="88678.192023549"/>
+		<PlayerStat stat="AverageBurstDamage" value="88678.192023549"/>
+		<PlayerStat stat="Speed" value="0.84599677592692"/>
+		<PlayerStat stat="PreEffectiveCritChance" value="5"/>
+		<PlayerStat stat="CritChance" value="5"/>
+		<PlayerStat stat="CritMultiplier" value="3.01"/>
+		<PlayerStat stat="HitChance" value="100"/>
+		<PlayerStat stat="TotalDPS" value="75021.464546951"/>
+		<PlayerStat stat="TotalDot" value="0"/>
+		<PlayerStat stat="BleedDPS" value="21858.157815299"/>
+		<PlayerStat stat="BleedDamage" value="174865.26252239"/>
+		<PlayerStat stat="IgniteDPS" value="8158.8903679454"/>
+		<PlayerStat stat="IgniteDamage" value="46913.619615686"/>
+		<PlayerStat stat="TotalDotDPS" value="30017.048183244"/>
+		<PlayerStat stat="CullingDPS" value="47749.795704988"/>
+		<PlayerStat stat="ReservationDPS" value="0"/>
+		<PlayerStat stat="CombinedAvg" value="310457.07416162"/>
+		<PlayerStat stat="AreaOfEffectRadiusMetres" value="0.7"/>
+		<PlayerStat stat="ManaCost" value="163"/>
+		<PlayerStat stat="ManaPercentCost" value="0"/>
+		<PlayerStat stat="ManaPerSecondCost" value="137.89747447609"/>
+		<PlayerStat stat="ManaPercentPerSecondCost" value="0"/>
+		<PlayerStat stat="LifeCost" value="10"/>
+		<PlayerStat stat="LifePercentCost" value="0"/>
+		<PlayerStat stat="LifePerSecondCost" value="8.4599677592692"/>
+		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
+		<PlayerStat stat="ESCost" value="0"/>
+		<PlayerStat stat="ESPercentCost" value="0"/>
+		<PlayerStat stat="ESPerSecondCost" value="0"/>
+		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
+		<PlayerStat stat="WardCost" value="0"/>
+		<PlayerStat stat="WardPercentCost" value="0"/>
+		<PlayerStat stat="WardPerSecondCost" value="0"/>
+		<PlayerStat stat="RageCost" value="0"/>
+		<PlayerStat stat="SoulCost" value="0"/>
+		<PlayerStat stat="Str" value="212"/>
+		<PlayerStat stat="ReqStr" value="163"/>
+		<PlayerStat stat="Dex" value="7"/>
+		<PlayerStat stat="ReqDex" value="157"/>
+		<PlayerStat stat="Int" value="7"/>
+		<PlayerStat stat="ReqInt" value="157"/>
+		<PlayerStat stat="Devotion" value="0"/>
+		<PlayerStat stat="Tribute" value="0"/>
+		<PlayerStat stat="TotalEHP" value="43356.096760248"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="3731"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="11388"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="11709"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="11709"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="2809"/>
+		<PlayerStat stat="MainHandAccuracy" value="1208"/>
+		<PlayerStat stat="Nightguard" value="0"/>
+		<PlayerStat stat="ReservedNightguard" value="0"/>
+		<PlayerStat stat="Spirit" value="165"/>
+		<PlayerStat stat="SpiritUnreserved" value="15"/>
+		<PlayerStat stat="SpiritUnreservedPercent" value="9.0909090909091"/>
+		<PlayerStat stat="Life" value="2636"/>
+		<PlayerStat stat="Spec:LifeInc" value="8"/>
+		<PlayerStat stat="LifeUnreserved" value="2636"/>
+		<PlayerStat stat="LifeRecoverable" value="2636"/>
+		<PlayerStat stat="LifeUnreservedPercent" value="100"/>
+		<PlayerStat stat="LifeRegenRecovery" value="30.9"/>
+		<PlayerStat stat="LifeLeechGainPerHit" value="0"/>
+		<PlayerStat stat="LifeLeechAmountTotal" value="0"/>
+		<PlayerStat stat="LifeLeechDuration" value="1"/>
+		<PlayerStat stat="Mana" value="407"/>
+		<PlayerStat stat="Spec:ManaInc" value="-10"/>
+		<PlayerStat stat="ManaUnreserved" value="407"/>
+		<PlayerStat stat="ManaUnreservedPercent" value="100"/>
+		<PlayerStat stat="ManaRegenRecovery" value="16.3"/>
+		<PlayerStat stat="ManaLeechGainPerHit" value="0"/>
+		<PlayerStat stat="ManaLeechAmountTotal" value="0"/>
+		<PlayerStat stat="ManaLeechDuration" value="1"/>
+		<PlayerStat stat="EnergyShield" value="0"/>
+		<PlayerStat stat="EnergyShieldRecoveryCap" value="0"/>
+		<PlayerStat stat="Spec:EnergyShieldInc" value="0"/>
+		<PlayerStat stat="EnergyShieldRegenRecovery" value="0"/>
+		<PlayerStat stat="EnergyShieldLeechGainPerHit" value="0"/>
+		<PlayerStat stat="EnergyShieldLeechAmountTotal" value="0"/>
+		<PlayerStat stat="EnergyShieldLeechDuration" value="1"/>
+		<PlayerStat stat="Ward" value="0"/>
+		<PlayerStat stat="WardRegenRecovery" value="0"/>
+		<PlayerStat stat="RageRegenRecovery" value="0"/>
+		<PlayerStat stat="Evasion" value="123"/>
+		<PlayerStat stat="Spec:EvasionInc" value="0"/>
+		<PlayerStat stat="EvadeChance" value="1"/>
+		<PlayerStat stat="MeleeEvadeChance" value="1"/>
+		<PlayerStat stat="ProjectileEvadeChance" value="1"/>
+		<PlayerStat stat="SpellEvadeChance" value="1"/>
+		<PlayerStat stat="SpellProjectileEvadeChance" value="1"/>
+		<PlayerStat stat="DeflectionRating" value="0"/>
+		<PlayerStat stat="DeflectChance" value="0"/>
+		<PlayerStat stat="Armour" value="12325"/>
+		<PlayerStat stat="Spec:ArmourInc" value="204"/>
+		<PlayerStat stat="PhysicalDamageReduction" value="90"/>
+		<PlayerStat stat="EffectiveBlockChance" value="0"/>
+		<PlayerStat stat="EffectiveSpellBlockChance" value="0"/>
+		<PlayerStat stat="AttackDodgeChance" value="0"/>
+		<PlayerStat stat="SpellDodgeChance" value="0"/>
+		<PlayerStat stat="EffectiveSpellSuppressionChance" value="0"/>
+		<PlayerStat stat="FireResist" value="75"/>
+		<PlayerStat stat="FireResistOverCap" value="0"/>
+		<PlayerStat stat="ColdResist" value="75"/>
+		<PlayerStat stat="ColdResistOverCap" value="5"/>
+		<PlayerStat stat="LightningResist" value="75"/>
+		<PlayerStat stat="LightningResistOverCap" value="0"/>
+		<PlayerStat stat="ChaosResist" value="0"/>
+		<PlayerStat stat="ChaosResistOverCap" value="0"/>
+		<PlayerStat stat="EffectiveMovementSpeedMod" value="1.264"/>
+		<PlayerStat stat="PresenceRadiusMetres" value="4"/>
+		<PlayerStat stat="FullDPS" value="258097.77251824"/>
+		<PlayerStat stat="FullDotDPS" value="30017.048183244"/>
+		<FullDPSSkill skillPart="" source="" stat="Full Culling DPS" value="90334.220381383"/>
+		<FullDPSSkill skillPart="" source="" stat="Sunder" value="75021.464546951"/>
+		<FullDPSSkill skillPart="" source="" stat="Fiery Explosion" value="24271.5081312"/>
+		<FullDPSSkill skillPart="" source="Sunder" stat="Best Bleed DPS" value="21858.157815299"/>
+		<FullDPSSkill skillPart="" source="" stat="Flesh Chunks" value="16917.731666835"/>
+		<FullDPSSkill skillPart="" source="Sunder" stat="Best Ignite DPS" value="8158.8903679454"/>
+		<FullDPSSkill skillPart="" source="" stat="Herald of Blood" value="5421.3292490773"/>
+		<FullDPSSkill skillPart="" source="" stat="Herald of Blood" value="5421.3292490773"/>
+		<FullDPSSkill skillPart="" source="" stat="Gale Force" value="5210.1884632345"/>
+		<FullDPSSkill skillPart="" source="" stat="Gale Force" value="5210.1884632345"/>
+		<FullDPSSkill skillPart="" source="" stat="Spiritfire" value="272.764184"/>
+		<PlayerStat stat="PowerCharges" value="0"/>
+		<PlayerStat stat="PowerChargesMax" value="3"/>
+		<PlayerStat stat="FrenzyCharges" value="0"/>
+		<PlayerStat stat="FrenzyChargesMax" value="3"/>
+		<PlayerStat stat="EnduranceCharges" value="0"/>
+		<PlayerStat stat="EnduranceChargesMax" value="3"/>
+		<Buffs buffList="Herald of Blood, Wind Dancer" combatList="" curseList=""/>
+		<TimelessData devotionVariant1="1" devotionVariant2="1" searchList="" searchListFallback="" socketFilterDistance="0"/>
+	</Build>
+	<Calcs>
+		<Input name="misc_buffMode" string="EFFECTIVE"/>
+		<Input name="skill_number" number="1"/>
+		<Section collapsed="false" id="SkillSelect" subsection="ViewSkillDetails"/>
+		<Section collapsed="false" id="HitDamage" subsection="SkillHitDamage"/>
+		<Section collapsed="false" id="Warcries" subsection="EmpoweredStats"/>
+		<Section collapsed="false" id="Dot" subsection="SkillDamageoverTime"/>
+		<Section collapsed="false" id="Speed" subsection="AttackCastRate"/>
+		<Section collapsed="false" id="Crit" subsection="Crits"/>
+		<Section collapsed="false" id="Impale" subsection="Impale"/>
+		<Section collapsed="false" id="SkillTypeStats" subsection="SkilltypespecificStats"/>
+		<Section collapsed="false" id="HitChance" subsection="Accuracy"/>
+		<Section collapsed="false" id="Bleed" subsection="Bleed"/>
+		<Section collapsed="false" id="Poison" subsection="Poison"/>
+		<Section collapsed="false" id="Ignite" subsection="Ignite"/>
+		<Section collapsed="false" id="Decay" subsection="Decay"/>
+		<Section collapsed="false" id="DecayDebuff" subsection="DecayDebuff"/>
+		<Section collapsed="false" id="LeechGain" subsection="LeechGainonHit"/>
+		<Section collapsed="false" id="EleAilments" subsection="NonDamagingAilments"/>
+		<Section collapsed="false" id="MiscEffects" subsection="OtherEffects"/>
+		<Section collapsed="false" id="Attributes" subsection="Attributes"/>
+		<Section collapsed="false" id="Life" subsection="Life"/>
+		<Section collapsed="false" id="Mana" subsection="Mana"/>
+		<Section collapsed="false" id="Spirit" subsection="Spirit"/>
+		<Section collapsed="false" id="EnergyShield" subsection="EnergyShield"/>
+		<Section collapsed="false" id="Ward" subsection="RunicWard"/>
+		<Section collapsed="false" id="Resist" subsection="Resists"/>
+		<Section collapsed="false" id="Armour" subsection="Armour"/>
+		<Section collapsed="false" id="Evasion" subsection="Evasion"/>
+		<Section collapsed="false" id="DamageAvoidance" subsection="DamageAvoidance"/>
+		<Section collapsed="false" id="DamageAvoidance" subsection="Block"/>
+		<Section collapsed="false" id="DamageAvoidance" subsection="Dodge"/>
+		<Section collapsed="false" id="DamageAvoidance" subsection="Deflection"/>
+		<Section collapsed="false" id="Flasks" subsection="Flasks"/>
+		<Section collapsed="true" id="Flasks" subsection="UtilityFlasks"/>
+		<Section collapsed="true" id="Flasks" subsection="LifeFlasks"/>
+		<Section collapsed="true" id="Flasks" subsection="ManaFlasks"/>
+		<Section collapsed="true" id="Flasks" subsection="Charms"/>
+		<Section collapsed="true" id="Rage" subsection="Rage"/>
+		<Section collapsed="true" id="Charges" subsection="Charges"/>
+		<Section collapsed="true" id="Charges" subsection="Endurance"/>
+		<Section collapsed="true" id="Charges" subsection="Frenzy"/>
+		<Section collapsed="true" id="Charges" subsection="Power"/>
+		<Section collapsed="false" id="MiscDefences" subsection="OtherDefences"/>
+		<Section collapsed="false" id="MiscDefences" subsection="StunDuration"/>
+		<Section collapsed="true" id="MiscDefences" subsection="OtherAvoidance"/>
+		<Section collapsed="true" id="MiscDefences" subsection="OtherAilmentDefences"/>
+		<Section collapsed="false" id="DamageTaken" subsection="DamageTaken"/>
+		<Section collapsed="false" id="DamageTaken" subsection="DamagingHits"/>
+		<Section collapsed="false" id="DamageTaken" subsection="EffectiveHealthPool"/>
+		<Section collapsed="false" id="DamageTaken" subsection="MaximumHitTaken"/>
+		<Section collapsed="true" id="DamageTaken" subsection="RecoupandHitTakenOverTime"/>
+		<Section collapsed="false" id="DamageTaken" subsection="DotsandBuildDegens"/>
+		<Section collapsed="true" id="DamageTaken" subsection="EnemyDegens"/>
+	</Calcs>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Config">
+			<Input name="enemyIsBoss" string="None"/>
+			<Placeholder name="ChillStacks" number="1"/>
+			<Placeholder name="ScorchStacks" number="1"/>
+			<Placeholder name="ShockStacks" number="1"/>
+			<Placeholder name="conditionCorruptingCryStages" number="10"/>
+			<Placeholder name="demonFormStacks" number="10"/>
+			<Placeholder name="enemyArmour" number="6355"/>
+			<Placeholder name="enemyChaosDamage" number="52"/>
+			<Placeholder name="enemyColdDamage" number="131"/>
+			<Placeholder name="enemyCritChance" number="5"/>
+			<Placeholder name="enemyCritDamage" number="30"/>
+			<Placeholder name="enemyCriticalWeaknessStacks" number="10"/>
+			<Placeholder name="enemyDamageRollRange" number="70"/>
+			<Placeholder name="enemyDistance" number="20"/>
+			<Placeholder name="enemyEvasion" number="996"/>
+			<Placeholder name="enemyFireDamage" number="131"/>
+			<Placeholder name="enemyLevel" number="96"/>
+			<Placeholder name="enemyLightningDamage" number="131"/>
+			<Placeholder name="enemyPhysicalDamage" number="131"/>
+			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="monsterPower" number="20"/>
+			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
+			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierStunnedRecently" number="1"/>
+			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
+			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
+			<Placeholder name="sigilOfPowerStages" number="1"/>
+			<CustomModifierBlock enabled="true" title="Resists on open rare suffixes">
+				+25% to Lightning Resistance
++90% to Fire Resistance
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+	<Import exportParty="false" useGeneratedItemText="true"/>
+	<Items activeItemSet="1" showStatDifferences="true" weaponSet="1">
+		<Item id="1">
+			Rarity: RARE
+Doom Knell
+Massive Greathammer
+Quality: 20
+LevelReq: 77
+Implicits: 0
+159% increased Physical Damage
+Adds 34 to 72 Physical Damage
+12% increased Attack Speed
++200 to Accuracy Rating
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="2">
+			Rarity: RARE
+Iron Brow
+Paragon Greathelm
+Armour: 857
+Quality: 20
+LevelReq: 75
+Implicits: 0
+100% increased Armour
++110 to maximum Life
++35% to Fire Resistance
++30% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="3">
+			Rarity: RARE
+Bastion Plate
+Warlord Cuirass
+Armour: 1250
+Quality: 20
+LevelReq: 80
+Implicits: 0
+110% increased Armour
++140 to maximum Life
++35 to Spirit
++30% to Lightning Resistance
++30% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="4">
+			Rarity: RARE
+Crush Grip
+Vaal Mitts
+Armour: 387
+Quality: 20
+LevelReq: 75
+Implicits: 0
+80% increased Armour
++80 to maximum Life
+Adds 8 to 15 Physical Damage to Attacks
++35% to Fire Resistance
++25% to Chaos Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="5">
+			Rarity: RARE
+Quake Stride
+Vaal Greaves
+Armour: 547
+Quality: 20
+LevelReq: 75
+Implicits: 0
+30% increased Movement Speed
+70% increased Armour
++80 to maximum Life
++35% to Lightning Resistance
++30% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="6">
+			Rarity: RARE
+Mountain Heart
+Amber Amulet
+LevelReq: 8
+Implicits: 1
++20 to Strength
++3 to Level of all Melee Skills
++30 to Spirit
++80 to maximum Life
+30% increased Physical Damage
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="7">
+			Rarity: RARE
+Grit Band
+Ruby Ring
+LevelReq: 8
+Implicits: 1
++25% to Fire Resistance
++60 to maximum Life
+Adds 7 to 14 Physical Damage to Attacks
++40% to Cold Resistance
++9% increased Attack Speed
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="8">
+			Rarity: RARE
+Stone Loop
+Topaz Ring
+LevelReq: 16
+Implicits: 1
++25% to Lightning Resistance
++60 to maximum Life
+Adds 7 to 14 Physical Damage to Attacks
++30% to Chaos Resistance
++40% to Fire Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="9">
+			Rarity: RARE
+War Girdle
+Heavy Belt
+Charm Slots: 2
+LevelReq: 50
+Implicits: 1
+Has 2 Charm Slots
++100 to maximum Life
++40% to Cold Resistance
++35% to Lightning Resistance
++150 to Armour
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="10">
+			Rarity: MAGIC
+Ultimate Life Flask
+Quality: 0
+LevelReq: 60
+Implicits: 0
+		</Item>
+		<Item id="11">
+			Rarity: MAGIC
+Ultimate Mana Flask
+Quality: 0
+LevelReq: 60
+Implicits: 0
+		</Item>
+		<Item id="12" variant="2">
+			Rarity: UNIQUE
+Deathblow
+Doubled Gauntlets
+Armour: 132
+Evasion: 116
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+{base:1}Doubled Gauntlets
+{base:2}Runeforged Doubled Gauntlets
+{base:3}Runemastered Doubled Gauntlets
+Quality: 20
+LevelReq: 33
+Implicits: 0
+{range:0.5}(100-150)% increased Armour and Evasion
+{variant:2}{range:0.5}(5-10)% increased Attack Speed
+{range:0.5}Gain (20-30) Life per enemy killed
+{range:0.5}Gain (20-30) Mana per enemy killed
+Culling Strike
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="13" variant="2">
+			Rarity: UNIQUE
+Blackheart
+Iron Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:life}{range:0.5}(3-6) Life Regeneration per second
+{tags:chaos,attack}{variant:1}{range:0.5}Adds (2-3) to (4-5) Chaos Damage to Attacks
+{tags:chaos,attack}{variant:2}{range:0.5}Adds (4-6) to (8-10) Chaos Damage to Attacks
+{variant:2}{range:0.5}+(10-20)% of Armour also applies to Chaos Damage
+25% chance to Intimidate Enemies for 4 seconds on Hit
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<Item id="14" variant="2">
+			Rarity: UNIQUE
+Blackheart
+Iron Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:life}{range:0.5}(3-6) Life Regeneration per second
+{tags:chaos,attack}{variant:1}{range:0.5}Adds (2-3) to (4-5) Chaos Damage to Attacks
+{tags:chaos,attack}{variant:2}{range:0.5}Adds (4-6) to (8-10) Chaos Damage to Attacks
+{variant:2}{range:0.5}+(10-20)% of Armour also applies to Chaos Damage
+25% chance to Intimidate Enemies for 4 seconds on Hit
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<Item id="15">
+			Rarity: UNIQUE
+Venopuncture
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Strength
+{range:0.5}(10-20)% chance to inflict Bleeding
+{tags:physical,attack}{range:0.5}(15-25)% increased Magnitude of Bleeding you inflict
+{tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="16">
+			Rarity: UNIQUE
+Venopuncture
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Strength
+{range:0.5}(10-20)% chance to inflict Bleeding
+{tags:physical,attack}{range:0.5}(15-25)% increased Magnitude of Bleeding you inflict
+{tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="17">
+			Rarity: UNIQUE
+Ming&apos;s Heart
+Amethyst Ring
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}{range:0.5}Gain (30-40)% of Damage as Extra Chaos Damage
+{tags:life}20% reduced maximum Life
+{tags:defences}30% reduced Global Armour, Evasion and Energy Shield
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="18">
+			Rarity: UNIQUE
+Ming&apos;s Heart
+Amethyst Ring
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}{range:0.5}Gain (30-40)% of Damage as Extra Chaos Damage
+{tags:life}20% reduced maximum Life
+{tags:defences}30% reduced Global Armour, Evasion and Energy Shield
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="19">
+			Rarity: UNIQUE
+Thrillsteel
+Spired Greathelm
+Armour: 179
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+{base:1}Spired Greathelm
+{base:3}Runemastered Spired Greathelm
+{base:2}Runeforged Spired Greathelm
+Quality: 20
+LevelReq: 27
+Implicits: 0
+Onslaught
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="20" variant="2">
+			Rarity: UNIQUE
+Original Sin
+Amethyst Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}100% of Elemental Damage Converted to Chaos Damage
+{tags:chaos}{variant:2}{range:0.5}+(17-23)% to Chaos Resistance
+{tags:chaos}{variant:1}Chaos Resistance is zero
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="21" variant="2">
+			Rarity: UNIQUE
+Original Sin
+Amethyst Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}100% of Elemental Damage Converted to Chaos Damage
+{tags:chaos}{variant:2}{range:0.5}+(17-23)% to Chaos Resistance
+{tags:chaos}{variant:1}Chaos Resistance is zero
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="22" variant="2">
+			Rarity: UNIQUE
+Seed of Cataclysm
+Lazuli Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:mana}{range:0.5}+(20-30) to maximum Mana
+{tags:caster}{range:0.5}(25-40)% increased Critical Hit Chance for Spells
+{tags:caster}{variant:1}{range:0.5}(30-50)% increased Critical Spell Damage Bonus
+{tags:caster}{variant:2}5% reduced Critical Spell Damage Bonus per Critical Hit you&apos;ve dealt with Spells Recently
+{tags:chaos}{range:0.5}+(13-17)% to Chaos Resistance
+{tags:mana}10% increased Mana Cost of Skills
+{tags:caster}{variant:2}{range:0.5}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="23" variant="2">
+			Rarity: UNIQUE
+Seed of Cataclysm
+Lazuli Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:mana}{range:0.5}+(20-30) to maximum Mana
+{tags:caster}{range:0.5}(25-40)% increased Critical Hit Chance for Spells
+{tags:caster}{variant:1}{range:0.5}(30-50)% increased Critical Spell Damage Bonus
+{tags:caster}{variant:2}5% reduced Critical Spell Damage Bonus per Critical Hit you&apos;ve dealt with Spells Recently
+{tags:chaos}{range:0.5}+(13-17)% to Chaos Resistance
+{tags:mana}10% increased Mana Cost of Skills
+{tags:caster}{variant:2}{range:0.5}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="24" variant="2">
+			Rarity: UNIQUE
+Ghostmarch
+Threaded Shoes
+Evasion: 94
+Energy Shield: 40
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.4.0.
+Variant: Current
+Selected Variant: 2
+{base:1}Threaded Shoes
+{base:2}Runeforged Threaded Shoes
+{base:3}Runemastered Threaded Shoes
+Quality: 20
+LevelReq: 16
+Implicits: 1
+{tags:speed}{base:3}5% increased Movement Speed
+{variant:2}15% increased Movement Speed
+{range:0.5}(100-150)% increased Evasion and Energy Shield
+{range:0.5}+(30-50) to maximum Mana
+{range:0.5}+(17-23)% to Chaos Resistance
+Dodge Roll passes through Enemies
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="25" variant="2">
+			Rarity: UNIQUE
+Blackflame
+Amethyst Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:mana}{range:0.5}(15-30)% increased Mana Regeneration Rate
+{tags:fire}Ignite you inflict deals Chaos Damage instead of Fire Damage
+{tags:fire}{variant:1}50% increased Ignite Magnitude
+{tags:fire}{variant:2}{range:0.5}(80-100)% increased Ignite Magnitude
+{tags:fire}{variant:1}50% increased Ignite Duration on Enemies
+{tags:fire}{variant:2}{range:0.5}(60-75)% reduced Ignite Duration on Enemies
+{tags:fire,chaos}{variant:2}Withered you inflict also increases Fire Hit Damage Taken
+{tags:fire}{variant:2}Withered does not expire on Enemies Ignited by you
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="26" variant="2">
+			Rarity: UNIQUE
+Blackflame
+Amethyst Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:mana}{range:0.5}(15-30)% increased Mana Regeneration Rate
+{tags:fire}Ignite you inflict deals Chaos Damage instead of Fire Damage
+{tags:fire}{variant:1}50% increased Ignite Magnitude
+{tags:fire}{variant:2}{range:0.5}(80-100)% increased Ignite Magnitude
+{tags:fire}{variant:1}50% increased Ignite Duration on Enemies
+{tags:fire}{variant:2}{range:0.5}(60-75)% reduced Ignite Duration on Enemies
+{tags:fire,chaos}{variant:2}Withered you inflict also increases Fire Hit Damage Taken
+{tags:fire}{variant:2}Withered does not expire on Enemies Ignited by you
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="27">
+			Rarity: UNIQUE
+Mask of the Stitched Demon
+Feathered Tiara
+Energy Shield: 156
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+{base:1}Feathered Tiara
+{base:2}Runeforged Feathered Tiara
+{base:3}Runemastered Feathered Tiara
+Quality: 20
+LevelReq: 33
+Implicits: 0
+{range:0.5}(120-160)% increased Energy Shield
+{range:0.5}+(17-23)% to Chaos Resistance
+Cannot have Energy Shield
+Regenerate 0.05 Life per second per Maximum Energy Shield
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="28" variant="2">
+			Rarity: UNIQUE
+The Devouring Diadem
+Wicker Tiara
+Energy Shield: 63
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+{base:1}Wicker Tiara
+{base:2}Runeforged Wicker Tiara
+{base:3}Runemastered Wicker Tiara
+Quality: 20
+LevelReq: 10
+Implicits: 0
+{range:0.5}(60-100)% increased Energy Shield
+{variant:2}{range:0.5}+(40-60) to maximum Life
+{range:0.5}+(10-20) to Intelligence
+{range:0.5}+(13-19)% to Chaos Resistance
+Every 3 seconds, Consume a nearby Corpse to Recover 20% of maximum Life
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="29">
+			Rarity: UNIQUE
+Icefang Orbit
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Dexterity
+{range:0.5}(10-20)% chance to Poison on Hit
+{tags:cold}All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
+{range:0.5}(25-35)% increased Magnitude of Poison you inflict
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="30">
+			Rarity: UNIQUE
+Icefang Orbit
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Dexterity
+{range:0.5}(10-20)% chance to Poison on Hit
+{tags:cold}All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
+{range:0.5}(25-35)% increased Magnitude of Poison you inflict
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="31" variant="2">
+			Rarity: UNIQUE
+Deathblow
+Doubled Gauntlets
+Armour: 132
+Evasion: 116
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+{base:1}Doubled Gauntlets
+{base:2}Runeforged Doubled Gauntlets
+{base:3}Runemastered Doubled Gauntlets
+Quality: 20
+LevelReq: 33
+Implicits: 0
+{range:0.5}(100-150)% increased Armour and Evasion
+{variant:2}{range:0.5}(5-10)% increased Attack Speed
+{range:0.5}Gain (20-30) Life per enemy killed
+{range:0.5}Gain (20-30) Mana per enemy killed
+Culling Strike
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="32" variant="2">
+			Rarity: UNIQUE
+Blackheart
+Iron Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:life}{range:0.5}(3-6) Life Regeneration per second
+{tags:chaos,attack}{variant:1}{range:0.5}Adds (2-3) to (4-5) Chaos Damage to Attacks
+{tags:chaos,attack}{variant:2}{range:0.5}Adds (4-6) to (8-10) Chaos Damage to Attacks
+{variant:2}{range:0.5}+(10-20)% of Armour also applies to Chaos Damage
+25% chance to Intimidate Enemies for 4 seconds on Hit
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<Item id="33" variant="2">
+			Rarity: UNIQUE
+Blackheart
+Iron Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:life}{range:0.5}(3-6) Life Regeneration per second
+{tags:chaos,attack}{variant:1}{range:0.5}Adds (2-3) to (4-5) Chaos Damage to Attacks
+{tags:chaos,attack}{variant:2}{range:0.5}Adds (4-6) to (8-10) Chaos Damage to Attacks
+{variant:2}{range:0.5}+(10-20)% of Armour also applies to Chaos Damage
+25% chance to Intimidate Enemies for 4 seconds on Hit
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<Item id="34">
+			Rarity: UNIQUE
+Venopuncture
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Strength
+{range:0.5}(10-20)% chance to inflict Bleeding
+{tags:physical,attack}{range:0.5}(15-25)% increased Magnitude of Bleeding you inflict
+{tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="35">
+			Rarity: UNIQUE
+Venopuncture
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Strength
+{range:0.5}(10-20)% chance to inflict Bleeding
+{tags:physical,attack}{range:0.5}(15-25)% increased Magnitude of Bleeding you inflict
+{tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="36">
+			Rarity: UNIQUE
+Ming&apos;s Heart
+Amethyst Ring
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}{range:0.5}Gain (30-40)% of Damage as Extra Chaos Damage
+{tags:life}20% reduced maximum Life
+{tags:defences}30% reduced Global Armour, Evasion and Energy Shield
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="37">
+			Rarity: UNIQUE
+Ming&apos;s Heart
+Amethyst Ring
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}{range:0.5}Gain (30-40)% of Damage as Extra Chaos Damage
+{tags:life}20% reduced maximum Life
+{tags:defences}30% reduced Global Armour, Evasion and Energy Shield
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="38">
+			Rarity: UNIQUE
+Thrillsteel
+Spired Greathelm
+Armour: 179
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+{base:1}Spired Greathelm
+{base:3}Runemastered Spired Greathelm
+{base:2}Runeforged Spired Greathelm
+Quality: 20
+LevelReq: 27
+Implicits: 0
+Onslaught
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="39" variant="2">
+			Rarity: UNIQUE
+Original Sin
+Amethyst Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}100% of Elemental Damage Converted to Chaos Damage
+{tags:chaos}{variant:2}{range:0.5}+(17-23)% to Chaos Resistance
+{tags:chaos}{variant:1}Chaos Resistance is zero
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="40" variant="2">
+			Rarity: UNIQUE
+Original Sin
+Amethyst Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}100% of Elemental Damage Converted to Chaos Damage
+{tags:chaos}{variant:2}{range:0.5}+(17-23)% to Chaos Resistance
+{tags:chaos}{variant:1}Chaos Resistance is zero
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="41" variant="2">
+			Rarity: UNIQUE
+Seed of Cataclysm
+Lazuli Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:mana}{range:0.5}+(20-30) to maximum Mana
+{tags:caster}{range:0.5}(25-40)% increased Critical Hit Chance for Spells
+{tags:caster}{variant:1}{range:0.5}(30-50)% increased Critical Spell Damage Bonus
+{tags:caster}{variant:2}5% reduced Critical Spell Damage Bonus per Critical Hit you&apos;ve dealt with Spells Recently
+{tags:chaos}{range:0.5}+(13-17)% to Chaos Resistance
+{tags:mana}10% increased Mana Cost of Skills
+{tags:caster}{variant:2}{range:0.5}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="42" variant="2">
+			Rarity: UNIQUE
+Seed of Cataclysm
+Lazuli Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:mana}{range:0.5}+(20-30) to maximum Mana
+{tags:caster}{range:0.5}(25-40)% increased Critical Hit Chance for Spells
+{tags:caster}{variant:1}{range:0.5}(30-50)% increased Critical Spell Damage Bonus
+{tags:caster}{variant:2}5% reduced Critical Spell Damage Bonus per Critical Hit you&apos;ve dealt with Spells Recently
+{tags:chaos}{range:0.5}+(13-17)% to Chaos Resistance
+{tags:mana}10% increased Mana Cost of Skills
+{tags:caster}{variant:2}{range:0.5}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="43" variant="2">
+			Rarity: UNIQUE
+Ghostmarch
+Threaded Shoes
+Evasion: 94
+Energy Shield: 40
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.4.0.
+Variant: Current
+Selected Variant: 2
+{base:1}Threaded Shoes
+{base:2}Runeforged Threaded Shoes
+{base:3}Runemastered Threaded Shoes
+Quality: 20
+LevelReq: 16
+Implicits: 1
+{tags:speed}{base:3}5% increased Movement Speed
+{variant:2}15% increased Movement Speed
+{range:0.5}(100-150)% increased Evasion and Energy Shield
+{range:0.5}+(30-50) to maximum Mana
+{range:0.5}+(17-23)% to Chaos Resistance
+Dodge Roll passes through Enemies
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="44" variant="2">
+			Rarity: UNIQUE
+Blackflame
+Amethyst Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:mana}{range:0.5}(15-30)% increased Mana Regeneration Rate
+{tags:fire}Ignite you inflict deals Chaos Damage instead of Fire Damage
+{tags:fire}{variant:1}50% increased Ignite Magnitude
+{tags:fire}{variant:2}{range:0.5}(80-100)% increased Ignite Magnitude
+{tags:fire}{variant:1}50% increased Ignite Duration on Enemies
+{tags:fire}{variant:2}{range:0.5}(60-75)% reduced Ignite Duration on Enemies
+{tags:fire,chaos}{variant:2}Withered you inflict also increases Fire Hit Damage Taken
+{tags:fire}{variant:2}Withered does not expire on Enemies Ignited by you
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="45" variant="2">
+			Rarity: UNIQUE
+Blackflame
+Amethyst Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:mana}{range:0.5}(15-30)% increased Mana Regeneration Rate
+{tags:fire}Ignite you inflict deals Chaos Damage instead of Fire Damage
+{tags:fire}{variant:1}50% increased Ignite Magnitude
+{tags:fire}{variant:2}{range:0.5}(80-100)% increased Ignite Magnitude
+{tags:fire}{variant:1}50% increased Ignite Duration on Enemies
+{tags:fire}{variant:2}{range:0.5}(60-75)% reduced Ignite Duration on Enemies
+{tags:fire,chaos}{variant:2}Withered you inflict also increases Fire Hit Damage Taken
+{tags:fire}{variant:2}Withered does not expire on Enemies Ignited by you
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="46">
+			Rarity: UNIQUE
+Mask of the Stitched Demon
+Feathered Tiara
+Energy Shield: 156
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+{base:1}Feathered Tiara
+{base:2}Runeforged Feathered Tiara
+{base:3}Runemastered Feathered Tiara
+Quality: 20
+LevelReq: 33
+Implicits: 0
+{range:0.5}(120-160)% increased Energy Shield
+{range:0.5}+(17-23)% to Chaos Resistance
+Cannot have Energy Shield
+Regenerate 0.05 Life per second per Maximum Energy Shield
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="47" variant="2">
+			Rarity: UNIQUE
+The Devouring Diadem
+Wicker Tiara
+Energy Shield: 63
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+{base:1}Wicker Tiara
+{base:2}Runeforged Wicker Tiara
+{base:3}Runemastered Wicker Tiara
+Quality: 20
+LevelReq: 10
+Implicits: 0
+{range:0.5}(60-100)% increased Energy Shield
+{variant:2}{range:0.5}+(40-60) to maximum Life
+{range:0.5}+(10-20) to Intelligence
+{range:0.5}+(13-19)% to Chaos Resistance
+Every 3 seconds, Consume a nearby Corpse to Recover 20% of maximum Life
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="48">
+			Rarity: UNIQUE
+Icefang Orbit
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Dexterity
+{range:0.5}(10-20)% chance to Poison on Hit
+{tags:cold}All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
+{range:0.5}(25-35)% increased Magnitude of Poison you inflict
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="49">
+			Rarity: UNIQUE
+Icefang Orbit
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Dexterity
+{range:0.5}(10-20)% chance to Poison on Hit
+{tags:cold}All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
+{range:0.5}(25-35)% increased Magnitude of Poison you inflict
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="50" variant="2">
+			Rarity: UNIQUE
+Blackheart
+Iron Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:life}{range:0.5}(3-6) Life Regeneration per second
+{tags:chaos,attack}{variant:1}{range:0.5}Adds (2-3) to (4-5) Chaos Damage to Attacks
+{tags:chaos,attack}{variant:2}{range:0.5}Adds (4-6) to (8-10) Chaos Damage to Attacks
+{variant:2}{range:0.5}+(10-20)% of Armour also applies to Chaos Damage
+25% chance to Intimidate Enemies for 4 seconds on Hit
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<Item id="51" variant="2">
+			Rarity: UNIQUE
+Blackheart
+Iron Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:life}{range:0.5}(3-6) Life Regeneration per second
+{tags:chaos,attack}{variant:1}{range:0.5}Adds (2-3) to (4-5) Chaos Damage to Attacks
+{tags:chaos,attack}{variant:2}{range:0.5}Adds (4-6) to (8-10) Chaos Damage to Attacks
+{variant:2}{range:0.5}+(10-20)% of Armour also applies to Chaos Damage
+25% chance to Intimidate Enemies for 4 seconds on Hit
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<Item id="52">
+			Rarity: UNIQUE
+Venopuncture
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Strength
+{range:0.5}(10-20)% chance to inflict Bleeding
+{tags:physical,attack}{range:0.5}(15-25)% increased Magnitude of Bleeding you inflict
+{tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="53">
+			Rarity: UNIQUE
+Ming&apos;s Heart
+Amethyst Ring
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}{range:0.5}Gain (30-40)% of Damage as Extra Chaos Damage
+{tags:life}20% reduced maximum Life
+{tags:defences}30% reduced Global Armour, Evasion and Energy Shield
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="54">
+			Rarity: UNIQUE
+Thrillsteel
+Spired Greathelm
+Armour: 179
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+{base:1}Spired Greathelm
+{base:3}Runemastered Spired Greathelm
+{base:2}Runeforged Spired Greathelm
+Quality: 20
+LevelReq: 27
+Implicits: 0
+Onslaught
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="55" variant="2">
+			Rarity: UNIQUE
+Original Sin
+Amethyst Ring
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:chaos}100% of Elemental Damage Converted to Chaos Damage
+{tags:chaos}{variant:2}{range:0.5}+(17-23)% to Chaos Resistance
+{tags:chaos}{variant:1}Chaos Resistance is zero
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="56" variant="2">
+			Rarity: UNIQUE
+Seed of Cataclysm
+Lazuli Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 0
+Implicits: 1
+{tags:mana}{range:0.5}+(20-30) to maximum Mana
+{tags:caster}{range:0.5}(25-40)% increased Critical Hit Chance for Spells
+{tags:caster}{variant:1}{range:0.5}(30-50)% increased Critical Spell Damage Bonus
+{tags:caster}{variant:2}5% reduced Critical Spell Damage Bonus per Critical Hit you&apos;ve dealt with Spells Recently
+{tags:chaos}{range:0.5}+(13-17)% to Chaos Resistance
+{tags:mana}10% increased Mana Cost of Skills
+{tags:caster}{variant:2}{range:0.5}(15-30)% chance for Spell Damage with Critical Hits to be Lucky
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="57" variant="2">
+			Rarity: UNIQUE
+Ghostmarch
+Threaded Shoes
+Evasion: 94
+Energy Shield: 40
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.4.0.
+Variant: Current
+Selected Variant: 2
+{base:1}Threaded Shoes
+{base:2}Runeforged Threaded Shoes
+{base:3}Runemastered Threaded Shoes
+Quality: 20
+LevelReq: 16
+Implicits: 1
+{tags:speed}{base:3}5% increased Movement Speed
+{variant:2}15% increased Movement Speed
+{range:0.5}(100-150)% increased Evasion and Energy Shield
+{range:0.5}+(30-50) to maximum Mana
+{range:0.5}+(17-23)% to Chaos Resistance
+Dodge Roll passes through Enemies
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="58" variant="2">
+			Rarity: UNIQUE
+Blackflame
+Amethyst Ring
+Variant: Pre 0.5.0
+Variant: Current
+Selected Variant: 2
+LevelReq: 20
+Implicits: 1
+{tags:chaos}{range:0.5}+(7-13)% to Chaos Resistance
+{tags:mana}{range:0.5}(15-30)% increased Mana Regeneration Rate
+{tags:fire}Ignite you inflict deals Chaos Damage instead of Fire Damage
+{tags:fire}{variant:1}50% increased Ignite Magnitude
+{tags:fire}{variant:2}{range:0.5}(80-100)% increased Ignite Magnitude
+{tags:fire}{variant:1}50% increased Ignite Duration on Enemies
+{tags:fire}{variant:2}{range:0.5}(60-75)% reduced Ignite Duration on Enemies
+{tags:fire,chaos}{variant:2}Withered you inflict also increases Fire Hit Damage Taken
+{tags:fire}{variant:2}Withered does not expire on Enemies Ignited by you
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="59">
+			Rarity: UNIQUE
+Mask of the Stitched Demon
+Feathered Tiara
+Energy Shield: 156
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+{base:1}Feathered Tiara
+{base:2}Runeforged Feathered Tiara
+{base:3}Runemastered Feathered Tiara
+Quality: 20
+LevelReq: 33
+Implicits: 0
+{range:0.5}(120-160)% increased Energy Shield
+{range:0.5}+(17-23)% to Chaos Resistance
+Cannot have Energy Shield
+Regenerate 0.05 Life per second per Maximum Energy Shield
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="60" variant="2">
+			Rarity: UNIQUE
+The Devouring Diadem
+Wicker Tiara
+Energy Shield: 63
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+{base:1}Wicker Tiara
+{base:2}Runeforged Wicker Tiara
+{base:3}Runemastered Wicker Tiara
+Quality: 20
+LevelReq: 10
+Implicits: 0
+{range:0.5}(60-100)% increased Energy Shield
+{variant:2}{range:0.5}+(40-60) to maximum Life
+{range:0.5}+(10-20) to Intelligence
+{range:0.5}+(13-19)% to Chaos Resistance
+Every 3 seconds, Consume a nearby Corpse to Recover 20% of maximum Life
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="61">
+			Rarity: UNIQUE
+Icefang Orbit
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Dexterity
+{range:0.5}(10-20)% chance to Poison on Hit
+{tags:cold}All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Poisoned targets Contributes to Chill Magnitude
+{range:0.5}(25-35)% increased Magnitude of Poison you inflict
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="62">
+			Rarity: UNIQUE
+Venopuncture
+Iron Ring
+League: Dawn of the Hunt
+LevelReq: 36
+Implicits: 1
+{tags:physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:physical,attack}{range:0.5}Adds (5-7) to (9-13) Physical Damage to Attacks
+{tags:attribute}{range:0.5}+(20-30) to Strength
+{range:0.5}(10-20)% chance to inflict Bleeding
+{tags:physical,attack}{range:0.5}(15-25)% increased Magnitude of Bleeding you inflict
+{tags:cold}All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you
+{tags:cold}All Damage from Hits against Bleeding targets Contributes to Chill Magnitude
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+		</Item>
+		<Item id="63">
+			Rarity: UNIQUE
+Thrillsteel
+Spired Greathelm
+Armour: 179
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+{base:1}Spired Greathelm
+{base:3}Runemastered Spired Greathelm
+{base:2}Runeforged Spired Greathelm
+Quality: 20
+LevelReq: 27
+Implicits: 0
+Onslaught
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="64" variant="2">
+			Rarity: UNIQUE
+Ghostmarch
+Threaded Shoes
+Evasion: 94
+Energy Shield: 40
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.4.0.
+Variant: Current
+Selected Variant: 2
+{base:1}Threaded Shoes
+{base:2}Runeforged Threaded Shoes
+{base:3}Runemastered Threaded Shoes
+Quality: 20
+LevelReq: 16
+Implicits: 1
+{tags:speed}{base:3}5% increased Movement Speed
+{variant:2}15% increased Movement Speed
+{range:0.5}(100-150)% increased Evasion and Energy Shield
+{range:0.5}+(30-50) to maximum Mana
+{range:0.5}+(17-23)% to Chaos Resistance
+Dodge Roll passes through Enemies
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="65">
+			Rarity: UNIQUE
+Mask of the Stitched Demon
+Feathered Tiara
+Energy Shield: 156
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+{base:1}Feathered Tiara
+{base:2}Runeforged Feathered Tiara
+{base:3}Runemastered Feathered Tiara
+Quality: 20
+LevelReq: 33
+Implicits: 0
+{range:0.5}(120-160)% increased Energy Shield
+{range:0.5}+(17-23)% to Chaos Resistance
+Cannot have Energy Shield
+Regenerate 0.05 Life per second per Maximum Energy Shield
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="66" variant="2">
+			Rarity: UNIQUE
+The Devouring Diadem
+Wicker Tiara
+Energy Shield: 63
+Base Variant: Regular Base
+Base Variant: Runeforged
+Base Variant: Runemastered
+Selected Base Variant: 1
+Variant: Pre 0.1.1
+Variant: Current
+Selected Variant: 2
+{base:1}Wicker Tiara
+{base:2}Runeforged Wicker Tiara
+{base:3}Runemastered Wicker Tiara
+Quality: 20
+LevelReq: 10
+Implicits: 0
+{range:0.5}(60-100)% increased Energy Shield
+{variant:2}{range:0.5}+(40-60) to maximum Life
+{range:0.5}+(10-20) to Intelligence
+{range:0.5}+(13-19)% to Chaos Resistance
+Every 3 seconds, Consume a nearby Corpse to Recover 20% of maximum Life
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<ItemSet id="1" title="Gear" weaponSet="1">
+			<Slot itemId="1" itemPbURL="" name="Weapon 1"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
+			<Slot itemId="2" itemPbURL="" name="Helmet"/>
+			<Slot itemId="3" itemPbURL="" name="Body Armour"/>
+			<Slot itemId="31" itemPbURL="" name="Gloves"/>
+			<Slot itemId="5" itemPbURL="" name="Boots"/>
+			<Slot itemId="6" itemPbURL="" name="Amulet"/>
+			<Slot itemId="50" itemPbURL="" name="Ring 1"/>
+			<Slot itemId="62" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
+			<Slot itemId="9" itemPbURL="" name="Belt"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="10" itemPbURL="" name="Flask 1"/>
+			<Slot itemId="11" itemPbURL="" name="Flask 2"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 1"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 1"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 2"/>
+			<RuneSlot runeName="None" slotName="Helmet Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #2"/>
+			<RuneSlot runeName="None" slotName="Gloves Rune #1"/>
+			<RuneSlot runeName="None" slotName="Boots Rune #1"/>
+		</ItemSet>
+		<TradeSearchWeights/>
+	</Items>
+	<Notes>
+		
+	</Notes>
+	<Party ShowAdvanceTools="false" append="false" destination="All"/>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+		<SkillSet id="1" title="Skills">
+			<Skill enabled="true" groupCount="1" includeInFullDPS="true" label="Sunder" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="false" enabled="true" gemId="Metadata/Items/Gems/SkillGemSunder" level="20" nameSpec="Sunder" quality="20" skillId="SunderPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Sunder"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" variantId="ConcentratedAreaSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemArmourExplosion" level="1" nameSpec="Armour Explosion" quality="0" skillId="SupportArmourExplosionPlayer" variantId="ArmourExplosionSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" variantId="AddedFireDamageSupport"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemCloseCombatTwo" level="1" nameSpec="Close Combat II" quality="0" skillId="SupportCloseCombatPlayerTwo" variantId="CloseCombatSupportTwo"/>
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemDismember" level="1" nameSpec="Dismember I" quality="0" skillId="SupportDismemberPlayer" variantId="DismemberSupport"/>
+			</Skill>
+			<Skill enabled="true" groupCount="1" includeInFullDPS="false" label="Mace Strike" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="false" enabled="true" level="20" nameSpec="Mace Strike" quality="0" statSetIndex="nil" statSetIndexCalcs="nil"/>
+			</Skill>
+			<Skill enabled="true" groupCount="1" includeInFullDPS="true" label="buff Herald of Blood" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="false" enabled="true" gemId="Metadata/Items/Gem/SkillGemHeraldOfBlood" level="20" nameSpec="Herald of Blood" quality="20" skillId="HeraldOfBloodPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeraldOfBlood"/>
+			</Skill>
+			<Skill enabled="true" groupCount="1" includeInFullDPS="true" label="buff Wind Dancer" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="false" enabled="true" gemId="Metadata/Items/Gem/SkillGemWindDancer" level="20" nameSpec="Wind Dancer" quality="20" skillId="WindDancerPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="WindDancer"/>
+			</Skill>
+			<Skill enabled="true" groupCount="1" includeInFullDPS="true" label="buff Spirits of Solerai" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="false" enabled="true" gemId="Metadata/Items/Gems/SkillGemSpiritsOfSolerai" level="20" nameSpec="Spirits of Solerai" quality="20" skillId="SpiritsOfSoleraiPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SpiritsOfSolerai"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Default Attack">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemPlayerDefault2HMace" level="20" nameSpec="Mace Strike" quality="0" skillId="Melee2HMacePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PlayerDefault2HMace"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="true" label="buff Herald of Blood" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemHeraldOfBlood" level="20" nameSpec="Herald of Blood" quality="20" skillId="HeraldOfBloodPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeraldOfBlood"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="true" label="buff Wind Dancer" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemWindDancer" level="20" nameSpec="Wind Dancer" quality="20" skillId="WindDancerPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="WindDancer"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Tree activeSpec="1">
+		<Spec ascendClassId="1" ascendancyInternalId="Warrior1" classId="6" classInternalId="6" masteryEffects="" nodes="372,511,1087,1170,1200,1207,2617,3027,3601,3723,3936,4442,4527,5642,5686,5710,5800,6529,6544,6923,7721,8554,8800,9638,10100,11392,12000,13075,13326,13397,14654,14655,16413,16725,16845,18073,18448,18505,19424,19820,20115,20558,20874,21017,21387,22928,22975,23307,24430,24646,24807,25315,25482,25591,26092,26798,27082,27373,27418,27439,27726,28982,29323,30115,30123,30141,30258,31746,32416,32534,32845,34090,34210,36027,38323,38707,38923,39083,39190,40105,40292,41012,41126,41665,42660,43149,45090,45363,47175,47191,47263,49734,50392,50562,51369,51690,52298,52392,52669,53405,53443,53719,54228,54485,54811,55188,55789,56061,57379,57405,57703,58295,58528,59767,59886,59945,60064,60634,61404,61409,61429,62034,63114,64240,64443,64807,64870,64939" secondaryAscendClassId="nil" title="Slam Titan" treeVersion="1_0">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgYBfgF0Af8EPwSSBLAEtwo5C9MOEQ6LD2ARWhGvFgoWNhZOFqgZgRmQGwseKSFqImAlpid0LIAu4DMTNA40VTk-OT9AHUFVQc1GmUgQSElL4E1sTpNQTlGKUhlTi1mQWb9bC19uYEZg52LjY4pj92XsaK5pymrtaxprL2xOcTZyi3Wjdat1vXYyfAJ-oIBNhSqFooy7lbOXM5gLmKuZFpypnWSgNKCmosGmpKiNsCKxM7hXuJ_CRsTYxYLIqcnqzErMqM290J3Qw9HX09TU1dYb15TZ7dr94CPgPeFn47fkoOl36e7qKeqg7Nrv3O_h7_XyUvaK-vD7u_0n_Wb9qwAA
+			</URL>
+			<Sockets/>
+			<Overrides>
+				<AttributeOverride dexNodes="" intNodes="" strNodes="3446,6015,8406,8600,11741,13241,14654,16168,17468,21568,21762,22558,22616,25374,27296,28175,28510,29611,30494,31903,32474,35426,36629,38876,39710,41768,45969,47931,48305,48631,48670,49938,51052,51299,51561,51821,51921,54232,55933,58295,59777,59785,61490,62498"/>
+			</Overrides>
+		</Spec>
+	</Tree>
+	<TreeView searchStr="" showStatDifferences="true" zoomLevel="3" zoomX="0" zoomY="0"/>
+</PathOfBuilding2>

@@ -1,0 +1,6 @@
+const REQ={name:"Test request",title:"Test candidates",search:"test",date:"2026-12-15",text:"Tanky bosser, max two buttons, cheap start.",
+assumptions:[["Budget","League start, no uniques before maps."],"Softcore trade league."],point:"Level 90 with mid-tier gear. Endgame is each build's last stage."};
+const CANDS=[
+{id:"a",name:"Alpha",cls:"Witch",asc:"Infernalist",skill:"Skeletal Arsonist",buttons:1,tags:["Minions"],lvl90:{mapDps:56000,bossDps:90000,life:2000,es:3000,res:[75,75,75,10]},endgame:{mapDps:185000,bossDps:300000,life:2100,es:3900,res:[75,75,75,20]},cost:"League start",plays:["Walk","Drop wall"],fits:["One button"],risks:["Spirit tight"],pobCode:"CODEA"},
+{id:"b",name:"Bravo with a very long name for wrapping",cls:"Warrior",asc:"Titan",skill:"Hammer",buttons:2,tags:["Melee"],lvl90:{mapDps:40000,bossDps:150000,life:5000,es:0,res:[75,75,60,-20]},endgame:{mapDps:120000,bossDps:500000,life:6000,es:0,res:[75,75,75,0]},cost:"Mid",plays:"Slam things.",fits:"Tanky",risks:"Slow",pobCode:""},
+{id:"c",name:"Charlie",cls:"Ranger",asc:"Deadeye",skill:"Arrow",buttons:2,tags:["Bow"],lvl90:{mapDps:80000,bossDps:70000,life:2500,es:500,res:[75,75,75,0]},endgame:{mapDps:250000,bossDps:200000,life:3000,es:800,res:[75,75,75,10]},cost:"Premium",plays:["Shoot"],fits:["Fast"],risks:["Squishy"],pobCode:"CODEC"}];
