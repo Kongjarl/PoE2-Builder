@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PoE2 side quests and quest items</title>
+<meta name="claude:search" content="A searchable guide to every side quest, optional boss and quest item in the Path of Exile 2 campaign, Acts 1 to 6. Each card says where to get an item, where to use it and what it rewards, with filters by act and type and done ticks that fill up totals for passive points, Spirit and resistances. Dark ember game-guide look with in-game item icons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -87,7 +88,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 50px;color:var(--d
 </head>
 <body>
 <section class="hero"><div class="heroin">
-  <a class="back" href="../">&larr; All builds</a>
+  <a class="back" href="https://kongjarl.github.io/PoE2-Builder/">&larr; All builds</a>
   <h1>Side quests and quest items</h1>
   <p class="lede">Every side quest, optional boss and <b>quest item</b> in the Path of Exile 2 1.0 campaign (Acts 1 to 6): where you get it, where to use it, and what it gives you. Tick a card when it's done, and the totals below fill up.</p>
   <div class="tot" id="tot"></div>
@@ -95,7 +96,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 50px;color:var(--d
 </div></section>
 <header class="top">
   <div class="topin">
-    <a class="brand" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>PoE2 builds</span></a>
+    <a class="brand" href="https://kongjarl.github.io/PoE2-Builder/"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>PoE2 builds</span></a>
     <label class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search quests, items, zones, NPCs or rewards (try: lute, spirit, resistance, Servi)" autocomplete="off" aria-label="Search"><kbd>/</kbd></label>
   </div>
@@ -146,7 +147,7 @@ const ACTSUB={1:'Ogham',2:'Vastiri Desert',3:'Utzaal and the Vaal ruins',4:'King
 const TYPES={side:'Side quest',boss:'Optional boss',main:'Story item',league:'Varric (league)'};
 const PERM={wsp:n=>`+${n} passive points`,spirit:n=>`+${n} Spirit`,cold:n=>`+${n}% Cold Res`,light:n=>`+${n}% Lightning Res`,fire:n=>`+${n}% Fire Res`,life:n=>`+${n} Life`,lifep:n=>`${n}% max Life`,mana:n=>`${n}% max Mana`,charm:n=>`+${n} Charm slot`,asc:n=>`+${n} Ascendancy`,choice:()=>'Permanent choice',tattoo:()=>'3 tattoos',boons:()=>'4 boons'};
 const E=QDATA.entries.map((e,i)=>({...e,id:i,key:(e.act+'|'+e.name).toLowerCase()}));
-const LS='poe2-quests-done';let done=new Set(JSON.parse(localStorage.getItem(LS)||'[]'));
+const LS='poe2-quests-done';let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(LS)||'[]'))}catch(e){}
 const st={act:'all',types:new Set(),perm:false,hide:false,q:''};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -191,13 +192,14 @@ $('#filters').addEventListener('click',ev=>{const b=ev.target.closest('button');
 let tmr;$('#q').addEventListener('input',ev=>{clearTimeout(tmr);tmr=setTimeout(()=>{st.q=ev.target.value.trim();history.replaceState(null,'',st.q?'#q='+encodeURIComponent(st.q):location.pathname);render();toList()},80)});
 function toList(){const y=$('#list').getBoundingClientRect().top+scrollY-$('.top').offsetHeight;if(scrollY<y)window.scrollTo({top:y})}
 function setQ(v){$('#q').value=v;st.q=v;history.replaceState(null,'','#q='+encodeURIComponent(v));render();const y=$('#list').getBoundingClientRect().top+scrollY-$('.top').offsetHeight;window.scrollTo({top:y})}
-$('#list').addEventListener('click',ev=>{const c=ev.target.closest('.chk');if(c){const k=c.closest('.q').dataset.key;done.has(k)?done.delete(k):done.add(k);localStorage.setItem(LS,JSON.stringify([...done]));
+$('#list').addEventListener('click',ev=>{const c=ev.target.closest('.chk');if(c){const k=c.closest('.q').dataset.key;done.has(k)?done.delete(k):done.add(k);try{localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}
     const on=done.has(k);c.setAttribute('aria-pressed',on);c.closest('.q').classList.toggle('done',on);if(st.hide&&on)render();else totals();return}
   const it=ev.target.closest('.it');if(it)setQ(it.dataset.item)});
 $('#list').addEventListener('keydown',ev=>{const it=ev.target.closest('.it');if(it&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();setQ(it.dataset.item)}});
 document.addEventListener('keydown',ev=>{if(ev.key==='/'&&document.activeElement.tagName!=='INPUT'){ev.preventDefault();$('#q').focus()}else if(ev.key==='Escape'&&document.activeElement.id==='q'){setQ('');$('#q').blur()}});
 const m=location.hash.match(/^#q=(.*)/);if(m){st.q=decodeURIComponent(m[1]);$('#q').value=st.q}
 $('#meta').textContent=`Patch ${QDATA.patch}. Checked ${QDATA.updated}. Your ticks are saved in this browser.`;
+addEventListener('claude:export',ev=>ev.detail.setRows('#list',E.map(e=>({Act:ACTS[e.act],Type:TYPES[e.type],Name:e.name,Zone:e.zone,'Get it':e.get,'Use it':e.use,Reward:e.reward,'Quest items':(e.items||[]).join(', '),Note:e.note||'',Done:done.has(e.key)?'yes':''}))));
 render();
 </script>
 </body>
