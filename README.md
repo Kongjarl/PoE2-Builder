@@ -7,6 +7,7 @@ Website: https://kongjarl.github.io/PoE2-Builder/
 Open the pages on claude.ai:
 - Infernal Army guide: https://claude.ai/artifact/1XkQY5WKMeHxWA3udFfNTP (source: `infernal-army/out/`)
 - Build library: https://claude.ai/artifact/VQ6gi2zuMWxPT2i8keucyP (source: `library/out/`)
+- Side quests and quest items: https://claude.ai/artifact/PWfDRxkWN76KkhUSoHYp14 (source: `quests/`)
 - Budget endgame candidates: https://claude.ai/artifact/UXwFF1TiiZJQVCTUPSYGe3 (source: `requests/2026-12-15-budget-endgame/out/`)
 
 Path of Building codes are in each build's `pob/` folder (`.pob.txt` to paste into PoB's Import, `.xml` for the raw build).
@@ -19,7 +20,7 @@ Game art (passive tree, items, gems, ascendancy portraits) is from Path of Exile
 - tools/: setup_pob.sh, pob_run.py (PoB headless numbers), assemble.py (template + data -> publishable folder), tests (pytest from /tmp)
 - infernal-army/: Infernal Army data for the template (stages.js, build.js, tree.json, pob/). Artifact 044b1018-2717-4e54-a383-56c0a1d95e3e
 - infernal-army-v1.0/: untouched snapshot from before the build maker
-- quests/: searchable side quest and quest item guide (quests.json -> `python3 -I quests/build_quests.py` -> data.js + art/). Live at https://kongjarl.github.io/PoE2-Builder/quests/
+- quests/: searchable side quest and quest item guide (quests.json -> `python3 -I quests/build_quests.py` -> data.js + art/). Live at https://kongjarl.github.io/PoE2-Builder/quests/. Artifact b64d2b96-1a9b-4bde-87ce-82a1778c15f7. Keep the claude.ai artifacts and the site in sync: artifacts link each other by claude.ai URL, the site by Pages URL
 - library/: lib.js. Artifact e5f97e11-9cf4-47c5-8028-5a95b5068d42
 - requests/<date>-<slug>/: candidate comparisons
 - build-maker-design.md, build-maker-plan.md
