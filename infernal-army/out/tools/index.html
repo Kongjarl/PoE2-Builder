@@ -184,6 +184,11 @@ button.sm{padding:6px 12px;font-size:13px;min-height:0}
         </div>
         <button id="clear">Clear</button>
       </div>
+      <div id="spareWrap" style="margin-top:12px">
+        <label class="l" for="spare">Unused Spirit on your character</label>
+        <input id="spare" class="inp" inputmode="numeric" autocomplete="off" style="max-width:200px">
+        <p class="mute" style="font-size:13px;margin:4px 0 0" id="spareNote"></p>
+      </div>
       <label class="chk" id="autoWrap" hidden><input type="checkbox" id="auto"> Check my clipboard when I come back to this tab</label>
       <p class="mute" style="font-size:14px;margin:8px 0 0">"What I wear" uses the items you saved under My gear, and the guide item for slots you have not saved.</p>
     </div>
@@ -443,6 +448,7 @@ function render() {
   $("cmpMine").setAttribute("aria-pressed", st.mode === "mine");
   $("cmpGuide").setAttribute("aria-pressed", st.mode === "guide");
   if ($("paste").value !== st.text) $("paste").value = st.text;
+  showSpare(stage);
   renderGear(stage);
   renderLevel();
 
@@ -474,7 +480,7 @@ function render() {
   if (!cands.length) cands.push({ label: "an empty " + sn(it.slot).toLowerCase() + " slot (the guide has none yet)", stats: C.statsOf([], {}), mods: [], slot: it.slot, empty: true });
   let best = null;
   for (const c of cands) {
-    const r = isIA() ? C.compare(stats, c.stats, stage) : C.compareGeneric(it, c.cur, B, c.slot);
+    const r = isIA() ? C.compare(stats, c.stats, stage, spareFor(stage)) : C.compareGeneric(it, c.cur, B, c.slot);
     if (!best || r.dpsPct + r.ehpPct * 0.3 > best.r.dpsPct + best.r.ehpPct * 0.3) best = { c, r };
   }
   const { c, r } = best;
@@ -489,6 +495,11 @@ function render() {
   }
   const resRows = ["Fire", "Cold", "Lightning", "Chaos"].filter((e) => r.res[e].delta).map((e) => `<div class="stat"><span>${e} resistance</span><span class="${cls(r.res[e].delta)}">${fmt(r.res[e].delta)}%</span></div>`).join("");
   const attrRows = ["Str", "Int", "Dex"].filter((a) => r.d[a]).map((a) => `<div class="stat"><span>${{ Str: "Strength", Int: "Intelligence", Dex: "Dexterity" }[a]}</span><span class="${cls(r.d[a])}">${fmt(r.d[a])}</span></div>`).join("");
+  const unitName = (stage.unit || (stage.units || "Arsonists").replace(/s$/, ""));
+  if (isIA() && r.ars === 0 && r.spiritDelta >= 0.5) {
+    const short = Math.ceil(r.unitCost - (r.spare + r.spiritDelta));
+    body += `<div class="note">+${Math.round(r.spiritDelta)} Spirit is not enough for another ${esc(unitName)}: with ${Math.round(r.spare)} unused Spirit you are ${short} short (one costs ${Math.round(r.unitCost)}). Have more? Type your unused Spirit in the box under "Compare with".</div>`;
+  }
   const arsTxt = r.ars ? `<div class="stat"><span>${esc(stage.units || "Arsonists")}</span><span class="${cls(r.ars)}">${fmt(r.ars)}</span></div>` : "";
   const spiritTxt = Math.abs(r.spiritDelta) >= 0.5 ? `<div class="stat"><span>Spirit</span><span class="${cls(r.spiritDelta)}">${fmt(r.spiritDelta)}</span></div>` : "";
   const msTxt = r.d.ms ? `<div class="stat"><span>Movement speed</span><span class="${cls(r.d.ms)}">${fmt(r.d.ms)}%</span></div>` : "";
@@ -541,6 +552,33 @@ function wornItem(s) {
 }
 // The next upgrade for a slot: the guide's item for this stage or a later one that beats what you wear
 // (Infernal Army), or the build's own item (other builds). r = checker result of that upgrade vs your item.
+// Unused Spirit decides whether extra Spirit buys another army unit. Typed value wins; otherwise
+// the guide's leftover at this stage plus what your saved items give over the guide's items.
+function spareEstimate(stage) {
+  let left = stage.spiritLeft;
+  if (st.mode !== "mine") return left;
+  for (const [s, txt] of Object.entries(gearOf())) {
+    const g = stage.items.find((x) => x.slot === s);
+    if (!g || !txt) continue;
+    try { left += C.compare(C.statsOfParsed(C.parseItem(txt)), C.statsOfGuide(g), stage, 1e6).spiritDelta; } catch (e) {}
+  }
+  return Math.round(left);
+}
+function spareFor(stage) {
+  const v = parseFloat(st.spare);
+  return Number.isFinite(v) ? v : spareEstimate(stage);
+}
+function showSpare(stage) {
+  const w = $("spareWrap"); if (!w) return;
+  w.hidden = !isIA();
+  if (!isIA()) return;
+  const est = spareEstimate(stage);
+  $("spare").placeholder = String(est);
+  $("spareNote").textContent = Number.isFinite(parseFloat(st.spare))
+    ? "Using your number. Clear the box to estimate it again."
+    : `Estimated ${est}: the guide's character has ${stage.spiritLeft} left${st.mode === "mine" ? ", plus what your saved items give" : ""}. Type the number from your character sheet (Spirit minus reserved) for exact results.`;
+}
+
 function upgradeFor(s) {
   const mine = gearOf()[s];
   if (!mine) return null;
@@ -555,7 +593,7 @@ function upgradeFor(s) {
   for (let i = st.stage; i < STAGES.length; i++) {
     const g = STAGES[i].items.find((x) => x.slot === s);
     if (!g) continue;
-    const r = C.compare(C.statsOfGuide(g), cur, stage);
+    const r = C.compare(C.statsOfGuide(g), cur, stage, spareFor(stage));
     if (r.dpsPct + r.ehpPct * 0.3 > 0.5) return { stats: C.statsOfGuide(g), it: { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : {}, mods: g.mods }, r, label: `the guide's stage ${String(i + 1).padStart(2, "0")} ${sn(s).toLowerCase()}` };
   }
   return null;
@@ -583,6 +621,8 @@ function renderDetail(stage) {
 
 /* ---------- trade search ---------- */
 $("league").value = st.league || ""; $("maxPrice").value = st.maxPrice || "";
+$("spare").value = st.spare || "";
+$("spare").addEventListener("input", () => { st.spare = $("spare").value.replace(/[^0-9.-]/g, ""); save(); render(); });
 $("league").addEventListener("input", () => { st.league = $("league").value.trim(); save(); });
 $("maxPrice").addEventListener("input", () => { st.maxPrice = $("maxPrice").value.replace(/[^0-9.]/g, ""); save(); });
 // Links to other sites. Inside the claude.ai artifact this page sits in a frame within the guide,
