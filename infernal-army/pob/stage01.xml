@@ -241,7 +241,7 @@ Quest data and Fortress I checked 12 Dec 2026; user-facing rewards are not neces
 PoB 0.25.0.
 </Notes>
   <Tree activeSpec="1">
-    <Spec title="01 | Act 1 start | 6 points" treeVersion="1_0" classId="1" ascendClassId="0" classInternalId="1" ascendancyInternalId="" secondaryAscendClassId="0" nodes="1755,4739,18845,22314,41965,51184" masteryEffects="">
+    <Spec title="01 | Act 1 start | 6 points" treeVersion="1_0" classId="1" ascendClassId="0" classInternalId="1" ascendancyInternalId="" secondaryAscendClassId="0" nodes="1755,4739,18845,22314,41965,51184,34570" masteryEffects="">
       <Sockets />
       <Overrides>
         <AttributeOverride strNodes="" dexNodes="" intNodes="" />
