@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infernal Army item checker and loot filter</title>
+<meta name="claude:search" content="An item checker and loot filter page for a Path of Exile 2 Witch Infernalist minion build. Paste an item copied in game with Ctrl+C and the page says whether it is an upgrade for the chosen build stage, with the damage, life, energy shield, Spirit and resistance change. Below it are two downloadable item filters that highlight the bases, uniques and mods the build needs. Dark ember theme in the style of the game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fontin+Sans&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0a09;--s1:#141110;--s2:#1b1714;--s3:#231d19;--line:#2c241f;--line2:#3a3029;--ink:#efe7dc;--mute:#a8998c;--dim:#76695e;--ember:#ff6b2c;--gold:#e6bf74;--good:#7fd67a;--bad:#ff5a6e;--mixed:#f0b44c;--r:14px;--magic:#8888ff;--rare:#ffff77;--unique:#af6025}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.015em}
+h1{font-size:clamp(30px,4.2vw,46px)}
+h2{font-size:clamp(24px,2.6vw,32px)}
+h3{font-size:17px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch;color:#d9cfc3}
+a{color:var(--gold)}
+.mute{color:var(--mute)}
+button,select{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--s2);border:1px solid var(--line2);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:var(--s3)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pri{background:linear-gradient(180deg,#ff7a3d,#e2531a);border-color:#ff8a4f;color:#1a0904}
+.pri:hover{background:linear-gradient(180deg,#ff8a50,#f05e22)}
+.top{position:sticky;top:0;z-index:20;background:rgba(12,10,9,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand img{width:28px;height:28px}
+.topin a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:8px 2px}
+.topin a:hover{color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.hero{background:radial-gradient(55% 80% at 80% 0%,rgba(255,107,44,.17),transparent 70%),radial-gradient(40% 60% at 0% 0%,rgba(230,191,116,.06),transparent 70%);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:28px;padding-bottom:36px}
+.lede{color:var(--mute);margin:10px 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+label.l{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.stages{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.stages button{min-height:40px;padding:0 11px;font-size:14px;color:var(--mute);background:var(--s2)}
+.stages button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#1a0904}
+.stagename{font-size:14px;color:var(--mute);margin:-6px 0 14px}
+textarea{width:100%;min-height:210px;resize:vertical;background:#0a0807;color:var(--ink);border:1px dashed #5a4537;border-radius:12px;padding:14px;font:15px/1.45 ui-monospace,Consolas,monospace}
+textarea::placeholder{color:var(--dim)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--s2);color:var(--mute);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--s3);color:var(--ink);box-shadow:inset 0 -2px 0 var(--ember)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+.chk input{width:18px;height:18px;accent-color:var(--ember)}
+/* result */
+.res{display:grid;gap:14px}
+.verdict{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--s2)}
+.verdict b{font-size:clamp(22px,2.6vw,28px);line-height:1.1;display:block}
+.verdict .big{margin-left:auto;text-align:right;font-size:clamp(26px,3.4vw,38px);font-weight:700;white-space:nowrap}
+.verdict .big small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.great{border-color:#3d7a3a;background:linear-gradient(90deg,rgba(127,214,122,.16),transparent)}.great b,.great .big{color:var(--good)}
+.good{border-color:#35603a;background:linear-gradient(90deg,rgba(127,214,122,.09),transparent)}.good b{color:var(--good)}
+.mixed{border-color:#6e5426;background:linear-gradient(90deg,rgba(240,180,76,.12),transparent)}.mixed b{color:var(--mixed)}
+.bad{border-color:#6b2a33;background:linear-gradient(90deg,rgba(255,90,110,.1),transparent)}.bad b{color:var(--bad)}
+.same b{color:var(--gold)}
+.vs{font-size:14px;color:var(--mute);margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;gap:6px}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--s2);border-radius:9px;font-size:15px}
+.stat span:last-child{font-weight:700;white-space:nowrap}
+.up{color:var(--good)}.down{color:var(--bad)}.zero{color:var(--mute)}
+.warn{padding:10px 14px;border-radius:10px;background:rgba(255,90,110,.09);border:1px solid #6b2a33;color:#ffd0d6;font-size:15px}
+.note{padding:10px 14px;border-radius:10px;background:rgba(230,191,116,.07);border:1px solid #5a4a2a;color:#f1dfb8;font-size:15px}
+/* PoE style tooltip */
+.tip{background:#000;border:1px solid #4a3c2a;border-radius:4px;text-align:center;font:15px/1.4 "Fontin Sans",Inter,sans-serif;color:#7f7f7f;overflow:hidden}
+.tip .hd{padding:8px 10px;border-bottom:1px solid #4a3c2a;background:linear-gradient(#1d1611,#0b0806);display:flex;gap:10px;align-items:center;justify-content:center}
+.tip .hd img{width:42px;height:42px;object-fit:contain}
+.tip .nm{font-size:18px;line-height:1.2}
+.tip .bd{padding:8px 12px}
+.tip .sep{height:1px;margin:6px 20%;background:linear-gradient(90deg,transparent,#5c4a35,transparent)}
+.tip .m{color:#8888ff}.tip .m.x{color:#6d6d6d;font-style:italic}.tip .pr{color:#c8c8c8}
+.r-RARE .nm{color:var(--rare)}.r-MAGIC .nm{color:var(--magic)}.r-UNIQUE .nm{color:var(--unique)}.r-NORMAL .nm{color:#c8c8c8}
+.empty{display:grid;place-items:center;text-align:center;min-height:300px;color:var(--mute);border:1px dashed var(--line2);border-radius:var(--r);padding:20px}
+.ex{font-size:13px;color:var(--dim);margin:-6px 0 0}
+section{padding:44px 0 8px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+/* my gear */
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.slot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start}
+.tips .lab{font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 6px}
+.tips .lab em{font-style:normal;color:var(--dim)}
+.slot img{width:40px;height:40px;object-fit:contain;flex:none}
+.slot b{display:block;font-size:14px}.slot span{font-size:13px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot button{margin-left:auto;min-height:36px;padding:0 10px;font-size:13px}
+/* filters */
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.fl .card a.pri{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid #ff8a4f}
+.labels{display:grid;gap:8px}
+.lab{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lab span:first-child{font:600 15px "Fontin Sans",Inter,sans-serif;padding:4px 10px;min-width:220px;text-align:center}
+.lab span:last-child{color:var(--mute);font-size:14px;flex:1 1 220px}
+ol{padding-left:20px;margin:0}ol li{margin-bottom:6px}
+.inp{width:100%;min-height:44px;background:#0a0807;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:0 12px;font:16px Inter,sans-serif}
+.slot>div:not(.acts){flex:1;min-width:0}.slot .acts{display:flex;gap:6px;flex:1 1 100%;justify-content:flex-end}.slot .acts button{margin:0}
+.chkl{display:grid;gap:6px;margin:0 0 18px}
+.chkl label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.chkl input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ember)}
+.chkl label.done{opacity:.55}.chkl label.done b{text-decoration:line-through}
+.chkl small{display:block;color:var(--mute);font-size:14px}
+.kind{font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;background:var(--s3);color:var(--gold);vertical-align:1px}
+.gems{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:18px}
+.gem{padding:12px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
+.gem b{display:block}.gem span{font-size:14px;color:var(--mute)}
+.gem ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.tiers{width:100%;border-collapse:collapse;font-size:15px}
+.tiers th,.tiers td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tiers th{color:var(--mute);font-weight:600;font-size:13px}
+.tiers td:nth-child(2),.tiers td:nth-child(3){white-space:nowrap}
+.steps{counter-reset:s;display:grid;gap:8px;padding:0;margin:0 0 18px;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ember);color:#1a0904;font-weight:700;display:grid;place-items:center;font-size:14px}
+.maps{display:grid;gap:6px}
+.mm{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px}
+.mm .t{font-weight:700;font-size:13px;padding:2px 8px;border-radius:999px;text-align:center}
+.mm.skip .t{background:rgba(255,90,110,.15);color:var(--bad)}.mm.care .t{background:rgba(240,180,76,.15);color:var(--mixed)}.mm.ok .t{background:rgba(127,214,122,.12);color:var(--good)}
+.mm span:last-child{color:var(--mute);font-size:14px}
+@media(max-width:700px){.mm{grid-template-columns:80px minmax(0,1fr)}.mm span:last-child{grid-column:2}}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 50px;color:var(--dim);font-size:14px}
+footer p{color:var(--dim)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* inside the build guide's frame: the guide has its own header, stage selector and footer */
+.embed .top,.embed footer,.embed #stages,.embed #stageL{display:none!important}
+.embed body{background:transparent}.embed .hero{background:none;border:0}.embed .hero .wrap,.embed .wrap{padding-left:0;padding-right:0}
+.embed .hero .wrap{padding-top:4px}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand"><img src="art/sceptre01.png" alt="">Infernal Army</div>
+  <a id="guideLink" href="https://kongjarl.github.io/PoE2-Builder/infernal-army/out/">Build guide</a>
+  <a href="#checker">Item checker</a>
+  <a href="#gear">My gear</a>
+  <a href="#levelling">Levelling</a>
+  <a href="#crafting">Crafting</a>
+  <a href="#maps">Map mods</a>
+  <a href="#endgame">Endgame</a>
+  <a href="#filter">Loot filter</a>
+</div></header>
+
+<div class="hero" id="checker"><div class="wrap">
+  <h1>Is this item an upgrade?</h1>
+  <p class="lede">In game, hover the item and press <b>Ctrl+C</b>. Come back here and press <b>Ctrl+V</b>. The verdict uses Path of Building numbers for the stage you are at.</p>
+  <div class="grid">
+    <div class="card">
+      <label class="l" for="build">Build</label>
+      <select id="build" class="inp" style="margin-bottom:14px"></select>
+      <label class="l" id="stageL">Your stage in the guide</label>
+      <div class="stages" id="stages" role="group" aria-labelledby="stageL"></div>
+      <div class="stagename" id="stageName"></div>
+      <label class="l" for="paste">Item text</label>
+      <textarea id="paste" spellcheck="false" placeholder="Paste an item here (Ctrl+V). You can also press Ctrl+V anywhere on this page."></textarea>
+      <div class="row">
+        <span class="l" style="margin:0">Compare with</span>
+        <div class="seg" role="group" aria-label="Compare with">
+          <button id="cmpMine" aria-pressed="true">What I wear</button>
+          <button id="cmpGuide" aria-pressed="false">Guide item</button>
+        </div>
+        <button id="clear">Clear</button>
+      </div>
+      <label class="chk" id="autoWrap" hidden><input type="checkbox" id="auto"> Check my clipboard when I come back to this tab</label>
+      <p class="mute" style="font-size:14px;margin:8px 0 0">"What I wear" uses the items you saved under My gear, and the guide item for slots you have not saved.</p>
+    </div>
+    <div id="result" aria-live="polite"></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+<section id="gear">
+  <div class="sh"><h2>My gear</h2><button id="clearGear">Forget all</button></div>
+  <div class="two">
+    <div>
+      <p>Save what you wear and new items are compared with your real gear. Fastest: import your character into Path of Building (Import/Export, your account Kongjarl#5847), press <b>Generate</b>, copy the code and paste it here. Gear is saved per build (<span id="gearBuild"></span>).</p>
+      <label class="l" for="pobCode">Path of Building code, or a sync code from your other device</label>
+      <textarea id="pobCode" spellcheck="false" style="min-height:90px" placeholder="Paste a Path of Building code or a sync code"></textarea>
+      <div class="row"><button class="pri" id="pobImport">Import</button><span id="pobMsg" class="mute" style="font-size:14px"></span></div>
+      <p class="mute" style="font-size:14px;margin-top:8px">Or paste one item at a time with Ctrl+V and press <b>Save as what I wear</b>.</p>
+      <h3 style="margin-top:18px">Phone and PC</h3>
+      <p class="mute" style="font-size:14px">Each device keeps its own copy. To move everything (gear for every build, ticked checklists, trade settings), make a sync code here and paste it into the box above on the other device.</p>
+      <div class="row" style="margin-top:0"><button id="syncMake">Make sync code</button><span id="syncMsg" class="mute" style="font-size:14px"></span></div>
+      <textarea id="syncOut" readonly spellcheck="false" style="min-height:70px;margin-top:8px" hidden aria-label="Sync code"></textarea>
+    </div>
+    <div>
+      <label class="l" for="league">Trade league</label>
+      <input id="league" class="inp" autocomplete="off" value="Conquerors of Wraeclast">
+      <label class="l" for="maxPrice" style="margin-top:12px">Max price in Exalted Orbs (empty = any)</label>
+      <input id="maxPrice" class="inp" inputmode="numeric" autocomplete="off" placeholder="Any price">
+      <p class="mute" style="font-size:14px;margin-top:10px"><b>Find upgrades</b> opens the official trade site with a search ranked by what each stat is worth to the build at your stage, and only shows items that beat the one you have.</p>
+    </div>
+  </div>
+  <div class="gear" id="gearList" style="margin-top:16px"></div>
+  <h3 style="margin-top:26px">What I wear</h3>
+  <p class="mute" style="font-size:14px">Your saved items as the game shows them. Slots you have not saved show the build's item, marked.</p>
+  <div class="tips" id="gearView"></div>
+</section>
+
+<section id="levelling">
+  <div class="sh"><h2>What's next</h2><span class="mute" id="lvlProg"></span></div>
+  <p>Everything to do at each stage of the guide, from Path of Building's 1.0 passive tree. Tick things off as you go. The stage buttons at the top switch this list too.</p>
+  <div class="stages" id="lvlStages" role="group" aria-label="Stage"></div>
+  <div id="lvlBody"></div>
+</section>
+
+<section id="crafting">
+  <div class="sh"><h2>Crafting</h2><span class="mute">Mod tiers from Path of Building's 1.0 data</span></div>
+  <p>What to craft on, the mods worth aiming for, and the item level each tier needs. Item level caps which tiers can roll, so check it before you spend currency.</p>
+  <div class="seg" role="group" aria-label="Item" id="craftTabs" style="flex-wrap:wrap"></div>
+  <div id="craftBody" style="margin-top:16px"></div>
+</section>
+
+<section id="maps">
+  <div class="sh"><h2>Waystone mods</h2><span class="mute">PoE2 1.0 mod list, damage from Path of Building at stage 06</span></div>
+  <p>Hover a waystone and read its mods. Skip the red ones or swap the map, take care on the yellow ones. Most of your damage is elemental from the Vaal Guards' grenades, and Elemental Weakness from the Demon Magus is a big part of it.</p>
+  <div id="mapList" class="maps"></div>
+</section>
+
+<section id="endgame">
+  <div class="sh"><h2>Endgame</h2><span class="mute" id="endProg"></span></div>
+  <p>From the end of Act 6 to the pinnacle bosses, for PoE2 1.0. Tick steps off as you go. Sources are community guides from the 1.0 launch week (December 2026), so check the in-game quest log if a step looks different.</p>
+  <div id="endBody"></div>
+</section>
+
+<section id="filter">
+  <div class="sh"><h2>Loot filter</h2><span class="mute">Built on NeverSink's filter 1.0.1a</span></div>
+  <div class="fl">
+    <div class="card">
+      <h3>Campaign</h3>
+      <p>Acts 1 to 6 and the first maps. NeverSink Regular underneath, so you still see plenty of rares to wear while levelling.</p>
+      <div class="row"><a class="pri" id="dlCamp" href="https://kongjarl.github.io/PoE2-Builder/infernal-army/loot/filters/Infernal-Army-Campaign.filter">Download Campaign filter</a></div>
+    </div>
+    <div class="card">
+      <h3>Maps</h3>
+      <p>From about level 70. NeverSink Semi-Strict underneath: hides most junk, keeps every build item below highlighted.</p>
+      <div class="row"><a class="pri" id="dlMaps" href="https://kongjarl.github.io/PoE2-Builder/infernal-army/loot/filters/Infernal-Army-Maps.filter">Download Maps filter</a></div>
+    </div>
+    <div class="card">
+      <h3>Install</h3>
+      <ol>
+        <li>Put the file in <b>Documents\My Games\Path of Exile 2\</b></li>
+        <li>In game: Escape, Options, UI, scroll down to <b>Item Filter</b> and pick it.</li>
+        <li>Switch to Maps when you reach the endgame. Reload with the button next to the list after a new download.</li>
+      </ol>
+    </div>
+  </div>
+  <h3 style="margin:26px 0 12px">What the build rules highlight</h3>
+  <div class="labels" id="labels"></div>
+  <p class="mute" style="margin-top:14px;font-size:14px">Rares drop unidentified, so the filter can only judge their base and item level. Magic items are always identified, so for those it reads the actual mods. Everything else falls through to NeverSink's normal rules (currency, gems, waystones, valuable uniques).</p>
+</section>
+
+<section id="how">
+  <div class="sh"><h2>How the checker counts</h2></div>
+  <div class="two">
+    <div>
+      <p>For each guide stage, Path of Building (0.27) ran the stage's build once as it is and once more for every stat: +1 minion level, +20% ally damage, +10% attack speed, added damage, crit, life, energy shield, Spirit, reservation efficiency, resistances and attributes. The checker adds up your item's stats with those values and compares it with what it replaces.</p>
+      <p>Spirit is counted in minions of your main army (Arsonists early, Vaal Guards from stage 04): if an item leaves you short of Spirit you lose one, and enough extra Spirit buys another one. Tested against full Path of Building item swaps, the damage estimate was within 1.5 percentage points.</p>
+    </div>
+    <div>
+      <p><b>Not counted:</b> socketed runes' "Bonded" lines, amulet anoints (the checker reminds you to move yours), minion life and resistances, mana, movement speed (shown, not scored), and the special effects of uniques other than Bones of Ullr.</p>
+      <p><b>Other builds:</b> for each library build, Path of Building put every mod that can roll on each slot (top tier) and every other base of the same type onto a bare copy of the build's item and recalculated. Added damage is summed, everything else multiplies. Tested on 58 random items swapped into Path of Building: damage within 0.2 points on average (worst 4.5), effective HP within 2.3 points on average (worst 14). Unique effects that aren't plain stats aren't counted.</p>
+      <p><b>Allowed by GGG:</b> the page only reads text you copy yourself with Ctrl+C. Nothing reads the game or draws over it. For trade prices, Exiled Exchange 2 works the same way (hover, Ctrl+D).</p>
+    </div>
+  </div>
+</section>
+<footer><div>
+  <p>Numbers from Path of Building Community (PoE2) 0.27.0 runs of the guide's stage files (other library builds: 0.26.0). Filter base: NeverSink's Filter 2 (MIT License). Item art from Path of Exile 2 by Grinding Gear Games.</p>
+</div></footer>
+</main>
+
+<script src="data.js"></script>
+<script src="extra.js"></script>
+<script src="builds.js"></script>
+<script src="stats.js"></script>
+<script src="endgame.js"></script>
+<script src="checker.js"></script>
+<script>
+{
+const C = window.IAChecker;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const KEY = "ia-loot-v1";
+let st = { stage: 0, mode: "mine", gear: {}, gearB: {}, build: "ia", auto: false, text: "", league: "Conquerors of Wraeclast", maxPrice: "", done: {}, craft: "Rattling Sceptre" };
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+if (!st.gearB) st.gearB = {};
+if (st.build !== "ia" && !BUILDS[st.build]) st.build = "ia";
+const isIA = () => st.build === "ia";
+const BLD = () => BUILDS[st.build];
+const gearOf = () => (isIA() ? st.gear : (st.gearB[st.build] = st.gearB[st.build] || {}));
+// slot for an item class on a generic build
+function slotFor(it) {
+  if (isIA()) return it.slot;
+  const cat = C.CLASS_CAT[it.cls] || "";
+  if (/^accessory\.ring/.test(cat)) return "Ring";
+  if (/^accessory\.amulet/.test(cat)) return "Amulet";
+  if (/^accessory\.belt/.test(cat)) return "Belt";
+  if (/^armour\.(quiver|focus|shield|buckler)/.test(cat)) return "Weapon 2";
+  if (/^weapon\./.test(cat)) return "Weapon 1";
+  return it.slot;
+}
+
+const onPages = /github\.io$/.test(location.hostname);
+// shown inside the build guide (one page for everything); the guide drives the stage
+const embedded = (() => { try { return !!(window.frameElement && window.frameElement.id === "toolsFrame"); } catch (e) { return false; } })();
+if (embedded) document.documentElement.classList.add("embed");
+window.setToolsStage = (i) => { if (st.stage !== i && STAGES[i]) { st.stage = i; save(); render(); } };
+window.toolsPaste = (t) => { st.text = t; $("paste").value = t; save(); render(); };
+if (!onPages && !/^(localhost|127\.)/.test(location.hostname)) {
+  $("guideLink").href = "https://claude.ai/artifact/1XkQY5WKMeHxWA3udFfNTP";
+}
+
+const ICON = { "Weapon 1": "sceptre01", "Weapon 2": "crest06", Helmet: "helmetintstr04", "Body Armour": "bodyintstr06", Gloves: "glovesintstr02",
+  Boots: "bootsint05", Amulet: "bloodstoneamulet", Belt: "belt01", "Ring 1": "rubyring", "Ring 2": "rubyring", Ring: "rubyring", Jewel: "sapphirejewel" };
+const SLOTS = ["Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Belt", "Ring 1", "Ring 2"];
+const SLOTNAME = { "Weapon 1": "Sceptre", "Weapon 2": "Shield", "Ring 1": "Left ring", "Ring 2": "Right ring" };
+const sn = (s) => {
+  if (isIA() || !BLD()) return SLOTNAME[s] || s;
+  const S = BLD().slots[s];
+  if (/^Ring/.test(s)) return SLOTNAME[s];
+  return s === "Weapon 1" || s === "Weapon 2" ? (S ? S.type : s === "Weapon 1" ? "Weapon" : "Off hand") : s;
+};
+
+const EXAMPLE = `Item Class: Amulets
+Rarity: Rare
+Grim Pendant
+Bloodstone Amulet
+--------
+Requires: Level 75
+--------
+Item Level: 81
+--------
++34 to maximum Life (implicit)
+--------
++3 to Level of all Minion Skills
++38 to Spirit
++71 to maximum Life
++29% to Lightning Resistance
++21 to Intelligence`;
+
+/* build picker */
+$("build").innerHTML = `<option value="ia">Infernal Army (guide stages)</option>` + Object.entries(BUILDS).map(([k, b]) => `<option value="${k}">${esc(b.name)}</option>`).join("");
+$("build").value = st.build;
+$("build").onchange = () => { st.build = $("build").value; save(); render(); };
+
+/* stage buttons */
+$("stages").innerHTML = STAGES.map((s, i) => `<button data-i="${i}" title="${esc(s.name)}">${String(i + 1).padStart(2, "0")}</button>`).join("");
+$("stages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.stage = +b.dataset.i; save(); render(); });
+
+function setMode(m) { st.mode = m; save(); render(); }
+$("cmpMine").onclick = () => setMode("mine");
+$("cmpGuide").onclick = () => setMode("guide");
+$("clear").onclick = () => { st.text = ""; $("paste").value = ""; save(); render(); $("paste").focus(); };
+$("paste").addEventListener("input", () => { st.text = $("paste").value; save(); render(); });
+document.addEventListener("paste", (e) => {
+  if (e.target === $("paste")) return;
+  const t = e.clipboardData && e.clipboardData.getData("text");
+  if (t && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); st.text = t; $("paste").value = t; save(); render(); }
+});
+$("clearGear").onclick = () => { if (isIA()) st.gear = {}; else st.gearB[st.build] = {}; save(); render(); };
+
+/* auto clipboard (works on the website; the claude.ai frame blocks clipboard reads) */
+if (navigator.clipboard && navigator.clipboard.readText && onPages) {
+  $("autoWrap").hidden = false;
+  $("auto").checked = !!st.auto;
+  $("auto").onchange = () => { st.auto = $("auto").checked; save(); if (st.auto) pull(); };
+  const pull = async () => {
+    try { const t = await navigator.clipboard.readText(); if (t && /Item Class:/i.test(t) && t !== st.text) { st.text = t; $("paste").value = t; save(); render(); } }
+    catch (e) { $("auto").checked = false; st.auto = false; save(); }
+  };
+  window.addEventListener("focus", () => { if (st.auto) pull(); });
+}
+
+function fmt(n, d = 0) { const v = Math.abs(n) < 0.05 ? 0 : n; return (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toLocaleString("en", { maximumFractionDigits: d, minimumFractionDigits: d }); }
+function cls(n) { return n > 0.05 ? "up" : n < -0.05 ? "down" : "zero"; }
+function kfmt(n) { return n >= 1e5 ? Math.round(n / 1000) + "k" : n >= 1e4 ? (n / 1000).toFixed(1) + "k" : Math.round(n).toLocaleString("en"); }
+
+function tooltip(it, stats) {
+  const r = (it.rarity || "NORMAL").toUpperCase();
+  const props = Object.entries(it.props).filter(([k]) => k !== "quality").map(([k, v]) => `<div class="pr">${esc(k.replace(/^./, (c) => c.toUpperCase()))}: <span style="color:#fff">${v}</span></div>`).join("");
+  const ignored = new Set(stats.other);
+  const mods = it.mods.map((m) => `<div class="m${ignored.has(m) ? " x" : ""}">${esc(m)}</div>`).join("");
+  const icon = ICON[it.slot] ? `<img src="art/${ICON[it.slot]}.png" alt="">` : "";
+  return `<div class="tip r-${r}"><div class="hd">${icon}<div class="nm">${it.name && it.name !== it.base ? esc(it.name) + "<br>" : ""}${esc(it.base)}</div></div>
+  <div class="bd">${props}${props ? '<div class="sep"></div>' : ""}${it.ilvl ? `<div class="pr">Item Level: <span style="color:#fff">${it.ilvl}</span></div><div class="sep"></div>` : ""}${mods || '<div class="m x">No mods</div>'}</div></div>`;
+}
+
+function currentFor(slot, stage) {
+  // returns [{label, stats, mods, slotKey}] candidates the new item would replace
+  const out = [];
+  if (!isIA()) {
+    const B = BLD();
+    for (const s of slot === "Ring" ? ["Ring 1", "Ring 2"] : [slot]) {
+      const S = B.slots[s]; if (!S) continue;
+      const mine = st.mode === "mine" && gearOf()[s];
+      if (mine) { const p = C.parseItem(mine); out.push({ label: "your " + sn(s).toLowerCase(), cur: { mods: p.mods, kinds: p.kinds, base: p.base, rarity: p.rarity }, stats: C.statsOfParsed(p), mods: p.mods, slot: s }); }
+      else out.push({ label: "the build's " + sn(s).toLowerCase() + " (" + S.name + ")", cur: null, stats: C.statsOf(S.mods, {}), mods: S.mods, slot: s });
+    }
+    return out;
+  }
+  const slots = slot === "Ring" ? ["Ring 1", "Ring 2"] : [slot];
+  for (const s of slots) {
+    const mine = st.mode === "mine" && st.gear[s];
+    if (mine) { const p = C.parseItem(mine); out.push({ label: "your " + sn(s).toLowerCase(), stats: C.statsOfParsed(p), mods: p.mods, slot: s }); continue; }
+    const g = stage.items.find((x) => x.slot === s) || (slot === "Jewel" && stage.items.find((x) => x.type === "Jewel" && x.rar === "RARE"));
+    if (g) out.push({ label: "the guide's " + sn(s === "Jewel" || /^Jewel/.test(g.slot) ? "jewel" : s).toLowerCase() + " (" + g.name.replace(/^Dia /, "") + ")", stats: C.statsOfGuide(g), mods: g.mods, slot: s });
+    else if (slot === "Jewel") out.push({ label: "an empty jewel socket", stats: C.statsOf([], {}), mods: [], slot: s, empty: true });
+  }
+  return out;
+}
+
+function render() {
+  const stage = STAGES[st.stage] || STAGES[0];
+  const B = BLD();
+  document.querySelectorAll("#stages button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === st.stage));
+  $("stages").style.display = $("stageL").style.display = isIA() ? "" : "none";
+  $("stageName").textContent = isIA() ? stage.name.replace(/^\d+ /, "") + " · guide DPS " + kfmt(stage.dps) : "Path of Building DPS " + kfmt(B.dps) + " with the build's own gear";
+  $("cmpGuide").textContent = isIA() ? "Guide item" : "Build's item";
+  $("gearBuild").textContent = isIA() ? "Infernal Army now" : B.name.replace(/ \(.*\)$/, "") + " now";
+  $("cmpMine").setAttribute("aria-pressed", st.mode === "mine");
+  $("cmpGuide").setAttribute("aria-pressed", st.mode === "guide");
+  if ($("paste").value !== st.text) $("paste").value = st.text;
+  renderGear(stage);
+  renderLevel();
+
+  const example = !st.text.trim();
+  const text = example ? EXAMPLE : st.text;
+  const it = C.parseItem(text);
+  const R = $("result");
+  if (!it.cls && !it.mods.length) { R.innerHTML = `<div class="empty">That does not look like item text. In game, hover an item and press Ctrl+C, then paste here.</div>`; return; }
+  const stats = C.statsOfParsed(it);
+  it.slot = slotFor(it);
+  if (!isIA() && it.slot && !(it.slot === "Ring" ? B.slots["Ring 1"] : B.slots[it.slot])) it.slot = null;
+  if (!isIA() && it.slot && it.slot !== "Ring" && C.CLASS_CAT[it.cls] && /^(Weapon)/.test(it.slot)) {
+    const S = B.slots[it.slot], same = Object.keys(C.CLASS_CAT).find((c) => C.CLASS_CAT[c] === C.CLASS_CAT[it.cls]);
+    if (S && S.base !== it.base && !S.bases[it.base]) it.slot = null; // another weapon type than the build uses
+  }
+  let body = "";
+  const uniq = C.BUILD_UNIQUES[it.name];
+  if (it.unidentified) body += `<div class="note">This item is unidentified. Identify it first, the checker needs its mods.</div>`;
+  if (uniq && isIA()) body += `<div class="note"><b>${esc(it.name)}:</b> ${esc(uniq)}</div>`;
+
+  if (!it.slot) {
+    const why = /Flasks|Charms/.test(it.cls) ? (isIA() ? "Flasks and charms are not scored. Use a life flask and a mana flask with charge regeneration, plus Thawing, Staunching and Grounding charms." : "Flasks and charms are not scored.") : "The build does not use this item type. Check what it is worth, then sell it or salvage it.";
+    R.innerHTML = `<div class="res">${example ? '<p class="ex">Example item, paste your own</p>' : ""}<div class="verdict same"><div><b>Not for this build</b><div class="vs">${esc(it.cls || "Unknown item class")}</div></div></div><div class="note">${why}</div>${body}${tooltip(it, stats)}
+      ${example ? "" : `<div class="row"><button data-sell="1">What is it worth?</button></div>`}</div>`;
+    R.querySelectorAll("[data-sell]").forEach((b) => (b.onclick = () => openSell(it, b)));
+    return;
+  }
+  const cands = currentFor(it.slot, stage);
+  if (!cands.length) cands.push({ label: "an empty " + sn(it.slot).toLowerCase() + " slot (the guide has none yet)", stats: C.statsOf([], {}), mods: [], slot: it.slot, empty: true });
+  let best = null;
+  for (const c of cands) {
+    const r = isIA() ? C.compare(stats, c.stats, stage) : C.compareGeneric(it, c.cur, B, c.slot);
+    if (!best || r.dpsPct + r.ehpPct * 0.3 > best.r.dpsPct + best.r.ehpPct * 0.3) best = { c, r };
+  }
+  const { c, r } = best;
+  const shown = isIA() ? stats : Object.assign({}, stats, { other: r.other || [] });
+  const ehpTxt = !isIA() && Math.abs(r.ehpPct) >= 0.05 ? `<div class="stat"><span>Effective HP</span><span class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%</span></div>` : "";
+  const sellNote = r.tone === "bad" || r.tone === "same" ? `<div class="note">Not an upgrade. Check what it is worth before you sell or salvage it.</div>` : "";
+  const anoint = c.mods.find((m) => /^Allocates /.test(m));
+  if (anoint && !it.mods.some((m) => /^Allocates /.test(m))) r.warn.push(`The old amulet has an anoint (${anoint}). Anoint this one the same way, or you lose that passive.`);
+  if (it.slot === "Jewel" && !c.empty && isIA()) {
+    const empty = C.compare(stats, C.statsOf([], {}), stage);
+    body += `<div class="note">In an empty jewel socket instead: ${fmt(empty.dpsPct, 1)}% damage, ${fmt(empty.es)} energy shield.</div>`;
+  }
+  const resRows = ["Fire", "Cold", "Lightning", "Chaos"].filter((e) => r.res[e].delta).map((e) => `<div class="stat"><span>${e} resistance</span><span class="${cls(r.res[e].delta)}">${fmt(r.res[e].delta)}%</span></div>`).join("");
+  const attrRows = ["Str", "Int", "Dex"].filter((a) => r.d[a]).map((a) => `<div class="stat"><span>${{ Str: "Strength", Int: "Intelligence", Dex: "Dexterity" }[a]}</span><span class="${cls(r.d[a])}">${fmt(r.d[a])}</span></div>`).join("");
+  const arsTxt = r.ars ? `<div class="stat"><span>${esc(stage.units || "Arsonists")}</span><span class="${cls(r.ars)}">${fmt(r.ars)}</span></div>` : "";
+  const spiritTxt = Math.abs(r.spiritDelta) >= 0.5 ? `<div class="stat"><span>Spirit</span><span class="${cls(r.spiritDelta)}">${fmt(r.spiritDelta)}</span></div>` : "";
+  const msTxt = r.d.ms ? `<div class="stat"><span>Movement speed</span><span class="${cls(r.d.ms)}">${fmt(r.d.ms)}%</span></div>` : "";
+  const saveBtns = it.slot === "Ring"
+    ? `<button data-save="Ring 1">Save as my left ring</button><button data-save="Ring 2">Save as my right ring</button>`
+    : it.slot === "Jewel" ? "" : `<button data-save="${it.slot}">Save as what I wear</button>`;
+  R.innerHTML = `<div class="res">
+    ${example ? '<p class="ex">Example item, paste your own</p>' : ""}
+    <div class="verdict ${r.tone}"><div><b>${esc(r.verdict)}</b><div class="vs">vs ${esc(c.label)}</div></div>
+      <div class="big ${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage · ${kfmt(isIA() ? stage.dps : B.dps)} → ${kfmt(r.dpsAfter)}</small></div></div>
+    ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}${body}${example ? "" : sellNote}
+    <div class="two">
+      <div class="stats">
+        <div class="stat"><span>Life</span><span class="${cls(r.life)}">${fmt(r.life)}</span></div>
+        <div class="stat"><span>Energy shield</span><span class="${cls(r.es)}">${fmt(r.es)}</span></div>
+        ${ehpTxt}${arsTxt}${spiritTxt}${msTxt}${resRows}${attrRows}
+      </div>
+      ${tooltip(it, shown)}
+    </div>
+    <div class="row">${example ? "" : saveBtns}<button data-trade="${it.slot === "Ring" ? c.slot : it.slot}">Find upgrades on trade</button>${example ? "" : `<button data-sell="1">What is it worth?</button>`}</div>
+  </div>`;
+  R.querySelectorAll("[data-save]").forEach((b) => (b.onclick = () => { gearOf()[b.dataset.save] = text; save(); render(); }));
+  R.querySelectorAll("[data-sell]").forEach((b) => (b.onclick = () => openSell(it, b)));
+  R.querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
+}
+
+function renderGear(stage) {
+  const G = gearOf(), B = BLD();
+  $("gearList").innerHTML = SLOTS.filter((s) => isIA() || B.slots[s]).map((s) => {
+    const t = G[s];
+    const p = t ? C.parseItem(t) : null;
+    const g = isIA() ? stage.items.find((x) => x.slot === s) : { name: B.slots[s].name };
+    const sub = p ? esc((p.name !== p.base ? p.name + ", " : "") + p.base) : g ? (isIA() ? "Guide: " : "Build: ") + esc(g.name.replace(/^Dia /, "")) : "Nothing saved";
+    return `<div class="slot">${isIA() ? `<img src="art/${ICON[s]}.png" alt="">` : ""}<div><b>${sn(s)}</b><span>${sub}</span></div><div class="acts"><button data-trade="${s}" aria-label="Find upgrades for ${sn(s)}">Upgrades</button>${t ? `<button data-forget="${s}" aria-label="Forget ${sn(s)}">Forget</button>` : ""}</div></div>`;
+  }).join("");
+  $("gearView").innerHTML = SLOTS.filter((s) => isIA() || B.slots[s]).map((s) => {
+    const t = G[s];
+    let it, mine = !!t;
+    if (t) it = C.parseItem(t);
+    else if (isIA()) { const g = stage.items.find((x) => x.slot === s); if (!g) return ""; it = { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : {}, mods: g.mods, kinds: [] }; }
+    else { const S = B.slots[s]; it = { name: S.name, base: S.base, rarity: S.rar, props: {}, mods: S.mods, kinds: [] }; }
+    it.slot = isIA() ? s : null;
+    return `<div><p class="lab">${esc(sn(s))}${mine ? "" : ` <em>· ${isIA() ? "guide" : "build"} item, not saved</em>`}</p>${tooltip(it, { other: [] })}</div>`;
+  }).join("");
+  $("gearList").querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
+  $("gearList").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete gearOf()[b.dataset.forget]; save(); render(); }));
+}
+
+/* ---------- trade search ---------- */
+$("league").value = st.league || ""; $("maxPrice").value = st.maxPrice || "";
+$("league").addEventListener("input", () => { st.league = $("league").value.trim(); save(); });
+$("maxPrice").addEventListener("input", () => { st.maxPrice = $("maxPrice").value.replace(/[^0-9.]/g, ""); save(); });
+async function openTrade(slot, btn) {
+  const stage = STAGES[st.stage] || STAGES[0];
+  const cand = currentFor(slot, stage)[0];
+  const cur = cand ? cand.stats : null;
+  try {
+    const r = isIA()
+      ? await C.tradeUrl(slot, stage, cur, { league: st.league || "Standard", maxPrice: +st.maxPrice || 0, esMin: cur && cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot) ? cur.es * 0.9 : 0 })
+      : await C.tradeUrlGeneric(slot, BLD(), cand && cand.cur, { league: st.league || "Standard", maxPrice: +st.maxPrice || 0 });
+    const a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+    btn.insertAdjacentHTML("afterend", `<a class="mute" style="font-size:13px;margin-left:6px" href="${esc(r.url)}" target="_blank" rel="noopener">Open search</a>`);
+  } catch (e) { btn.textContent = "Could not build the search"; }
+}
+
+async function openSell(it, btn) {
+  try {
+    const r = await C.sellUrl(it, { league: st.league || "Standard" });
+    const a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+    btn.insertAdjacentHTML("afterend", `<a class="mute" style="font-size:13px;margin-left:6px" href="${esc(r.url)}" target="_blank" rel="noopener">Open price search</a>`);
+  } catch (e) { btn.textContent = "Could not build the search"; }
+}
+
+/* ---------- sync between devices ---------- */
+const SYNC = "PTS1.";
+async function packSync() {
+  const data = JSON.stringify({ gear: st.gear, gearB: st.gearB, done: st.done, league: st.league, maxPrice: st.maxPrice, build: st.build, stage: st.stage });
+  const buf = await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer();
+  let bin = ""; new Uint8Array(buf).forEach((b) => (bin += String.fromCharCode(b)));
+  return SYNC + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+async function unpackSync(code) {
+  const s = code.trim().slice(SYNC.length).replace(/-/g, "+").replace(/_/g, "/");
+  const bin = Uint8Array.from(atob(s + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+  return JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate"))).text());
+}
+$("syncMake").onclick = async () => {
+  const code = await packSync();
+  $("syncOut").hidden = false; $("syncOut").value = code; $("syncOut").select();
+  try { await navigator.clipboard.writeText(code); $("syncMsg").textContent = "Copied. Paste it into the import box on your other device."; }
+  catch (e) { $("syncMsg").textContent = "Copy the code below and paste it into the import box on your other device."; }
+};
+
+/* ---------- Path of Building import ---------- */
+$("pobImport").onclick = async () => {
+  $("pobMsg").textContent = "Reading…";
+  try {
+    if ($("pobCode").value.trim().startsWith(SYNC)) {
+      const d = await unpackSync($("pobCode").value);
+      for (const k of ["gear", "gearB", "done"]) if (d[k]) st[k] = Object.assign(st[k] || {}, d[k]);
+      for (const k of ["league", "maxPrice", "build", "stage"]) if (d[k] != null) st[k] = d[k];
+      if (st.build !== "ia" && !BUILDS[st.build]) st.build = "ia";
+      $("build").value = st.build; $("league").value = st.league || ""; $("maxPrice").value = st.maxPrice || "";
+      save(); render(); renderEnd();
+      const n = Object.keys(st.gear).length + Object.values(st.gearB).reduce((a, g) => a + Object.keys(g).length, 0);
+      $("pobMsg").textContent = `Loaded ${n} saved items, your checklists and trade settings.`;
+      $("pobCode").value = "";
+      return;
+    }
+    const list = await C.decodePoB($("pobCode").value);
+    const G = gearOf();
+    list.forEach(({ slot, text }) => (G[slot] = text));
+    save(); render();
+    $("pobMsg").textContent = `Saved ${list.length} items: ${list.map((x) => sn(x.slot)).join(", ")}.`;
+    $("pobCode").value = "";
+  } catch (e) { $("pobMsg").textContent = e.message || "Could not read that code."; }
+};
+
+/* ---------- endgame ---------- */
+function renderEnd() {
+  const E = ENDGAME;
+  const steps = E.steps.map((x, j) => `<label class="${st.done["e" + j] ? "done" : ""}"><input type="checkbox" data-e="${j}" ${st.done["e" + j] ? "checked" : ""}><span><b>${j + 1}. ${esc(x.t)}</b><small>${esc(x.s)}</small>${x.warn ? `<small style="color:var(--mixed)">${esc(x.warn)}</small>` : ""}</span></label>`).join("");
+  const done = E.steps.filter((x, j) => st.done["e" + j]).length;
+  $("endProg").textContent = `${done} of ${E.steps.length} done`;
+  const table = (head, rows) => `<div style="overflow-x:auto"><table class="tiers"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  $("endBody").innerHTML = `
+    <div class="two">
+      <div><h3>Steps</h3><div class="chkl">${steps}</div></div>
+      <div>
+        <h3>For this build</h3><ul class="steps">${E.build.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h3 style="margin-top:18px">Waystone tiers</h3>${table(["Tier", "Area level", "Craft with"], E.tiers)}
+        <h3 style="margin-top:18px">Keeping Waystones</h3><ul class="steps">${E.sustain.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h3 style="margin-top:18px">Atlas tree order</h3>${table(["Points", "Take"], E.atlas)}
+        <p class="mute" style="font-size:14px;margin-top:6px">The 1.0 guides give the order by kind of node, not exact node names yet.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:22px">Pinnacle bosses</h3>${table(["Boss", "Where", "Key"], E.pinnacles)}
+    <h3 style="margin-top:22px">Maps that fail for good if you die</h3><p>${E.failmaps.map(esc).join(", ")}. Go in with capped resistances and a plain Waystone.</p>
+    <p class="mute" style="font-size:14px">Sources: ${E.sources.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}.</p>`;
+  $("endBody").querySelectorAll("input[data-e]").forEach((c) => (c.onchange = () => { const k = "e" + c.dataset.e; if (c.checked) st.done[k] = 1; else delete st.done[k]; save(); renderEnd(); }));
+}
+
+/* ---------- levelling checklist ---------- */
+$("lvlStages").innerHTML = STAGES.map((s, i) => `<button data-i="${i}">${String(i + 1).padStart(2, "0")}</button>`).join("");
+$("lvlStages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.stage = +b.dataset.i; save(); render(); if (embedded) try { parent.guideSetStage(st.stage); } catch (err) {} });
+const KIND = { K: "Keystone", N: "Notable", J: "Jewel socket", A: "Ascendancy" };
+function renderLevel() {
+  const i = st.stage, P = PLAN[i];
+  document.querySelectorAll("#lvlStages button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === i));
+  const item = (key, title, sub, kind) => `<label class="${st.done[key] ? "done" : ""}"><input type="checkbox" data-k="${esc(key)}" ${st.done[key] ? "checked" : ""}><span><b>${esc(title)}</b>${kind ? `<span class="kind">${kind}</span>` : ""}${sub ? `<small>${esc(sub)}</small>` : ""}</span></label>`;
+  const road = P.road.map((r, j) => item(`r${i}-${j}`, r[0] + ": " + r[1], r[2].join(" "))).join("");
+  const add = P.add.map((n) => item(`n${i}-${n.n}`, n.n, n.s, KIND[n.k] || "")).join("");
+  const rem = P.rem.map((n) => item(`x${i}-${n.n}`, "Refund " + n.n, n.s, KIND[n.k] || "")).join("");
+  const gems = P.gems.map((g) => `<div class="gem"><b>${esc(g[0])}</b><span>${esc(g[1])}</span><ul>${g[2].map((x) => `<li>${esc(x.replace(/^\*/, ""))}</li>`).join("")}</ul></div>`).join("");
+  const keys = [...P.road.map((r, j) => `r${i}-${j}`), ...P.add.map((n) => `n${i}-${n.n}`), ...P.rem.map((n) => `x${i}-${n.n}`)];
+  const done = keys.filter((k) => st.done[k]).length;
+  $("lvlProg").textContent = `${done} of ${keys.length} done at stage ${String(i + 1).padStart(2, "0")}`;
+  $("lvlBody").innerHTML = `
+    <h3>${esc(P.h)} · ${esc(P.m)}</h3><p class="mute">${esc(P.x)}</p>
+    ${road ? `<h3 style="margin-top:14px">Steps</h3><div class="chkl">${road}</div>` : ""}
+    <h3>Passives to take${P.addSmall ? ` <span class="mute" style="font-weight:500">plus ${P.addSmall} small passives on the way (see the guide's tree)</span>` : ""}</h3>
+    <div class="chkl">${add || '<p class="mute">No new notables at this stage.</p>'}</div>
+    ${rem || P.remSmall ? `<h3>Refund</h3><div class="chkl">${rem}${P.remSmall ? `<p class="mute">and ${P.remSmall} small passives</p>` : ""}</div>` : ""}
+    <h3>Gem setups</h3><div class="gems">${gems}</div>`;
+  $("lvlBody").querySelectorAll("input[data-k]").forEach((c) => (c.onchange = () => { if (c.checked) st.done[c.dataset.k] = 1; else delete st.done[c.dataset.k]; save(); renderLevel(); }));
+}
+
+/* ---------- crafting ---------- */
+const METHOD = {
+  "Rattling Sceptre": { base: "White Rattling Sceptre, item level 82 (78 is enough for +4 minion levels). It is the only sceptre that gives the free Skeletal Warriors.",
+    steps: ["Greater or Perfect Orb of Transmutation, then Augmentation, until you have a minion level prefix (Overseer's +3 or Slavedriver's +4). Reroll the magic item until you do.",
+      "Regal Orb. Add an Omen of Sinistral Coronation to force a prefix (Spirit % or ally damage) or Dextral for an ally attack speed suffix.",
+      "Fill with Exalted Orbs (Greater or Perfect for higher tiers). Omens of Sinistral or Dextral Exaltation pick the side you still need.",
+      "Last open slot: a Preserved Jawbone. Desecrated weapon mods can roll minion levels and ally damage.",
+      "Bad mod: Omen of Sinistral or Dextral Annulment with an Orb of Annulment removes only from that side."],
+    want: "Prefixes: minion levels, Spirit %, ally damage % or added fire. Suffixes: ally attack speed, then crit." },
+  "Amulet": { base: "Item level 75+ (needed for +3 minion levels). Solar Amulet adds Spirit, Bloodstone adds life, Lapis adds Intelligence.",
+    steps: ["Greater or Perfect Transmutation and Augmentation until you hit of the Overseer (+3) or of the Despot (+2) minion levels.",
+      "Regal Orb with an Omen of Sinistral Coronation to add a prefix: you want Spirit (Countess' 47 to 50).",
+      "Exalt with Omens of Sinistral Exaltation for life or energy shield, Dextral for resistances and Intelligence.",
+      "Last slot: a Preserved Collarbone (amulet, ring and belt bone).",
+      "Anoint it like your old amulet so you keep that passive."],
+    want: "Suffix: minion levels. Prefixes: Spirit, life, energy shield. Suffixes: resistances, Intelligence." },
+  "Helmet": { base: "Any energy shield or armour/ES helmet, item level 41+ (+2 minion levels is the helmet maximum).",
+    steps: ["Orb of Transmutation and Augmentation until you hit of the Despot (+2 minion levels). This is cheap, any item level 41+ helmet can roll it.",
+      "Regal Orb, then Exalted Orbs with Sinistral Exaltation for life and energy shield %.",
+      "Fill suffixes with resistances. Preserved Rib for the last slot."],
+    want: "Suffix: +2 minion levels. Prefixes: life, energy shield %. Suffixes: resistances." },
+  "Body Armour": { base: "Item level 78+ energy shield base (Vile Robe, Enlightened Robe, Arcane Raiment) for Queen's Spirit (57 to 61).",
+    steps: ["Perfect Transmutation and Augmentation for a high Spirit prefix (Queen's or Princess').",
+      "Regal Orb, then Exalted Orbs with Sinistral Exaltation for energy shield % and life.",
+      "Dextral Exaltation for resistances. Preserved Rib for the last slot."],
+    want: "Prefixes: Spirit, energy shield %, life. Suffixes: resistances." },
+  "Sapphire jewel": { base: "Sapphire (the Intelligence jewel) has the minion mods.",
+    steps: ["Transmute and Augment for Authoritative (minion damage) plus of Orchestration (minion attack and cast speed).",
+      "Regal and Exalt for minion crit damage and energy shield %. A Preserved Cranium is the jewel bone."],
+    want: "Minion damage, minion attack and cast speed, minion crit damage, energy shield %." },
+};
+function renderCraft() {
+  const tabs = Object.keys(CRAFT);
+  if (!tabs.includes(st.craft)) st.craft = tabs[0];
+  $("craftTabs").innerHTML = tabs.map((t) => `<button data-c="${esc(t)}" aria-pressed="${t === st.craft}">${esc(t)}</button>`).join("");
+  $("craftTabs").querySelectorAll("button").forEach((b) => (b.onclick = () => { st.craft = b.dataset.c; save(); renderCraft(); }));
+  const M = METHOD[st.craft] || { steps: [] };
+  const rows = CRAFT[st.craft].map((g) => {
+    const top = g.tiers.slice(-3).reverse();
+    return top.map((t, j) => `<tr>${j ? "<td></td>" : `<td rowspan="1"><b>${esc(g.label)}</b><br><span class="mute" style="font-size:13px">${g.type}</span></td>`}<td>${esc(t.name)}</td><td>ilvl ${t.ilvl}</td><td>${esc(t.text.replace(/\//g, ", "))}</td></tr>`).join("");
+  }).join("");
+  $("craftBody").innerHTML = `<div class="two"><div>
+      <h3>Base</h3><p>${esc(M.base || "")}</p><h3>Aim for</h3><p>${esc(M.want || "")}</p>
+      <h3>Steps</h3><ol class="steps">${M.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol>
+      <p class="mute" style="font-size:14px">Currency and omens as they work in 1.0. Prices change daily, so check them before a big craft.</p>
+    </div><div class="scroll"><table class="tiers"><thead><tr><th>Mod</th><th>Tier name</th><th>Needs</th><th>Rolls</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="mute" style="font-size:14px;margin-top:8px">Top three tiers of each mod. Magic items show the tier name in their title, so you can spot them on the ground.</p></div></div>`;
+}
+
+/* ---------- map mods ---------- */
+const MAPMODS = [
+  ["skip", "+20 to 40% monster elemental resistances", "−6% to −12% damage (Path of Building). Most of your damage is elemental."],
+  ["skip", "Curses have 20 to 50% less effect on monsters", "−4% to −11% damage: Elemental Weakness from the Magus is a big multiplier. Together with the resistance mod: −23%."],
+  ["skip", "Player maximum resistances −3 to −10%", "Every elemental hit lands harder on you. Dangerous with Altered Flesh turning hits into fire."],
+  ["skip", "Players have 20 to 40% less recovery rate of life and energy shield", "Slower energy shield recharge and weaker flasks. Your life and ES pool refills slowly."],
+  ["care", "Monster damage penetrates 6 to 16% elemental resistances", "You and your minions take more elemental damage. Fine on a low tier, risky high up."],
+  ["care", "Monsters deal 5 to 24% of damage as extra chaos", "Chaos is the resistance that is hardest to cap. Keep it at 75% (the guide gear does)."],
+  ["care", "Monsters deal 5 to 24% of damage as extra cold, fire or lightning", "Minions die faster. The Cleric revives them, but bosses get harder."],
+  ["care", "Monsters' critical hit chance +80 to 300%", "Big spikes on minions and you. Watch for Vaal Guards dying on bosses."],
+  ["care", "Monster life +10 to 30%", "Up to −23% effective clear speed."],
+  ["care", "Monsters gain 12 to 25% of life as energy shield", "Works like more monster life: up to −20% effective damage."],
+  ["care", "Monsters are evasive", "Your minions attack, so some hits miss."],
+  ["care", "Monsters' attack, cast and movement speed +10 to 15%", "More pressure on minions and you."],
+  ["care", "Players periodically cursed with Elemental Weakness", "Your resistances drop below cap while cursed."],
+  ["care", "Players have 20 to 35% reduced flask charges", "Life flask lasts less. Fine with charge regeneration."],
+  ["ok", "Monsters are armoured / take reduced extra crit damage", "No real change: crit is a small part of your damage."],
+  ["ok", "Monster accuracy, armour break, stun buildup, ailment threshold", "You stand behind your minions; these barely matter."],
+  ["ok", "Monsters inflict bleeding or poison on hit", "Staunching Charm handles bleed. Poison is minor at capped chaos resistance."],
+  ["ok", "Periodic Enfeeble or Temporal Chains on players", "Enfeeble lowers your damage, not your minions'. Temporal Chains is just slow."],
+  ["ok", "Patches of ignited, chilled or shocked ground", "Fire resistance is overcapped; Thawing and Grounding charms cover the rest."],
+  ["ok", "Players have less cooldown recovery", "Only your own skills. The Vaal Guards' grenade cooldown is not affected (checked in Path of Building)."],
+];
+$("mapList").innerHTML = MAPMODS.map(([t, m, w]) => `<div class="mm ${t}"><span class="t">${{ skip: "Skip", care: "Careful", ok: "Fine" }[t]}</span><span><b>${esc(m)}</b></span><span>${esc(w)}</span></div>`).join("");
+
+/* filter legend: the label styles used in the .filter files */
+const LAB = [
+  ["Bones of Ullr", "background:#ff7028;color:#000;border:2px solid #fff", "Build uniques: Bones of Ullr, Prism Guardian (any unique crest shield), Prism of Belief, Voices. Big sound, orange star on the map."],
+  ["Despot's Rattling Sceptre", "background:#6e1e08;color:#ffe6c8;border:2px solid #ff7028", "Top items: magic sceptres with +2 to +4 minion levels, 51%+ Spirit, 90%+ ally damage or top added fire; helmets and amulets with +2 or +3 minion levels; body armours and amulets with 43+ Spirit; minion jewels with two good mods; rare Rattling Sceptres ilvl 78+ and rare amulets ilvl 75+ in maps."],
+  ["Rare Sceptre", "background:rgba(55,18,6,.9);color:#ffc896;border:2px solid #ff7028", "Worth a look: any rare sceptre, rare Sapphire jewels, rare energy shield bases (best bases ilvl 75+ in maps), and in the campaign every rare amulet, ring, belt and energy shield armour piece."],
+  ["Rattling Sceptre", "color:#c8c8c8;border:2px solid rgba(255,112,40,.8);background:#000", "Crafting bases: white or magic Rattling Sceptres (ilvl 78+ in maps), and the Thawing, Staunching and Grounding charms the build uses."],
+];
+$("labels").innerHTML = LAB.map(([t, s, d]) => `<div class="lab"><span style="${s}">${esc(t)}</span><span>${esc(d)}</span></div>`).join("");
+
+renderCraft();
+renderEnd();
+render();
+}
+</script>
+</body>
+</html>

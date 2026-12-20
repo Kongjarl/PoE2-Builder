@@ -4,13 +4,15 @@ assemble(kind, data_dir, out_dir) -> out_dir
   kind "guide":      data_dir has stages.js, build.js, tree.json
   kind "candidates": data_dir has cands.js (REQ, CANDS)
   kind "library":    data_dir has lib.js (LIB)
-The output folder holds index.html + data.js (+ tree.json for guides, + art/ when game_art.py ran), ready for publish_files.
+The output folder holds index.html + data.js (+ tree.json for guides, + art/ when game_art.py ran, + the
+item checker in BUILD.tools, e.g. tools/, when data_dir has loot/), ready for publish_files.
 An optional art.js in data_dir (from game_art.py) is appended to data.js.
 """
 import html, os, re, shutil, subprocess, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL = os.path.join(ROOT, "_template")
+TOOL_FILES = ["index.html", "checker.js", "data.js", "extra.js", "builds.js", "stats.js", "endgame.js"]
 PARTS = {"guide": ["stages.js", "build.js"], "candidates": ["cands.js"], "library": ["lib.js"]}
 
 
@@ -40,6 +42,18 @@ def assemble(kind, data_dir, out_dir):
         shutil.copytree(os.path.join(data_dir, "art"), os.path.join(out_dir, "art"))
     if kind == "guide":
         shutil.copyfile(os.path.join(data_dir, "tree.json"), os.path.join(out_dir, "tree.json"))
+        # optional item checker / gear tools (BUILD.tools, e.g. "tools/"): copied from data_dir/loot
+        tools = m.get("tools")
+        if tools and os.path.isdir(os.path.join(data_dir, "loot")):
+            src, dst = os.path.join(data_dir, "loot"), os.path.join(out_dir, tools)
+            shutil.rmtree(dst, ignore_errors=True)
+            os.makedirs(dst)
+            for f in TOOL_FILES:
+                if os.path.exists(os.path.join(src, f)):
+                    shutil.copyfile(os.path.join(src, f), os.path.join(dst, f))
+            for d in ("art", "filters"):
+                if os.path.isdir(os.path.join(src, d)):
+                    shutil.copytree(os.path.join(src, d), os.path.join(dst, d))
     return out_dir
 
 
