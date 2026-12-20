@@ -1,7 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
 <PathOfBuilding2>
   <Build targetVersion="0_1" viewMode="TREE" level="96" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" characterLevelAutoMode="true"><Spectre id="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" /></Build>
-  <Notes>^xE8B86BINFERNAL ARMY - 1.0 ONE-BUTTON EDITION (for Mads)^7
+  <Notes>^xE8B86B20 DEC 2026 | GRENADE VAAL GUARDS (PoB 0.27.0)^7
+- Vaal Guards are now set to their grenade skill (Explosive Grenade) in PoB. Before, PoB used their melee punch, which hid most of their damage.
+- 04: 5 Vaal Guards replace the 6 Arsonists after Utzaal. 05: 10 Guards. 06/08: 12 Guards + 1 Arsonist. 07/09: 13 Guards.
+- Guard link: Fire Attunement, Feeding Frenzy II, Heavy Projectiles II, Chaos Attunement, Muster (05 drops Heavy Projectiles).
+- Premium Prism of Belief: +3 Summon Spectre Skills instead of Arsonist.
+- Concentrated Area adds ~12% single-target but halves grenade area: boss-only swap. Controlled Destruction shows big numbers in PoB but cannot support attacks: do not use.
+- Quest rewards are on the passive tree (PoB 0.27).
+
+^xE8B86BINFERNAL ARMY - 1.0 ONE-BUTTON EDITION (for Mads)^7
 Based on Dia's Infernal Army v0.14. Recalculated in Path of Building 0.26.0 (PoE2 1.0 data), 14 Dec 2026.
 Changes vs v0.14 (only Skeletal Arsonist supports changed; tree, gear and config unchanged):
 - 03: Rapid Attacks I -&gt; Elemental Armament I.  04: Rapid Attacks II -&gt; Elemental Armament II.
@@ -300,7 +308,7 @@ Rarity: UNIQUE
 Prism of Belief
 Diamond
 Implicits: 0
-+3 to Level of all Skeletal Arsonist Skills
++3 to Level of all Summon Spectre Skills
 Corrupted
 </Item>
     <Item id="6">
@@ -510,17 +518,8 @@ Has 3 Charm Slots
   </Items>
   <Skills activeSkillSet="1" defaultGemLevel="characterLevel" defaultGemQuality="0" sortGemsByDPS="true" showSupportGemTypes="ALL" sortGemsByDPSField="CombinedDPS">
     <SkillSet id="1" title="07 | Level 96 | Premium">
-      <Skill enabled="true" includeInFullDPS="true" groupCount="17" label="17 Arsonists | adjust to actual Spirit" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
-        <Gem nameSpec="Skeletal Arsonist" skillId="SummonSkeletalArsonistsPlayer" gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" variantId="SkeletalArsonist" level="21" quality="20" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="true" corruptLevel="1" />
-        <Gem nameSpec="Fire Attunement" skillId="SupportAddedFireDamagePlayer" gemId="Metadata/Items/Gems/SkillGemAddedFireDamageSupport" variantId="AddedFireDamageSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Feeding Frenzy II" skillId="SupportFeedingFrenzyPlayerTwo" gemId="Metadata/Items/Gems/SkillGemFeedingFrenzySupportTwo" variantId="FeedingFrenzySupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Elemental Penetration" skillId="SupportElementalPenetrationPlayer" gemId="Metadata/Items/Gems/SkillGemElementalPenetrationSupport" variantId="ElementalPenetrationSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Xoph's Pyre" skillId="SupportXophsPyrePlayer" gemId="Metadata/Items/Gems/SkillGemXophsPyreSupport" variantId="XophsPyreSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Muster" skillId="SupportMusterPlayer" gemId="Metadata/Items/Gems/SkillGemMusterSupport" variantId="MusterSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /></Skill>
-      <Skill enabled="true" includeInFullDPS="true" groupCount="1" label="1 Vaal Guard spectres (bind in Act 3)" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
-        <Gem nameSpec="Spectre: Vaal Guard" skillId="SummonSpectrePlayer" gemId="Metadata/Items/Gems/SkillGemSummonSpectre" variantId="SummonSpectre" level="20" quality="20" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" skillMinion="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionCalcs="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" />
-        <Gem nameSpec="Fire Attunement" skillId="SupportAddedFireDamagePlayer" gemId="Metadata/Items/Gems/SupportGemFireInfusion" variantId="AddedFireDamageSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
-        <Gem nameSpec="Feeding Frenzy II" skillId="SupportFeedingFrenzyPlayerTwo" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" variantId="FeedingFrenzySupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
-        <Gem nameSpec="Rapid Attacks II" skillId="SupportRapidAttacksPlayerTwo" gemId="Metadata/Items/Gems/SupportGemMartialTempoTwo" variantId="RapidAttacksSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
-        <Gem nameSpec="Culling Strike II" skillId="SupportCullingStrikePlayerTwo" gemId="Metadata/Items/Gems/SkillGemCullingStrikeSupportTwo" variantId="CullingStrikeSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
-        <Gem nameSpec="Muster" skillId="SupportMusterPlayer" gemId="Metadata/Items/Gem/SupportGemMuster" variantId="MusterSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
-      </Skill>
+      
+      <Skill enabled="true" includeInFullDPS="true" groupCount="13" label="13 Vaal Guards | grenade variant, bind in Utzaal (Act 3)" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1"><Gem nameSpec="Spectre: Vaal Guard" skillId="SummonSpectrePlayer" gemId="Metadata/Items/Gems/SkillGemSummonSpectre" variantId="SummonSpectre" level="20" quality="20" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" skillMinion="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionCalcs="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionSkill="2" skillMinionSkillCalcs="2" /><Gem nameSpec="Fire Attunement" skillId="SupportAddedFireDamagePlayer" gemId="Metadata/Items/Gems/SkillGemAddedFireDamageSupport" variantId="AddedFireDamageSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Feeding Frenzy II" skillId="SupportFeedingFrenzyPlayerTwo" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" variantId="FeedingFrenzySupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Heavy Projectiles II" skillId="SupportProjectileDecelerationPlayerTwo" gemId="Metadata/Items/Gems/SupportGemDecelerationTwo" variantId="ProjectileDecelerationSupportTwo" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Chaos Attunement" skillId="SupportAddedChaosDamagePlayer" gemId="Metadata/Items/Gems/SkillGemAddedChaosDamageSupport" variantId="AddedChaosDamageSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /><Gem nameSpec="Muster" skillId="SupportMusterPlayer" gemId="Metadata/Items/Gem/SupportGemMuster" variantId="MusterSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" /></Skill>
       <Skill enabled="true" includeInFullDPS="false" groupCount="4" label="SRS | excluded from mapping DPS; Flame Wall" set1="true" set2="true" set3="true" mainActiveSkill="1" mainActiveSkillCalcs="1">
         <Gem nameSpec="Raging Spirits" skillId="RagingSpiritsPlayer" gemId="Metadata/Items/Gem/SkillGemRagingSpirits" variantId="RagingSpirits" level="21" quality="20" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="true" corruptLevel="1" />
         <Gem nameSpec="Fire Attunement" skillId="SupportAddedFireDamagePlayer" gemId="Metadata/Items/Gems/SupportGemFireInfusion" variantId="AddedFireDamageSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="false" count="1" corrupted="false" corruptLevel="0" />
