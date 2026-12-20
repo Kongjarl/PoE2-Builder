@@ -305,6 +305,9 @@
   // (defence counted at half value: 1% more life+ES = 0.5% damage). Resistances 3 points per 1%.
   const TRADE_CAT = { "Weapon 1": "weapon.sceptre", "Weapon 2": "armour.shield", Helmet: "armour.helmet", "Body Armour": "armour.chest",
     Gloves: "armour.gloves", Boots: "armour.boots", Amulet: "accessory.amulet", Belt: "accessory.belt", Ring: "accessory.ring", "Ring 1": "accessory.ring", "Ring 2": "accessory.ring", Jewel: "jewel" };
+  // Trade search weights: 1000 points = +100% damage. Only items at least MARGIN points (+3% damage
+  // or the same in life/ES) above the item you wear are listed.
+  const RESW = 0.5, MARGIN = 30;
   function tradeWeights(st, slot) {
     const P = 1000, eh = 0.5 * P / (st.life + st.es);
     const spiritPt = (st.arsDps / st.dps) * P / st.arsCost * st.spiritPer;
@@ -318,8 +321,10 @@
       ["explicit.stat_3057012405", st.w.critdmg * P], ["explicit.stat_1854213750", st.w.critdmg * P],
       ["explicit.stat_3981240776", spiritPt], ["explicit.stat_3984865854", spiritPt], ["explicit.stat_1416406066", spiritPt],
       ["pseudo.pseudo_total_life", st.lifePer * eh],
-      ["pseudo.pseudo_total_fire_resistance", 3], ["pseudo.pseudo_total_cold_resistance", 3],
-      ["pseudo.pseudo_total_lightning_resistance", 3], ["pseudo.pseudo_total_chaos_resistance", 2],
+      // Resistances only as a tie-breaker: 1000 points = +100% damage, so 1% resistance = 0.05% damage.
+      // (At 3 points per % they outweighed minion levels and the search filled up with resistance-only items.)
+      ["pseudo.pseudo_total_fire_resistance", RESW], ["pseudo.pseudo_total_cold_resistance", RESW],
+      ["pseudo.pseudo_total_lightning_resistance", RESW], ["pseudo.pseudo_total_chaos_resistance", RESW],
     ];
     if (!/Helmet|Body|Gloves|Boots|Weapon 2/.test(slot)) w.push(["explicit.stat_3489782002", st.esPer * eh], ["explicit.stat_2482852589", st.incESPer * eh]);
     if (slot === "Boots") w.push(["explicit.stat_2250533757", 10]);
@@ -334,13 +339,13 @@
       + s.crit * g("explicit.stat_1250712710") + s.critdmg * g("explicit.stat_3057012405")
       + (slot === "Weapon 1" ? Math.max(0, s.spirit - 100) : s.spirit) * g("explicit.stat_3981240776")
       + s.life * g("pseudo.pseudo_total_life") + s.ms * g("explicit.stat_2250533757")
-      + s.res.Fire * 3 + s.res.Cold * 3 + s.res.Lightning * 3 + s.res.Chaos * 2;
+      + (s.res.Fire + s.res.Cold + s.res.Lightning + s.res.Chaos) * RESW;
     if (!/Helmet|Body|Gloves|Boots|Weapon 2/.test(slot)) v += s.es * g("explicit.stat_3489782002") + s.incES * g("explicit.stat_2482852589");
     return v;
   }
   async function tradeUrl(slot, st, cur, opts) {
     const league = (opts && opts.league) || "Standard";
-    const min = cur ? Math.round(tradeScore(cur, st, slot) * 1.0 + 10) : 1;
+    const min = cur ? Math.round(tradeScore(cur, st, slot) + MARGIN) : 1;
     const filters = { type_filters: { filters: { category: { option: TRADE_CAT[slot] }, rarity: { option: "nonunique" } } } };
     if (slot === "Weapon 1") filters.type_filters.filters.category = { option: "weapon.sceptre" };
     if (opts && opts.maxPrice) filters.trade_filters = { filters: { price: { max: opts.maxPrice, option: opts.currency || "exalted" } } };
@@ -490,13 +495,12 @@
       const id = statId(k, "explicit", local);
       if (id && !/resistance$/i.test(k)) W[id] = Math.max(W[id] || 0, Math.round(w * 100) / 100);
     }
-    W["pseudo.pseudo_total_fire_resistance"] = 3; W["pseudo.pseudo_total_cold_resistance"] = 3;
-    W["pseudo.pseudo_total_lightning_resistance"] = 3; W["pseudo.pseudo_total_chaos_resistance"] = 2;
+    for (const e of ["fire", "cold", "lightning", "chaos"]) W[`pseudo.pseudo_total_${e}_resistance`] = RESW;
     const mods = cur ? cur.mods : S.mods;
     let score = 0;
     for (const l of mods) { const id = statId(l, "explicit", local); if (id && W[id]) score += W[id] * lineValue(l); }
-    const sr = statsOf(mods, {}).res; score += 3 * (sr.Fire + sr.Cold + sr.Lightning) + 2 * sr.Chaos;
-    const min = Math.round(score + 10);
+    const sr = statsOf(mods, {}).res; score += RESW * (sr.Fire + sr.Cold + sr.Lightning + sr.Chaos);
+    const min = Math.round(score + MARGIN);
     const cat = CLASS_CAT[TYPE_CLASS[S.type]] || null;
     const filters = { type_filters: { filters: { rarity: { option: "nonunique" } } } };
     if (cat) filters.type_filters.filters.category = { option: cat };
