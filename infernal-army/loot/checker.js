@@ -198,7 +198,162 @@
     return st.items.filter((g) => (TYPE_SLOT[g.type] || g.slot) === slot || (slot === "Ring" && /^Ring/.test(g.slot)) || (slot === "Jewel" && g.type === "Jewel"));
   }
 
-  const api = { parseItem, statsOf, statsOfParsed, statsOfGuide, compare, guideItems, resvModel, BUILD_UNIQUES, CLASS_SLOT, TYPE_SLOT };
+  // ---------------------------------------------------------------- energy shield from base data
+  // Same formula as PoB: (base ES + local flat) * (1 + local increases) * (1 + quality)
+  function localES(base, mods, quality) {
+    const B = (typeof BASES !== "undefined" ? BASES : root.BASES || {})[base];
+    if (!B || !B[1]) return null;
+    let flat = B[1], inc = 0, m;
+    for (const l of mods) {
+      if (/^Bonded:/i.test(l)) continue;
+      if ((m = l.match(/^\+(\d+) to maximum Energy Shield$/i))) flat += +m[1];
+      else if ((m = l.match(/^(\d+)% increased (?:Energy Shield|Armour and Energy Shield|Evasion and Energy Shield|Armour, Evasion and Energy Shield)$/i))) inc += +m[1];
+    }
+    return Math.round(flat * (1 + inc / 100) * (1 + (quality || 0) / 100));
+  }
+  const BASE_CLASS = { Sceptre: "Sceptres", Shield: "Crest Shields", Focus: "Foci", Helmet: "Helmets", "Body Armour": "Body Armours",
+    Gloves: "Gloves", Boots: "Boots", Amulet: "Amulets", Belt: "Belts", Ring: "Rings", Jewel: "Jewels" };
+
+  // ---------------------------------------------------------------- Path of Building codes
+  // A PoB code is base64url of zlib-deflated build XML. Returns [{slot, text}] for the active item set.
+  async function decodePoB(code) {
+    let s = String(code || "").trim();
+    const m = s.match(/[A-Za-z0-9_\-+/=]{200,}/);
+    if (!m) throw new Error("That is not a Path of Building code.");
+    s = m[0].replace(/-/g, "+").replace(/_/g, "/");
+    const bin = Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    const ds = new DecompressionStream("deflate");
+    const xml = await new Response(new Blob([bin]).stream().pipeThrough(ds)).text();
+    return pobItemsFromXML(xml);
+  }
+  function pobItemsFromXML(xml) {
+    const doc = new DOMParser().parseFromString(xml, "text/xml");
+    const itemsEl = doc.querySelector("Items");
+    if (!itemsEl) throw new Error("No items in that build.");
+    const items = {};
+    doc.querySelectorAll("Items > Item").forEach((it) => (items[it.getAttribute("id")] = it.textContent));
+    const active = itemsEl.getAttribute("activeItemSet") || "1";
+    let set = doc.querySelector(`Items > ItemSet[id="${active}"]`) || doc.querySelector("Items > ItemSet");
+    const slots = set ? set.querySelectorAll("Slot") : doc.querySelectorAll("Items > Slot");
+    const out = [];
+    slots.forEach((sl) => {
+      const name = sl.getAttribute("name"), id = sl.getAttribute("itemId");
+      if (id && id !== "0" && items[id] && /^(Weapon 1|Weapon 2|Helmet|Body Armour|Gloves|Boots|Amulet|Belt|Ring 1|Ring 2)$/.test(name)) out.push({ slot: name, text: pobToClipboard(items[id]) });
+    });
+    if (!out.length) throw new Error("No equipped items found in that build.");
+    return out;
+  }
+  // Turn PoB's raw item text into the in-game Ctrl+C layout that parseItem reads.
+  function pobToClipboard(raw) {
+    const lines = raw.replace(/\r/g, "").split("\n").map((l) => l.trim()).filter(Boolean);
+    let rarity = "", i = 0;
+    if (/^Rarity:/i.test(lines[0])) { rarity = lines[0].split(":")[1].trim(); i = 1; }
+    const name = lines[i++] || "";
+    let base = lines[i] && !/:/.test(lines[i]) && !/^\{/.test(lines[i]) ? lines[i++] : name;
+    let quality = 0, ilvl = 0, variant = null, implicits = 0, esProp = null, spiritProp = null;
+    const runes = [];
+    const mods = [];
+    for (; i < lines.length; i++) {
+      let l = lines[i], m;
+      if ((m = l.match(/^Quality:\s*\+?(\d+)/i))) { quality = +m[1]; continue; }
+      if ((m = l.match(/^Item Level:\s*(\d+)/i))) { ilvl = +m[1]; continue; }
+      if ((m = l.match(/^Selected Variant:\s*(\d+)/i))) { variant = +m[1]; continue; }
+      if ((m = l.match(/^Implicits:\s*(\d+)/i))) { implicits = +m[1]; continue; }
+      if ((m = l.match(/^Energy Shield:\s*(\d+)/i))) { esProp = +m[1]; continue; }
+      if ((m = l.match(/^Spirit:\s*(\d+)/i))) { spiritProp = +m[1]; continue; }
+      if ((m = l.match(/^Rune:\s*(.+)$/i))) { runes.push(m[1].trim()); continue; }
+      if (/^(Unique ID|LevelReq|Sockets|Rune|Prefix|Suffix|Has Alt Variant|Selected Alt Variant|League|Source|Limited to|Radius|Variant|Catalyst|CatalystQuality|Talisman Tier|Armour|Evasion|Ward|ArmourBasePercentile|EvasionBasePercentile|EnergyShieldBasePercentile|WardBasePercentile|Requires|Corrupted|Mirrored|Split|Crafted|Shaper|Elder|Note|Charm Slots|Quality \(|Mod Range)/i.test(l) && /:|^Corrupted$|^Mirrored$/.test(l)) continue;
+      const tags = [];
+      l = l.replace(/\{([^}]*)\}/g, (_, t) => { tags.push(t); return ""; }).trim();
+      const v = tags.find((t) => /^variant:/.test(t));
+      if (v && variant != null && !v.slice(8).split(",").map(Number).includes(variant)) continue;
+      const r = tags.find((t) => /^range:/.test(t));
+      const rr = r ? +r.slice(6) : 0.5;
+      l = l.replace(/\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g, (_, a, b) => { const x = +a + (+b - +a) * rr; return String(Number.isInteger(+a) && Number.isInteger(+b) ? Math.round(x) : Math.round(x * 10) / 10); });
+      if (l) mods.push(l);
+    }
+    const B = (typeof BASES !== "undefined" ? BASES : root.BASES || {})[base];
+    const cls = B ? BASE_CLASS[B[0]] || "" : "";
+    // socketed runes / soul cores: PoB stores only their names, so add their lines like the game shows them
+    const RU = typeof RUNES !== "undefined" ? RUNES : root.RUNES || {};
+    const t = B ? B[0] : "";
+    const keys = { Sceptre: ["sceptre", "weapon"], Shield: ["crest shield", "armour"], Focus: ["focus", "caster"], Helmet: ["helmet", "armour"],
+      "Body Armour": ["body armour", "armour"], Gloves: ["gloves", "armour"], Boots: ["boots", "armour"] }[t] || [];
+    for (const rn of runes) {
+      const r = RU[rn]; if (!r) continue;
+      const k = keys.find((x) => r[x]); if (k) mods.unshift(...r[k]);
+    }
+    const props = [];
+    const es = esProp != null ? esProp : localES(base, mods, quality);
+    if (B && B[1] && es) props.push("Energy Shield: " + es);
+    if (B && B[0] === "Sceptre") {
+      let inc = 0, flat = 0, m;
+      for (const l of mods) { if ((m = l.match(/^(\d+)% increased Spirit$/i))) inc += +m[1]; else if ((m = l.match(/^\+(\d+) to Spirit$/i))) flat += +m[1]; }
+      props.push("Spirit: " + (spiritProp != null ? spiritProp : Math.round((B[4] + flat) * (1 + inc / 100))));
+    }
+    const rr = rarity ? rarity.charAt(0) + rarity.slice(1).toLowerCase() : "Rare";
+    return [`Item Class: ${cls}`, `Rarity: ${rr}`, name, base, "--------", ...props, ...(props.length ? ["--------"] : []),
+      ...(ilvl ? [`Item Level: ${ilvl}`, "--------"] : []), ...mods].join("\n");
+  }
+
+  // ---------------------------------------------------------------- trade search
+  // Weighted-sum search on the official PoE2 trade site. 1 weight point ~ 0.1% of the stage's damage
+  // (defence counted at half value: 1% more life+ES = 0.5% damage). Resistances 3 points per 1%.
+  const TRADE_CAT = { "Weapon 1": "weapon.sceptre", "Weapon 2": "armour.shield", Helmet: "armour.helmet", "Body Armour": "armour.chest",
+    Gloves: "armour.gloves", Boots: "armour.boots", Amulet: "accessory.amulet", Belt: "accessory.belt", Ring: "accessory.ring", "Ring 1": "accessory.ring", "Ring 2": "accessory.ring", Jewel: "jewel" };
+  function tradeWeights(st, slot) {
+    const P = 1000, eh = 0.5 * P / (st.life + st.es);
+    const spiritPt = (st.arsDps / st.dps) * P / st.arsCost * st.spiritPer;
+    const w = [
+      ["explicit.stat_2162097452", (st.lvlMult - 1) * P], // +# to Level of all Minion Skills
+      ["explicit.stat_1798257884", st.w.inc * P], ["explicit.stat_1589917703", st.w.inc * P],
+      ["explicit.stat_1998951374", st.w.as * P], ["explicit.stat_3091578504", st.w.as * P],
+      ["explicit.stat_849987426", st.w.fire * P], ["explicit.stat_1574590649", st.w.phys * P],
+      ["explicit.stat_2347036682", st.w.cold * P], ["explicit.stat_2854751904", st.w.light * P],
+      ["explicit.stat_1250712710", st.w.crit * P], ["explicit.stat_491450213", st.w.crit * P],
+      ["explicit.stat_3057012405", st.w.critdmg * P], ["explicit.stat_1854213750", st.w.critdmg * P],
+      ["explicit.stat_3981240776", spiritPt], ["explicit.stat_3984865854", spiritPt], ["explicit.stat_1416406066", spiritPt],
+      ["pseudo.pseudo_total_life", st.lifePer * eh],
+      ["pseudo.pseudo_total_fire_resistance", 3], ["pseudo.pseudo_total_cold_resistance", 3],
+      ["pseudo.pseudo_total_lightning_resistance", 3], ["pseudo.pseudo_total_chaos_resistance", 2],
+    ];
+    if (!/Helmet|Body|Gloves|Boots|Weapon 2/.test(slot)) w.push(["explicit.stat_3489782002", st.esPer * eh], ["explicit.stat_2482852589", st.incESPer * eh]);
+    if (slot === "Boots") w.push(["explicit.stat_2250533757", 10]);
+    return w.filter(([, v]) => v > 0.01).map(([id, v]) => [id, Math.round(v * 100) / 100]);
+  }
+  // Score of an item with the same weights (to set the search minimum above what you have).
+  function tradeScore(s, st, slot) {
+    const W = Object.fromEntries(tradeWeights(st, slot));
+    const g = (id) => W[id] || 0;
+    let v = s.lvl * g("explicit.stat_2162097452") + s.inc * g("explicit.stat_1798257884") + s.as * g("explicit.stat_1998951374")
+      + s.fire * g("explicit.stat_849987426") + s.phys * g("explicit.stat_1574590649") + s.cold * g("explicit.stat_2347036682") + s.light * g("explicit.stat_2854751904")
+      + s.crit * g("explicit.stat_1250712710") + s.critdmg * g("explicit.stat_3057012405")
+      + (slot === "Weapon 1" ? Math.max(0, s.spirit - 100) : s.spirit) * g("explicit.stat_3981240776")
+      + s.life * g("pseudo.pseudo_total_life") + s.ms * g("explicit.stat_2250533757")
+      + s.res.Fire * 3 + s.res.Cold * 3 + s.res.Lightning * 3 + s.res.Chaos * 2;
+    if (!/Helmet|Body|Gloves|Boots|Weapon 2/.test(slot)) v += s.es * g("explicit.stat_3489782002") + s.incES * g("explicit.stat_2482852589");
+    return v;
+  }
+  async function tradeUrl(slot, st, cur, opts) {
+    const league = (opts && opts.league) || "Standard";
+    const min = cur ? Math.round(tradeScore(cur, st, slot) * 1.0 + 10) : 1;
+    const filters = { type_filters: { filters: { category: { option: TRADE_CAT[slot] }, rarity: { option: "nonunique" } } } };
+    if (slot === "Weapon 1") filters.type_filters.filters.category = { option: "weapon.sceptre" };
+    if (opts && opts.maxPrice) filters.trade_filters = { filters: { price: { max: opts.maxPrice, option: opts.currency || "exalted" } } };
+    if (opts && opts.esMin && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot)) filters.equipment_filters = { filters: { es: { min: Math.round(opts.esMin) } } };
+    const query = { status: { option: "online" }, filters,
+      stats: [{ type: "weight", value: { min }, filters: tradeWeights(st, slot).map(([id, w]) => ({ id, value: { weight: w }, disabled: false })) }] };
+    if (slot === "Weapon 1") query.type = "Rattling Sceptre";
+    // Same packing as Path of Building's trade links: gzip + base64url of the query object.
+    const json = JSON.stringify(query);
+    const gz = await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();
+    let bin = ""; new Uint8Array(gz).forEach((b) => (bin += String.fromCharCode(b)));
+    const enc = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_");
+    const lg = encodeURIComponent(league).replace(/%20/g, "+");
+    return { url: `https://www.pathofexile.com/trade2/search/poe2/${lg}/${enc}`, min, json };
+  }
+
+  const api = { parseItem, decodePoB, pobItemsFromXML, pobToClipboard, localES, tradeUrl, tradeWeights, tradeScore, statsOf, statsOfParsed, statsOfGuide, compare, guideItems, resvModel, BUILD_UNIQUES, CLASS_SLOT, TYPE_SLOT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.IAChecker = api;
 })(this);

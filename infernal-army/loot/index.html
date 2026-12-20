@@ -86,7 +86,7 @@ section{padding:44px 0 8px}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
 /* my gear */
 .gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.slot{display:flex;gap:10px;align-items:center;padding:10px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
+.slot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
 .slot img{width:40px;height:40px;object-fit:contain;flex:none}
 .slot b{display:block;font-size:14px}.slot span{font-size:13px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slot button{margin-left:auto;min-height:36px;padding:0 10px;font-size:13px}
@@ -98,6 +98,31 @@ section{padding:44px 0 8px}
 .lab span:first-child{font:600 15px "Fontin Sans",Inter,sans-serif;padding:4px 10px;min-width:220px;text-align:center}
 .lab span:last-child{color:var(--mute);font-size:14px;flex:1 1 220px}
 ol{padding-left:20px;margin:0}ol li{margin-bottom:6px}
+.inp{width:100%;min-height:44px;background:#0a0807;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:0 12px;font:16px Inter,sans-serif}
+.slot>div:not(.acts){flex:1;min-width:0}.slot .acts{display:flex;gap:6px;flex:1 1 100%;justify-content:flex-end}.slot .acts button{margin:0}
+.chkl{display:grid;gap:6px;margin:0 0 18px}
+.chkl label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.chkl input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ember)}
+.chkl label.done{opacity:.55}.chkl label.done b{text-decoration:line-through}
+.chkl small{display:block;color:var(--mute);font-size:14px}
+.kind{font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;background:var(--s3);color:var(--gold);vertical-align:1px}
+.gems{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:18px}
+.gem{padding:12px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
+.gem b{display:block}.gem span{font-size:14px;color:var(--mute)}
+.gem ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.tiers{width:100%;border-collapse:collapse;font-size:15px}
+.tiers th,.tiers td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tiers th{color:var(--mute);font-weight:600;font-size:13px}
+.tiers td:nth-child(2),.tiers td:nth-child(3){white-space:nowrap}
+.steps{counter-reset:s;display:grid;gap:8px;padding:0;margin:0 0 18px;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ember);color:#1a0904;font-weight:700;display:grid;place-items:center;font-size:14px}
+.maps{display:grid;gap:6px}
+.mm{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px}
+.mm .t{font-weight:700;font-size:13px;padding:2px 8px;border-radius:999px;text-align:center}
+.mm.skip .t{background:rgba(255,90,110,.15);color:var(--bad)}.mm.care .t{background:rgba(240,180,76,.15);color:var(--mixed)}.mm.ok .t{background:rgba(127,214,122,.12);color:var(--good)}
+.mm span:last-child{color:var(--mute);font-size:14px}
+@media(max-width:700px){.mm{grid-template-columns:80px minmax(0,1fr)}.mm span:last-child{grid-column:2}}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 50px;color:var(--dim);font-size:14px}
 footer p{color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -109,6 +134,9 @@ footer p{color:var(--dim)}
   <a id="guideLink" href="https://kongjarl.github.io/PoE2-Builder/infernal-army/out/">Build guide</a>
   <a href="#checker">Item checker</a>
   <a href="#gear">My gear</a>
+  <a href="#levelling">Levelling</a>
+  <a href="#crafting">Crafting</a>
+  <a href="#maps">Map mods</a>
   <a href="#filter">Loot filter</a>
 </div></header>
 
@@ -140,8 +168,43 @@ footer p{color:var(--dim)}
 <main class="wrap">
 <section id="gear">
   <div class="sh"><h2>My gear</h2><button id="clearGear">Forget all</button></div>
-  <p>Paste an item you are wearing, then press <b>Save as what I wear</b> under the verdict. New items are then compared with your real gear instead of the guide's.</p>
-  <div class="gear" id="gearList"></div>
+  <div class="two">
+    <div>
+      <p>Save what you wear and new items are compared with your real gear. Fastest: import your character into Path of Building (Import/Export, your account Kongjarl#5847), press <b>Generate</b>, copy the code and paste it here.</p>
+      <label class="l" for="pobCode">Path of Building code</label>
+      <textarea id="pobCode" spellcheck="false" style="min-height:90px" placeholder="Paste a Path of Building code"></textarea>
+      <div class="row"><button class="pri" id="pobImport">Import all gear</button><span id="pobMsg" class="mute" style="font-size:14px"></span></div>
+      <p class="mute" style="font-size:14px;margin-top:8px">Or paste one item at a time with Ctrl+V and press <b>Save as what I wear</b>.</p>
+    </div>
+    <div>
+      <label class="l" for="league">Trade league</label>
+      <input id="league" class="inp" autocomplete="off" value="Conquerors of Wraeclast">
+      <label class="l" for="maxPrice" style="margin-top:12px">Max price in Exalted Orbs (empty = any)</label>
+      <input id="maxPrice" class="inp" inputmode="numeric" autocomplete="off" placeholder="Any price">
+      <p class="mute" style="font-size:14px;margin-top:10px"><b>Find upgrades</b> opens the official trade site with a search ranked by what each stat is worth to the build at your stage, and only shows items that beat the one you have.</p>
+    </div>
+  </div>
+  <div class="gear" id="gearList" style="margin-top:16px"></div>
+</section>
+
+<section id="levelling">
+  <div class="sh"><h2>What's next</h2><span class="mute" id="lvlProg"></span></div>
+  <p>Everything to do at each stage of the guide, from Path of Building's 1.0 passive tree. Tick things off as you go. The stage buttons at the top switch this list too.</p>
+  <div class="stages" id="lvlStages" role="group" aria-label="Stage"></div>
+  <div id="lvlBody"></div>
+</section>
+
+<section id="crafting">
+  <div class="sh"><h2>Crafting</h2><span class="mute">Mod tiers from Path of Building's 1.0 data</span></div>
+  <p>What to craft on, the mods worth aiming for, and the item level each tier needs. Item level caps which tiers can roll, so check it before you spend currency.</p>
+  <div class="seg" role="group" aria-label="Item" id="craftTabs" style="flex-wrap:wrap"></div>
+  <div id="craftBody" style="margin-top:16px"></div>
+</section>
+
+<section id="maps">
+  <div class="sh"><h2>Waystone mods</h2><span class="mute">PoE2 1.0 mod list, damage from Path of Building at stage 06</span></div>
+  <p>Hover a waystone and read its mods. Skip the red ones or swap the map, take care on the yellow ones. Your damage is almost all fire from the Arsonists, and Elemental Weakness from the Demon Magus is a big part of it.</p>
+  <div id="mapList" class="maps"></div>
 </section>
 
 <section id="filter">
@@ -190,6 +253,7 @@ footer p{color:var(--dim)}
 </main>
 
 <script src="data.js"></script>
+<script src="extra.js"></script>
 <script src="checker.js"></script>
 <script>
 {
@@ -197,7 +261,7 @@ const C = window.IAChecker;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const KEY = "ia-loot-v1";
-let st = { stage: 0, mode: "mine", gear: {}, auto: false, text: "" };
+let st = { stage: 0, mode: "mine", gear: {}, auto: false, text: "", league: "Conquerors of Wraeclast", maxPrice: "", done: {}, craft: "Rattling Sceptre" };
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
@@ -293,6 +357,7 @@ function render() {
   $("cmpGuide").setAttribute("aria-pressed", st.mode === "guide");
   if ($("paste").value !== st.text) $("paste").value = st.text;
   renderGear(stage);
+  renderLevel();
 
   const example = !st.text.trim();
   const text = example ? EXAMPLE : st.text;
@@ -342,9 +407,10 @@ function render() {
       </div>
       ${tooltip(it, stats)}
     </div>
-    ${example ? "" : `<div class="row">${saveBtns}</div>`}
+    <div class="row">${example ? "" : saveBtns}<button data-trade="${it.slot === "Ring" ? c.slot : it.slot}">Find upgrades on trade</button></div>
   </div>`;
   R.querySelectorAll("[data-save]").forEach((b) => (b.onclick = () => { st.gear[b.dataset.save] = text; save(); render(); }));
+  R.querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
 }
 
 function renderGear(stage) {
@@ -353,10 +419,137 @@ function renderGear(stage) {
     const p = t ? C.parseItem(t) : null;
     const g = stage.items.find((x) => x.slot === s);
     const sub = p ? esc((p.name !== p.base ? p.name + ", " : "") + p.base) : g ? "Guide: " + esc(g.name.replace(/^Dia /, "")) : "Nothing saved";
-    return `<div class="slot"><img src="art/${ICON[s]}.png" alt=""><div><b>${sn(s)}</b><span>${sub}</span></div>${t ? `<button data-forget="${s}" aria-label="Forget ${sn(s)}">Forget</button>` : ""}</div>`;
+    return `<div class="slot"><img src="art/${ICON[s]}.png" alt=""><div><b>${sn(s)}</b><span>${sub}</span></div><div class="acts"><button data-trade="${s}" aria-label="Find upgrades for ${sn(s)}">Upgrades</button>${t ? `<button data-forget="${s}" aria-label="Forget ${sn(s)}">Forget</button>` : ""}</div></div>`;
   }).join("");
+  $("gearList").querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
   $("gearList").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete st.gear[b.dataset.forget]; save(); render(); }));
 }
+
+/* ---------- trade search ---------- */
+$("league").value = st.league || ""; $("maxPrice").value = st.maxPrice || "";
+$("league").addEventListener("input", () => { st.league = $("league").value.trim(); save(); });
+$("maxPrice").addEventListener("input", () => { st.maxPrice = $("maxPrice").value.replace(/[^0-9.]/g, ""); save(); });
+async function openTrade(slot, btn) {
+  const stage = STAGES[st.stage] || STAGES[0];
+  const cand = currentFor(slot, stage)[0];
+  const cur = cand ? cand.stats : null;
+  try {
+    const r = await C.tradeUrl(slot, stage, cur, { league: st.league || "Standard", maxPrice: +st.maxPrice || 0, esMin: cur && cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot) ? cur.es * 0.9 : 0 });
+    const a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+    btn.insertAdjacentHTML("afterend", `<a class="mute" style="font-size:13px;margin-left:6px" href="${esc(r.url)}" target="_blank" rel="noopener">Open search</a>`);
+  } catch (e) { btn.textContent = "Could not build the search"; }
+}
+
+/* ---------- Path of Building import ---------- */
+$("pobImport").onclick = async () => {
+  $("pobMsg").textContent = "Reading…";
+  try {
+    const list = await C.decodePoB($("pobCode").value);
+    list.forEach(({ slot, text }) => (st.gear[slot] = text));
+    save(); render();
+    $("pobMsg").textContent = `Saved ${list.length} items: ${list.map((x) => sn(x.slot)).join(", ")}.`;
+    $("pobCode").value = "";
+  } catch (e) { $("pobMsg").textContent = e.message || "Could not read that code."; }
+};
+
+/* ---------- levelling checklist ---------- */
+$("lvlStages").innerHTML = STAGES.map((s, i) => `<button data-i="${i}">${String(i + 1).padStart(2, "0")}</button>`).join("");
+$("lvlStages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.stage = +b.dataset.i; save(); render(); });
+const KIND = { K: "Keystone", N: "Notable", J: "Jewel socket", A: "Ascendancy" };
+function renderLevel() {
+  const i = st.stage, P = PLAN[i];
+  document.querySelectorAll("#lvlStages button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === i));
+  const item = (key, title, sub, kind) => `<label class="${st.done[key] ? "done" : ""}"><input type="checkbox" data-k="${esc(key)}" ${st.done[key] ? "checked" : ""}><span><b>${esc(title)}</b>${kind ? `<span class="kind">${kind}</span>` : ""}${sub ? `<small>${esc(sub)}</small>` : ""}</span></label>`;
+  const road = P.road.map((r, j) => item(`r${i}-${j}`, r[0] + ": " + r[1], r[2].join(" "))).join("");
+  const add = P.add.map((n) => item(`n${i}-${n.n}`, n.n, n.s, KIND[n.k] || "")).join("");
+  const rem = P.rem.map((n) => item(`x${i}-${n.n}`, "Refund " + n.n, n.s, KIND[n.k] || "")).join("");
+  const gems = P.gems.map((g) => `<div class="gem"><b>${esc(g[0])}</b><span>${esc(g[1])}</span><ul>${g[2].map((x) => `<li>${esc(x.replace(/^\*/, ""))}</li>`).join("")}</ul></div>`).join("");
+  const keys = [...P.road.map((r, j) => `r${i}-${j}`), ...P.add.map((n) => `n${i}-${n.n}`), ...P.rem.map((n) => `x${i}-${n.n}`)];
+  const done = keys.filter((k) => st.done[k]).length;
+  $("lvlProg").textContent = `${done} of ${keys.length} done at stage ${String(i + 1).padStart(2, "0")}`;
+  $("lvlBody").innerHTML = `
+    <h3>${esc(P.h)} · ${esc(P.m)}</h3><p class="mute">${esc(P.x)}</p>
+    ${road ? `<h3 style="margin-top:14px">Steps</h3><div class="chkl">${road}</div>` : ""}
+    <h3>Passives to take${P.addSmall ? ` <span class="mute" style="font-weight:500">plus ${P.addSmall} small passives on the way (see the guide's tree)</span>` : ""}</h3>
+    <div class="chkl">${add || '<p class="mute">No new notables at this stage.</p>'}</div>
+    ${rem || P.remSmall ? `<h3>Refund</h3><div class="chkl">${rem}${P.remSmall ? `<p class="mute">and ${P.remSmall} small passives</p>` : ""}</div>` : ""}
+    <h3>Gem setups</h3><div class="gems">${gems}</div>`;
+  $("lvlBody").querySelectorAll("input[data-k]").forEach((c) => (c.onchange = () => { if (c.checked) st.done[c.dataset.k] = 1; else delete st.done[c.dataset.k]; save(); renderLevel(); }));
+}
+
+/* ---------- crafting ---------- */
+const METHOD = {
+  "Rattling Sceptre": { base: "White Rattling Sceptre, item level 82 (78 is enough for +4 minion levels). It is the only sceptre that gives the free Skeletal Warriors.",
+    steps: ["Greater or Perfect Orb of Transmutation, then Augmentation, until you have a minion level prefix (Overseer's +3 or Slavedriver's +4). Reroll the magic item until you do.",
+      "Regal Orb. Add an Omen of Sinistral Coronation to force a prefix (Spirit % or ally damage) or Dextral for an ally attack speed suffix.",
+      "Fill with Exalted Orbs (Greater or Perfect for higher tiers). Omens of Sinistral or Dextral Exaltation pick the side you still need.",
+      "Last open slot: a Preserved Jawbone. Desecrated weapon mods can roll minion levels and ally damage.",
+      "Bad mod: Omen of Sinistral or Dextral Annulment with an Orb of Annulment removes only from that side."],
+    want: "Prefixes: minion levels, Spirit %, ally damage % or added fire. Suffixes: ally attack speed, then crit." },
+  "Amulet": { base: "Item level 75+ (needed for +3 minion levels). Solar Amulet adds Spirit, Bloodstone adds life, Lapis adds Intelligence.",
+    steps: ["Greater or Perfect Transmutation and Augmentation until you hit of the Overseer (+3) or of the Despot (+2) minion levels.",
+      "Regal Orb with an Omen of Sinistral Coronation to add a prefix: you want Spirit (Countess' 47 to 50).",
+      "Exalt with Omens of Sinistral Exaltation for life or energy shield, Dextral for resistances and Intelligence.",
+      "Last slot: a Preserved Collarbone (amulet, ring and belt bone).",
+      "Anoint it like your old amulet so you keep that passive."],
+    want: "Suffix: minion levels. Prefixes: Spirit, life, energy shield. Suffixes: resistances, Intelligence." },
+  "Helmet": { base: "Any energy shield or armour/ES helmet, item level 41+ (+2 minion levels is the helmet maximum).",
+    steps: ["Orb of Transmutation and Augmentation until you hit of the Despot (+2 minion levels). This is cheap, any item level 41+ helmet can roll it.",
+      "Regal Orb, then Exalted Orbs with Sinistral Exaltation for life and energy shield %.",
+      "Fill suffixes with resistances. Preserved Rib for the last slot."],
+    want: "Suffix: +2 minion levels. Prefixes: life, energy shield %. Suffixes: resistances." },
+  "Body Armour": { base: "Item level 78+ energy shield base (Vile Robe, Enlightened Robe, Arcane Raiment) for Queen's Spirit (57 to 61).",
+    steps: ["Perfect Transmutation and Augmentation for a high Spirit prefix (Queen's or Princess').",
+      "Regal Orb, then Exalted Orbs with Sinistral Exaltation for energy shield % and life.",
+      "Dextral Exaltation for resistances. Preserved Rib for the last slot."],
+    want: "Prefixes: Spirit, energy shield %, life. Suffixes: resistances." },
+  "Sapphire jewel": { base: "Sapphire (the Intelligence jewel) has the minion mods.",
+    steps: ["Transmute and Augment for Authoritative (minion damage) plus of Orchestration (minion attack and cast speed).",
+      "Regal and Exalt for minion crit damage and energy shield %. A Preserved Cranium is the jewel bone."],
+    want: "Minion damage, minion attack and cast speed, minion crit damage, energy shield %." },
+};
+function renderCraft() {
+  const tabs = Object.keys(CRAFT);
+  if (!tabs.includes(st.craft)) st.craft = tabs[0];
+  $("craftTabs").innerHTML = tabs.map((t) => `<button data-c="${esc(t)}" aria-pressed="${t === st.craft}">${esc(t)}</button>`).join("");
+  $("craftTabs").querySelectorAll("button").forEach((b) => (b.onclick = () => { st.craft = b.dataset.c; save(); renderCraft(); }));
+  const M = METHOD[st.craft] || { steps: [] };
+  const rows = CRAFT[st.craft].map((g) => {
+    const top = g.tiers.slice(-3).reverse();
+    return top.map((t, j) => `<tr>${j ? "<td></td>" : `<td rowspan="1"><b>${esc(g.label)}</b><br><span class="mute" style="font-size:13px">${g.type}</span></td>`}<td>${esc(t.name)}</td><td>ilvl ${t.ilvl}</td><td>${esc(t.text.replace(/\//g, ", "))}</td></tr>`).join("");
+  }).join("");
+  $("craftBody").innerHTML = `<div class="two"><div>
+      <h3>Base</h3><p>${esc(M.base || "")}</p><h3>Aim for</h3><p>${esc(M.want || "")}</p>
+      <h3>Steps</h3><ol class="steps">${M.steps.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol>
+      <p class="mute" style="font-size:14px">Currency and omens as they work in 1.0. Prices change daily, so check them before a big craft.</p>
+    </div><div class="scroll"><table class="tiers"><thead><tr><th>Mod</th><th>Tier name</th><th>Needs</th><th>Rolls</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="mute" style="font-size:14px;margin-top:8px">Top three tiers of each mod. Magic items show the tier name in their title, so you can spot them on the ground.</p></div></div>`;
+}
+
+/* ---------- map mods ---------- */
+const MAPMODS = [
+  ["skip", "+20 to 40% monster elemental resistances", "−9% to −18% damage (Path of Building). Almost all your damage is fire."],
+  ["skip", "Curses have 20 to 50% less effect on monsters", "−7% to −16% damage: Elemental Weakness from the Magus is a big multiplier. Together with the resistance mod: −34%."],
+  ["skip", "Player maximum resistances −3 to −10%", "Every elemental hit lands harder on you. Dangerous with Altered Flesh turning hits into fire."],
+  ["skip", "Players have 20 to 40% less recovery rate of life and energy shield", "Slower energy shield recharge and weaker flasks. Your life and ES pool refills slowly."],
+  ["care", "Monster damage penetrates 6 to 16% elemental resistances", "You and your minions take more elemental damage. Fine on a low tier, risky high up."],
+  ["care", "Monsters deal 5 to 24% of damage as extra chaos", "Chaos is the resistance that is hardest to cap. Keep it at 75% (the guide gear does)."],
+  ["care", "Monsters deal 5 to 24% of damage as extra cold, fire or lightning", "Minions die faster. The Cleric revives them, but bosses get harder."],
+  ["care", "Monsters' critical hit chance +80 to 300%", "Big spikes on minions and you. Watch the Arsonist count on bosses."],
+  ["care", "Monster life +10 to 30%", "Up to −23% effective clear speed."],
+  ["care", "Monsters gain 12 to 25% of life as energy shield", "Works like more monster life: up to −20% effective damage."],
+  ["care", "Monsters are evasive", "Arsonists attack, so some fire bombs miss."],
+  ["care", "Monsters' attack, cast and movement speed +10 to 15%", "More pressure on minions and you."],
+  ["care", "Players periodically cursed with Elemental Weakness", "Your resistances drop below cap while cursed."],
+  ["care", "Players have 20 to 35% reduced flask charges", "Life flask lasts less. Fine with charge regeneration."],
+  ["ok", "Monsters are armoured / take reduced extra crit damage", "No real change: your damage is fire and crit is a small part of it."],
+  ["ok", "Monster accuracy, armour break, stun buildup, ailment threshold", "You stand behind your minions; these barely matter."],
+  ["ok", "Monsters inflict bleeding or poison on hit", "Staunching Charm handles bleed. Poison is minor at capped chaos resistance."],
+  ["ok", "Periodic Enfeeble or Temporal Chains on players", "Enfeeble lowers your damage, not your minions'. Temporal Chains is just slow."],
+  ["ok", "Patches of ignited, chilled or shocked ground", "Fire resistance is overcapped; Thawing and Grounding charms cover the rest."],
+  ["ok", "Players have less cooldown recovery", "The build has no important cooldowns."],
+];
+$("mapList").innerHTML = MAPMODS.map(([t, m, w]) => `<div class="mm ${t}"><span class="t">${{ skip: "Skip", care: "Careful", ok: "Fine" }[t]}</span><span><b>${esc(m)}</b></span><span>${esc(w)}</span></div>`).join("");
 
 /* filter legend: the label styles used in the .filter files */
 const LAB = [
@@ -367,6 +560,7 @@ const LAB = [
 ];
 $("labels").innerHTML = LAB.map(([t, s, d]) => `<div class="lab"><span style="${s}">${esc(t)}</span><span>${esc(d)}</span></div>`).join("");
 
+renderCraft();
 render();
 }
 </script>
