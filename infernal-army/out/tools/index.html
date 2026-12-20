@@ -148,6 +148,7 @@ footer p{color:var(--dim)}
 .embed .top,.embed footer,.embed #stages,.embed #stageL{display:none!important}
 .embed body{background:transparent}.embed .hero{background:none;border:0}.embed .hero .wrap,.embed .wrap{padding-left:0;padding-right:0}
 .embed .hero .wrap{padding-top:4px}
+button.sm{padding:6px 12px;font-size:13px;min-height:0}
 </style>
 </head>
 <body>
@@ -466,7 +467,7 @@ function render() {
     const why = /Flasks|Charms/.test(it.cls) ? (isIA() ? "Flasks and charms are not scored. Use a life flask and a mana flask with charge regeneration, plus Thawing, Staunching and Grounding charms." : "Flasks and charms are not scored.") : "The build does not use this item type. Check what it is worth, then sell it or salvage it.";
     R.innerHTML = `<div class="res">${example ? '<p class="ex">Example item, paste your own</p>' : ""}<div class="verdict same"><div><b>Not for this build</b><div class="vs">${esc(it.cls || "Unknown item class")}</div></div></div><div class="note">${why}</div>${body}${tooltip(it, stats)}
       ${example ? "" : `<div class="row"><button data-sell="1">What is it worth?</button></div>`}</div>`;
-    R.querySelectorAll("[data-sell]").forEach((b) => (b.onclick = () => openSell(it, b)));
+    R.querySelectorAll("[data-sell]").forEach((b) => openSell(it, b));
     return;
   }
   const cands = currentFor(it.slot, stage);
@@ -510,8 +511,8 @@ function render() {
     <div class="row">${example ? "" : saveBtns}<button data-trade="${it.slot === "Ring" ? c.slot : it.slot}">Find upgrades on trade</button>${example ? "" : `<button data-sell="1">What is it worth?</button>`}</div>
   </div>`;
   R.querySelectorAll("[data-save]").forEach((b) => (b.onclick = () => { gearOf()[b.dataset.save] = text; save(); render(); }));
-  R.querySelectorAll("[data-sell]").forEach((b) => (b.onclick = () => openSell(it, b)));
-  R.querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
+  R.querySelectorAll("[data-sell]").forEach((b) => openSell(it, b));
+  R.querySelectorAll("[data-trade]").forEach((b) => openTrade(b.dataset.trade, b));
 }
 
 function renderGear(stage) {
@@ -574,7 +575,7 @@ function renderDetail(stage) {
   } else h += `<div class="up-card"><p style="margin:0">Your ${esc(sn(s).toLowerCase())} already beats ${isIA() ? "every guide item for this slot from this stage on" : "the build's item"}. Search the trade site for better rares.</p></div>`;
   h += `<div class="row"><button class="pri" data-trade="${s}">See upgrades and prices on trade</button>${mine ? `<button data-forget="${s}">Forget this item</button>` : ""}</div>`;
   $("gearDetail").innerHTML = h;
-  $("gearDetail").querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
+  $("gearDetail").querySelectorAll("[data-trade]").forEach((b) => openTrade(b.dataset.trade, b));
   $("gearDetail").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete gearOf()[b.dataset.forget]; save(); render(); }));
 }
 
@@ -582,26 +583,49 @@ function renderDetail(stage) {
 $("league").value = st.league || ""; $("maxPrice").value = st.maxPrice || "";
 $("league").addEventListener("input", () => { st.league = $("league").value.trim(); save(); });
 $("maxPrice").addEventListener("input", () => { st.maxPrice = $("maxPrice").value.replace(/[^0-9.]/g, ""); save(); });
-async function openTrade(slot, btn) {
+// Links to other sites. Inside the claude.ai artifact this page sits in a frame within the guide,
+// and the viewer only opens links clicked in the guide's own document, so the click is replayed there.
+// The search link is built as soon as the button is drawn, so the click itself opens it right away.
+function openExt(url) {
+  let doc = document;
+  if (embedded) { try { doc = window.parent.document; } catch (e) { doc = document; } }
+  const a = doc.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+  a.style.display = "none"; doc.body.appendChild(a); a.click(); a.remove();
+}
+if (embedded) document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[href^='http']");
+  if (!a || a.dataset.ext === "0") return;
+  e.preventDefault(); openExt(a.href);
+}, true);
+function showLink(btn, url, label) {
+  const old = btn.parentNode.querySelector(".extlink"); if (old) old.remove();
+  btn.insertAdjacentHTML("afterend", `<span class="extlink mute" style="font-size:13px;display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a><button type="button" class="sm" data-copy>Copy link</button></span>`);
+  const c = btn.parentNode.querySelector(".extlink [data-copy]");
+  c.onclick = async () => { try { await navigator.clipboard.writeText(url); c.textContent = "Copied, paste it in your browser"; } catch (e) { c.textContent = "Copy failed"; } };
+}
+function wireExt(btn, make, label) {
+  const key = () => st.league + "|" + st.maxPrice;
+  let k = key(), p = make().catch(() => null), url = null; p.then((r) => (url = r && r.url));
+  btn.onclick = async () => {
+    if (k !== key()) { k = key(); url = null; p = make().catch(() => null); }
+    if (url) { openExt(url); showLink(btn, url, label); return; }
+    const r = await p;
+    if (!r) { btn.textContent = "Could not build the search"; return; }
+    url = r.url; openExt(url); showLink(btn, url, label);
+  };
+}
+function tradeFor(slot) {
   const stage = STAGES[st.stage] || STAGES[0];
   const cand = currentFor(slot, stage)[0];
   const cur = cand ? cand.stats : null;
-  try {
-    const r = isIA()
-      ? await C.tradeUrl(slot, stage, cur, { league: st.league || "Standard", maxPrice: +st.maxPrice || 0, esMin: cur && cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot) ? cur.es * 0.9 : 0 })
-      : await C.tradeUrlGeneric(slot, BLD(), cand && cand.cur, { league: st.league || "Standard", maxPrice: +st.maxPrice || 0 });
-    const a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
-    btn.insertAdjacentHTML("afterend", `<a class="mute" style="font-size:13px;margin-left:6px" href="${esc(r.url)}" target="_blank" rel="noopener">Open search</a>`);
-  } catch (e) { btn.textContent = "Could not build the search"; }
+  const league = st.league || "Standard";
+  return isIA()
+    ? C.tradeUrl(slot, stage, cur, { league, maxPrice: +st.maxPrice || 0, esMin: cur && cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot) ? cur.es * 0.9 : 0 })
+    : C.tradeUrlGeneric(slot, BLD(), cand && cand.cur, { league, maxPrice: +st.maxPrice || 0 });
 }
-
-async function openSell(it, btn) {
-  try {
-    const r = await C.sellUrl(it, { league: st.league || "Standard" });
-    const a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
-    btn.insertAdjacentHTML("afterend", `<a class="mute" style="font-size:13px;margin-left:6px" href="${esc(r.url)}" target="_blank" rel="noopener">Open price search</a>`);
-  } catch (e) { btn.textContent = "Could not build the search"; }
-}
+function openTrade(slot, btn) { wireExt(btn, () => tradeFor(slot), "Open the search again"); }
+function openSell(it, btn) { wireExt(btn, () => C.sellUrl(it, { league: st.league || "Standard" }), "Open the price search again"); }
 
 /* ---------- sync between devices ---------- */
 const SYNC = "PTS1.";
