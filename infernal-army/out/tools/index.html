@@ -55,7 +55,8 @@ textarea::placeholder{color:var(--dim)}
 .res{display:grid;gap:14px}
 .verdict{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--s2)}
 .verdict b{font-size:clamp(22px,2.6vw,28px);line-height:1.1;display:block}
-.verdict .big{margin-left:auto;text-align:right;font-size:clamp(26px,3.4vw,38px);font-weight:700;white-space:nowrap}
+.verdict .nums{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.verdict .big{text-align:right;font-size:clamp(26px,3.4vw,38px);font-weight:700;white-space:nowrap}
 .verdict .big small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
 .great{border-color:#3d7a3a;background:linear-gradient(90deg,rgba(127,214,122,.16),transparent)}.great b,.great .big{color:var(--good)}
 .good{border-color:#35603a;background:linear-gradient(90deg,rgba(127,214,122,.09),transparent)}.good b{color:var(--good)}
@@ -87,9 +88,23 @@ section{padding:44px 0 8px}
 /* my gear */
 .gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .slot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
-.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start}
-.tips .lab{font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 6px}
-.tips .lab em{font-style:normal;color:var(--dim)}
+.wear{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.wear{grid-template-columns:minmax(0,1fr)}}
+.dollc{container-type:inline-size;padding:16px;background:#100d0b;border:1px solid var(--line);border-radius:var(--r)}
+.inv{--g:6px;--u:calc((100cqw - 7 * var(--g)) / 8);display:grid;grid-template-columns:repeat(8,var(--u));grid-auto-rows:var(--u);gap:var(--g);grid-template-areas:"w1 w1 . hm hm . w2 w2" "w1 w1 . hm hm am w2 w2" "w1 w1 r1 bd bd r2 w2 w2" "w1 w1 . bd bd . w2 w2" "gl gl . bd bd . bt bt" "gl gl . bl bl . bt bt"}
+.cell{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:4px;cursor:pointer;padding:4px;text-align:center;overflow:hidden;border:1px solid #3a2f25;background:radial-gradient(ellipse at 50% 50%,rgba(200,190,170,.06),transparent 75%),#0b0908}
+.cell img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.cell .cn{font:600 clamp(9px,1.7cqw,13px)/1.2 Inter,sans-serif;color:var(--mute);overflow-wrap:anywhere}
+.cell.RARE{border-color:#6b6430}.cell.UNIQUE{border-color:#7a4a22}.cell.MAGIC{border-color:#3d3d80}
+.cell.guide{border-style:dashed;opacity:.7}
+.cell[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(230,191,116,.35)}
+.cell:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cell .pct{position:absolute;right:3px;bottom:2px;font:700 11px Inter,sans-serif;padding:0 4px;border-radius:4px;background:rgba(0,0,0,.75)}
+.up-card{margin-top:12px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:var(--s2)}
+.up-card h4{margin:0 0 4px;font-size:16px}
+.up-nums{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+.up-nums div{font-size:26px;font-weight:700;line-height:1.1}.up-nums small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.up-mods{font-size:13px;color:var(--mute);margin:6px 0 0;padding-left:18px}
 .slot img{width:40px;height:40px;object-fit:contain;flex:none}
 .slot b{display:block;font-size:14px}.slot span{font-size:13px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slot button{margin-left:auto;min-height:36px;padding:0 10px;font-size:13px}
@@ -198,10 +213,9 @@ footer p{color:var(--dim)}
       <p class="mute" style="font-size:14px;margin-top:10px"><b>Find upgrades</b> opens the official trade site with a search ranked by what each stat is worth to the build at your stage, and only shows items that beat the one you have.</p>
     </div>
   </div>
-  <div class="gear" id="gearList" style="margin-top:16px"></div>
   <h3 style="margin-top:26px">What I wear</h3>
-  <p class="mute" style="font-size:14px">Your saved items as the game shows them. Slots you have not saved show the build's item, marked.</p>
-  <div class="tips" id="gearView"></div>
+  <p class="mute" style="font-size:14px">Pick an item to see it, the next upgrade and what that upgrade adds. Dashed slots have nothing saved and show the build's item.</p>
+  <div class="wear"><div class="dollc" id="doll"></div><div id="gearDetail"></div></div>
 </section>
 
 <section id="levelling">
@@ -464,7 +478,7 @@ function render() {
   }
   const { c, r } = best;
   const shown = isIA() ? stats : Object.assign({}, stats, { other: r.other || [] });
-  const ehpTxt = !isIA() && Math.abs(r.ehpPct) >= 0.05 ? `<div class="stat"><span>Effective HP</span><span class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%</span></div>` : "";
+  const ehpTxt = Math.abs(r.ehpPct) >= 0.05 ? `<div class="stat"><span>Effective HP</span><span class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%</span></div>` : "";
   const sellNote = r.tone === "bad" || r.tone === "same" ? `<div class="note">Not an upgrade. Check what it is worth before you sell or salvage it.</div>` : "";
   const anoint = c.mods.find((m) => /^Allocates /.test(m));
   if (anoint && !it.mods.some((m) => /^Allocates /.test(m))) r.warn.push(`The old amulet has an anoint (${anoint}). Anoint this one the same way, or you lose that passive.`);
@@ -483,7 +497,7 @@ function render() {
   R.innerHTML = `<div class="res">
     ${example ? '<p class="ex">Example item, paste your own</p>' : ""}
     <div class="verdict ${r.tone}"><div><b>${esc(r.verdict)}</b><div class="vs">vs ${esc(c.label)}</div></div>
-      <div class="big ${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage · ${kfmt(isIA() ? stage.dps : B.dps)} → ${kfmt(r.dpsAfter)}</small></div></div>
+      <div class="nums"><div class="big ${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage · ${kfmt(isIA() ? stage.dps : B.dps)} → ${kfmt(r.dpsAfter)}</small></div><div class="big ${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%<small>effective HP</small></div></div></div>
     ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}${body}${example ? "" : sellNote}
     <div class="two">
       <div class="stats">
@@ -502,24 +516,66 @@ function render() {
 
 function renderGear(stage) {
   const G = gearOf(), B = BLD();
-  $("gearList").innerHTML = SLOTS.filter((s) => isIA() || B.slots[s]).map((s) => {
-    const t = G[s];
-    const p = t ? C.parseItem(t) : null;
-    const g = isIA() ? stage.items.find((x) => x.slot === s) : { name: B.slots[s].name };
-    const sub = p ? esc((p.name !== p.base ? p.name + ", " : "") + p.base) : g ? (isIA() ? "Guide: " : "Build: ") + esc(g.name.replace(/^Dia /, "")) : "Nothing saved";
-    return `<div class="slot">${isIA() ? `<img src="art/${ICON[s]}.png" alt="">` : ""}<div><b>${sn(s)}</b><span>${sub}</span></div><div class="acts"><button data-trade="${s}" aria-label="Find upgrades for ${sn(s)}">Upgrades</button>${t ? `<button data-forget="${s}" aria-label="Forget ${sn(s)}">Forget</button>` : ""}</div></div>`;
-  }).join("");
-  $("gearView").innerHTML = SLOTS.filter((s) => isIA() || B.slots[s]).map((s) => {
-    const t = G[s];
-    let it, mine = !!t;
-    if (t) it = C.parseItem(t);
-    else if (isIA()) { const g = stage.items.find((x) => x.slot === s); if (!g) return ""; it = { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : {}, mods: g.mods, kinds: [] }; }
-    else { const S = B.slots[s]; it = { name: S.name, base: S.base, rarity: S.rar, props: {}, mods: S.mods, kinds: [] }; }
-    it.slot = isIA() ? s : null;
-    return `<div><p class="lab">${esc(sn(s))}${mine ? "" : ` <em>· ${isIA() ? "guide" : "build"} item, not saved</em>`}</p>${tooltip(it, { other: [] })}</div>`;
-  }).join("");
-  $("gearList").querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
-  $("gearList").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete gearOf()[b.dataset.forget]; save(); render(); }));
+  const AREA = { "Weapon 1": "w1", "Weapon 2": "w2", Helmet: "hm", "Body Armour": "bd", Gloves: "gl", Boots: "bt", Amulet: "am", Belt: "bl", "Ring 1": "r1", "Ring 2": "r2" };
+  const slots = SLOTS.filter((s) => isIA() || B.slots[s]);
+  if (!slots.includes(st.sel)) st.sel = slots[0];
+  $("doll").innerHTML = `<div class="inv">${slots.map((s) => {
+    const it = wornItem(s), up = upgradeFor(s);
+    const pct = up && up.r.dpsPct >= 0.5 ? `<span class="pct up">+${up.r.dpsPct.toFixed(0)}%</span>` : "";
+    const icon = isIA() ? `<img src="art/${ICON[s]}.png" alt="">` : `<span class="cn">${esc(sn(s))}</span>`;
+    return `<button class="cell ${esc((it.rarity || "").toUpperCase())}${G[s] ? "" : " guide"}" style="grid-area:${AREA[s]}" data-s="${s}" aria-pressed="${s === st.sel}" aria-label="${esc(sn(s))}: ${esc(it.name || it.base || "")}" title="${esc(it.name || "")}">${icon}${pct}</button>`;
+  }).join("")}</div>`;
+  $("doll").querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.s; save(); renderGear(stage); }));
+  renderDetail(stage);
+}
+
+// what is in a slot: the saved item, or the build's / guide's item
+function wornItem(s) {
+  const t = gearOf()[s];
+  if (t) { const it = C.parseItem(t); it.mine = true; return it; }
+  if (isIA()) { const g = (STAGES[st.stage] || STAGES[0]).items.find((x) => x.slot === s); if (!g) return { name: "", base: "Empty", rarity: "NORMAL", props: {}, mods: [], kinds: [] };
+    return { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : g.spirit ? { spirit: g.spirit } : {}, mods: g.mods, kinds: [] }; }
+  const S = BLD().slots[s];
+  return { name: S.name, base: S.base, rarity: S.rar, props: {}, mods: S.mods, kinds: [] };
+}
+// The next upgrade for a slot: the guide's item for this stage or a later one that beats what you wear
+// (Infernal Army), or the build's own item (other builds). r = checker result of that upgrade vs your item.
+function upgradeFor(s) {
+  const mine = gearOf()[s];
+  if (!mine) return null;
+  const p = C.parseItem(mine);
+  if (!isIA()) {
+    const B = BLD(), S = B.slots[s];
+    const it = { name: S.name, base: S.base, rarity: S.rar, mods: S.mods, kinds: [] };
+    const r = C.compareGeneric(it, { mods: p.mods, kinds: p.kinds, base: p.base, rarity: p.rarity }, B, s);
+    return r.dpsPct + r.ehpPct * 0.3 > 0.5 ? { it, r, label: "the build's " + sn(s).toLowerCase() } : null;
+  }
+  const cur = C.statsOfParsed(p), stage = STAGES[st.stage];
+  for (let i = st.stage; i < STAGES.length; i++) {
+    const g = STAGES[i].items.find((x) => x.slot === s);
+    if (!g) continue;
+    const r = C.compare(C.statsOfGuide(g), cur, stage);
+    if (r.dpsPct + r.ehpPct * 0.3 > 0.5) return { it: { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : {}, mods: g.mods }, r, label: `the guide's stage ${String(i + 1).padStart(2, "0")} ${sn(s).toLowerCase()}` };
+  }
+  return null;
+}
+function renderDetail(stage) {
+  const s = st.sel, it = wornItem(s), up = upgradeFor(s), mine = !!gearOf()[s];
+  it.slot = isIA() ? s : null;
+  let h = `<p class="l" style="margin:0 0 6px">${esc(sn(s))}${mine ? "" : ` · ${isIA() ? "guide" : "build"} item, nothing saved`}</p>${tooltip(it, { other: [] })}`;
+  if (!mine) h += `<div class="up-card"><p style="margin:0">Save your own ${esc(sn(s).toLowerCase())} (paste it in the checker and press <b>Save as what I wear</b>, or import your PoB code) to see your next upgrade.</p></div>`;
+  else if (up) {
+    const r = up.r;
+    h += `<div class="up-card"><h4>Next upgrade: ${esc(up.it.name.replace(/^Dia /, ""))}</h4><span class="mute" style="font-size:13px">${esc(up.label)} · ${esc(up.it.base)}</span>
+      <div class="up-nums"><div class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage</small></div><div class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%<small>effective HP</small></div>${r.ars ? `<div class="${cls(r.ars)}">${fmt(r.ars)}<small>${esc(stage.units || "minions")}</small></div>` : ""}</div>
+      ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}
+      <ul class="up-mods">${up.it.mods.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+      <p class="mute" style="font-size:13px;margin:8px 0 0">Anything with similar stats works. Prices: the trade search lists items that beat yours, with their prices.</p></div>`;
+  } else h += `<div class="up-card"><p style="margin:0">Your ${esc(sn(s).toLowerCase())} already beats ${isIA() ? "every guide item for this slot from this stage on" : "the build's item"}. Search the trade site for better rares.</p></div>`;
+  h += `<div class="row"><button class="pri" data-trade="${s}">See upgrades and prices on trade</button>${mine ? `<button data-forget="${s}">Forget this item</button>` : ""}</div>`;
+  $("gearDetail").innerHTML = h;
+  $("gearDetail").querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
+  $("gearDetail").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete gearOf()[b.dataset.forget]; save(); render(); }));
 }
 
 /* ---------- trade search ---------- */
