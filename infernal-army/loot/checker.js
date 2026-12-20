@@ -148,7 +148,8 @@
   }
 
   // Compare a new item's stats with the stats of what it replaces, at stage st.
-  function compare(nw, old, st) {
+  function compare(nw, old, st, spare) {
+    // spare: unused Spirit on your character (default: what the guide's character has left at this stage)
     const d = {};
     for (const k of ["lvl", "arslvl", "spectrelvl", "inc", "as", "fire", "phys", "cold", "light", "crit", "critdmg", "spirit", "resv", "life", "incLife", "es", "incES", "Str", "Dex", "Int", "ms", "minionLife"]) d[k] = (nw[k] || 0) - (old[k] || 0);
     d.res = {}; for (const e of ["Fire", "Cold", "Lightning", "Chaos"]) d.res[e] = nw.res[e] - old.res[e];
@@ -157,7 +158,8 @@
     const eNew = rm.x + d.resv / 100;
     const spiritFromResv = eNew > 0.05 ? rm.B / rm.x - rm.B / eNew : -999;
     const spiritDelta = d.spirit * st.spiritPer + spiritFromResv;
-    const left = st.spiritLeft + spiritDelta;
+    const spare0 = Number.isFinite(spare) ? spare : st.spiritLeft;
+    const left = spare0 + spiritDelta;
     const cost = st.arsCost * rm.x / Math.max(eNew, 0.05);
     let ars = 0;
     if (left < 0) ars = -Math.ceil(-left / cost - 1e-9);
@@ -194,7 +196,7 @@
     else if (dpsPct >= 2 && hasHole) { verdict = "More damage, but fix the warnings first"; tone = "mixed"; }
     else if (dpsPct > -2 && ehpPct > -5) { verdict = "About the same"; tone = "same"; }
     else { verdict = "Worse than what you have"; tone = "bad"; }
-    return { d, dpsPct, dpsAfter, ars, spiritDelta, spiritLeftAfter, life, es, ehpPct, res: resOut, warn, verdict, tone };
+    return { d, dpsPct, dpsAfter, ars, spiritDelta, spiritLeftAfter, spare: spare0, unitCost: cost, life, es, ehpPct, res: resOut, warn, verdict, tone };
   }
 
   function guideItems(st, slot) {
