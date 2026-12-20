@@ -5,10 +5,10 @@
   "use strict";
 
   const BUILD_UNIQUES = {
-    "Bones of Ullr": "Core unique. 25% reservation efficiency for undead minions: worth about 4 Arsonists at endgame.",
+    "Bones of Ullr": "Core unique: 25% reservation efficiency for undead minions, which pays for extra minions.",
     "Prism Guardian": "Core unique shield: +50 Spirit and +20% all elemental resistances.",
     "Voices": "Premium unique: extra jewel sockets for more minion jewels.",
-    "Prism of Belief": "Premium unique if it rolled Skeletal Arsonist levels.",
+    "Prism of Belief": "Premium unique (stage 07): roll +3 to Level of all Summon Spectre Skills for the Vaal Guards.",
   };
 
   const CLASS_SLOT = {
@@ -65,7 +65,7 @@
   }
 
   function emptyStats() {
-    return { lvl: 0, arslvl: 0, inc: 0, as: 0, fire: 0, phys: 0, cold: 0, light: 0, crit: 0, critdmg: 0,
+    return { lvl: 0, arslvl: 0, spectrelvl: 0, inc: 0, as: 0, fire: 0, phys: 0, cold: 0, light: 0, crit: 0, critdmg: 0,
       spirit: 0, resv: 0, life: 0, incLife: 0, es: 0, incES: 0,
       res: { Fire: 0, Cold: 0, Lightning: 0, Chaos: 0 }, Str: 0, Dex: 0, Int: 0, ms: 0, minionLife: 0, other: [] };
   }
@@ -84,6 +84,7 @@
       if (/^Bonded:/i.test(line)) continue; // conditional rune lines; ignored for both items
       if ((m = line.match(/^\+(\d+) to Level of all Minion Skills$/i))) s.lvl += +m[1];
       else if ((m = line.match(/^\+(\d+) to Level of all Skeletal Arsonist Skills$/i))) s.arslvl += +m[1];
+      else if ((m = line.match(/^\+(\d+) to Level of all (?:Summon )?Spectre Skills$/i))) s.spectrelvl += +m[1];
       else if ((m = line.match(/^(?:Allies in your Presence deal|Minions deal) (\d+)% increased Damage$/i))) s.inc += +m[1];
       else if ((m = line.match(/^(?:Allies in your Presence have|Minions have) (\d+)% increased (?:Attack Speed|Attack and Cast Speed)$/i))) s.as += +m[1];
       else if ((m = line.match(/^Allies in your Presence deal (\d+) to (\d+) added Attack (Fire|Physical|Cold|Lightning) Damage$/i))) {
@@ -149,7 +150,7 @@
   // Compare a new item's stats with the stats of what it replaces, at stage st.
   function compare(nw, old, st) {
     const d = {};
-    for (const k of ["lvl", "arslvl", "inc", "as", "fire", "phys", "cold", "light", "crit", "critdmg", "spirit", "resv", "life", "incLife", "es", "incES", "Str", "Dex", "Int", "ms", "minionLife"]) d[k] = (nw[k] || 0) - (old[k] || 0);
+    for (const k of ["lvl", "arslvl", "spectrelvl", "inc", "as", "fire", "phys", "cold", "light", "crit", "critdmg", "spirit", "resv", "life", "incLife", "es", "incES", "Str", "Dex", "Int", "ms", "minionLife"]) d[k] = (nw[k] || 0) - (old[k] || 0);
     d.res = {}; for (const e of ["Fire", "Cold", "Lightning", "Chaos"]) d.res[e] = nw.res[e] - old.res[e];
 
     const rm = resvModel(st);
@@ -165,7 +166,7 @@
 
     let lin = 0;
     for (const k of Object.keys(st.w)) lin += st.w[k] * d[k];
-    const mult = Math.pow(st.lvlMult, d.lvl) * Math.pow(st.arsLvlMult, d.arslvl) * Math.max(0, 1 + lin) * Math.max(0, (st.dps + ars * st.arsDps) / st.dps);
+    const mult = Math.pow(st.lvlMult, d.lvl) * Math.pow(st.arsLvlMult, st.unitLvl === "spectre" ? d.spectrelvl : d.arslvl) * Math.max(0, 1 + lin) * Math.max(0, (st.dps + ars * st.arsDps) / st.dps);
     const dpsAfter = st.dps * mult;
 
     const life = st.lifePer * d.life + st.incLifePer * d.incLife + st.lifePerStr * d.Str;
@@ -182,7 +183,7 @@
       const have = st.attr[a] + d[a], need = st.attr["Req" + a];
       if (d[a] < 0 && have < need) warn.push(`${a === "Str" ? "Strength" : a === "Int" ? "Intelligence" : "Dexterity"} drops to ${have}, gear and gems need ${need}.`);
     }
-    if (ars < 0) warn.push(`Spirit drops by ${Math.round(-spiritDelta)}: you lose ${-ars} Arsonist${ars === -1 ? "" : "s"}.`);
+    if (ars < 0) warn.push(`Spirit drops by ${Math.round(-spiritDelta)}: you lose ${-ars} ${ars === -1 ? (st.unit || "Arsonist") : (st.units || "Arsonists")}.`);
 
     const dpsPct = (mult - 1) * 100;
     const ehpPct = ((life + es) / (st.life + st.es)) * 100;

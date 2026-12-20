@@ -1,6 +1,6 @@
 """Build extra.js for the Infernal Army tools page: levelling plan, crafting tables and base item data.
 
-Run: python3 -I make_extra.py   (needs PoB checked out in ~/pob2 at v0.26.0 and luajit)
+Run: python3 -I make_extra.py   (needs PoB v0.27.0 in ~/pob27 and luajit)
 - PLAN: per guide stage, passives added/removed against the stage before (names from PoB's 1.0 tree),
   the gem setups and the guide's road steps (from ../../stages.js).
 - CRAFT: mod tiers (affix name, item level, text) the build wants on each slot, from PoB ModItem.lua / ModJewel.lua.
@@ -10,7 +10,7 @@ Run: python3 -I make_extra.py   (needs PoB checked out in ~/pob2 at v0.26.0 and 
 import json, os, re, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-POB = os.path.expanduser("~/pob2/src")
+POB = os.environ.get("POB_DIR") or os.path.expanduser("~/pob27/src")  # PoB 0.27.0, same as the guide
 IA = os.path.join(HERE, "..", "..")
 
 

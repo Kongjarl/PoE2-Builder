@@ -87,6 +87,9 @@ section{padding:44px 0 8px}
 /* my gear */
 .gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .slot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start}
+.tips .lab{font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 6px}
+.tips .lab em{font-style:normal;color:var(--dim)}
 .slot img{width:40px;height:40px;object-fit:contain;flex:none}
 .slot b{display:block;font-size:14px}.slot span{font-size:13px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slot button{margin-left:auto;min-height:36px;padding:0 10px;font-size:13px}
@@ -126,6 +129,10 @@ ol{padding-left:20px;margin:0}ol li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 50px;color:var(--dim);font-size:14px}
 footer p{color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* inside the build guide's frame: the guide has its own header, stage selector and footer */
+.embed .top,.embed footer,.embed #stages,.embed #stageL{display:none!important}
+.embed body{background:transparent}.embed .hero{background:none;border:0}.embed .hero .wrap,.embed .wrap{padding-left:0;padding-right:0}
+.embed .hero .wrap{padding-top:4px}
 </style>
 </head>
 <body>
@@ -192,6 +199,9 @@ footer p{color:var(--dim)}
     </div>
   </div>
   <div class="gear" id="gearList" style="margin-top:16px"></div>
+  <h3 style="margin-top:26px">What I wear</h3>
+  <p class="mute" style="font-size:14px">Your saved items as the game shows them. Slots you have not saved show the build's item, marked.</p>
+  <div class="tips" id="gearView"></div>
 </section>
 
 <section id="levelling">
@@ -210,7 +220,7 @@ footer p{color:var(--dim)}
 
 <section id="maps">
   <div class="sh"><h2>Waystone mods</h2><span class="mute">PoE2 1.0 mod list, damage from Path of Building at stage 06</span></div>
-  <p>Hover a waystone and read its mods. Skip the red ones or swap the map, take care on the yellow ones. Your damage is almost all fire from the Arsonists, and Elemental Weakness from the Demon Magus is a big part of it.</p>
+  <p>Hover a waystone and read its mods. Skip the red ones or swap the map, take care on the yellow ones. Most of your damage is elemental from the Vaal Guards' grenades, and Elemental Weakness from the Demon Magus is a big part of it.</p>
   <div id="mapList" class="maps"></div>
 </section>
 
@@ -251,8 +261,8 @@ footer p{color:var(--dim)}
   <div class="sh"><h2>How the checker counts</h2></div>
   <div class="two">
     <div>
-      <p>For each guide stage, Path of Building (0.26) ran the stage's build once as it is and once more for every stat: +1 minion level, +20% ally damage, +10% attack speed, added damage, crit, life, energy shield, Spirit, reservation efficiency, resistances and attributes. The checker adds up your item's stats with those values and compares it with what it replaces.</p>
-      <p>Spirit is counted in Arsonists: if an item leaves you short of Spirit you lose Arsonists, and enough extra Spirit buys another one. Tested against full Path of Building item swaps, the damage estimate was within 1.5 percentage points.</p>
+      <p>For each guide stage, Path of Building (0.27) ran the stage's build once as it is and once more for every stat: +1 minion level, +20% ally damage, +10% attack speed, added damage, crit, life, energy shield, Spirit, reservation efficiency, resistances and attributes. The checker adds up your item's stats with those values and compares it with what it replaces.</p>
+      <p>Spirit is counted in minions of your main army (Arsonists early, Vaal Guards from stage 04): if an item leaves you short of Spirit you lose one, and enough extra Spirit buys another one. Tested against full Path of Building item swaps, the damage estimate was within 1.5 percentage points.</p>
     </div>
     <div>
       <p><b>Not counted:</b> socketed runes' "Bonded" lines, amulet anoints (the checker reminds you to move yours), minion life and resistances, mana, movement speed (shown, not scored), and the special effects of uniques other than Bones of Ullr.</p>
@@ -262,7 +272,7 @@ footer p{color:var(--dim)}
   </div>
 </section>
 <footer><div>
-  <p>Numbers from Path of Building Community (PoE2) 0.26.0 runs of the guide's stage files. Filter base: NeverSink's Filter 2 (MIT License). Item art from Path of Exile 2 by Grinding Gear Games.</p>
+  <p>Numbers from Path of Building Community (PoE2) 0.27.0 runs of the guide's stage files (other library builds: 0.26.0). Filter base: NeverSink's Filter 2 (MIT License). Item art from Path of Exile 2 by Grinding Gear Games.</p>
 </div></footer>
 </main>
 
@@ -299,6 +309,11 @@ function slotFor(it) {
 }
 
 const onPages = /github\.io$/.test(location.hostname);
+// shown inside the build guide (one page for everything); the guide drives the stage
+const embedded = (() => { try { return !!(window.frameElement && window.frameElement.id === "toolsFrame"); } catch (e) { return false; } })();
+if (embedded) document.documentElement.classList.add("embed");
+window.setToolsStage = (i) => { if (st.stage !== i && STAGES[i]) { st.stage = i; save(); render(); } };
+window.toolsPaste = (t) => { st.text = t; $("paste").value = t; save(); render(); };
 if (!onPages && !/^(localhost|127\.)/.test(location.hostname)) {
   $("guideLink").href = "https://claude.ai/artifact/1XkQY5WKMeHxWA3udFfNTP";
 }
@@ -459,7 +474,7 @@ function render() {
   }
   const resRows = ["Fire", "Cold", "Lightning", "Chaos"].filter((e) => r.res[e].delta).map((e) => `<div class="stat"><span>${e} resistance</span><span class="${cls(r.res[e].delta)}">${fmt(r.res[e].delta)}%</span></div>`).join("");
   const attrRows = ["Str", "Int", "Dex"].filter((a) => r.d[a]).map((a) => `<div class="stat"><span>${{ Str: "Strength", Int: "Intelligence", Dex: "Dexterity" }[a]}</span><span class="${cls(r.d[a])}">${fmt(r.d[a])}</span></div>`).join("");
-  const arsTxt = r.ars ? `<div class="stat"><span>Arsonists</span><span class="${cls(r.ars)}">${fmt(r.ars)}</span></div>` : "";
+  const arsTxt = r.ars ? `<div class="stat"><span>${esc(stage.units || "Arsonists")}</span><span class="${cls(r.ars)}">${fmt(r.ars)}</span></div>` : "";
   const spiritTxt = Math.abs(r.spiritDelta) >= 0.5 ? `<div class="stat"><span>Spirit</span><span class="${cls(r.spiritDelta)}">${fmt(r.spiritDelta)}</span></div>` : "";
   const msTxt = r.d.ms ? `<div class="stat"><span>Movement speed</span><span class="${cls(r.d.ms)}">${fmt(r.d.ms)}%</span></div>` : "";
   const saveBtns = it.slot === "Ring"
@@ -493,6 +508,15 @@ function renderGear(stage) {
     const g = isIA() ? stage.items.find((x) => x.slot === s) : { name: B.slots[s].name };
     const sub = p ? esc((p.name !== p.base ? p.name + ", " : "") + p.base) : g ? (isIA() ? "Guide: " : "Build: ") + esc(g.name.replace(/^Dia /, "")) : "Nothing saved";
     return `<div class="slot">${isIA() ? `<img src="art/${ICON[s]}.png" alt="">` : ""}<div><b>${sn(s)}</b><span>${sub}</span></div><div class="acts"><button data-trade="${s}" aria-label="Find upgrades for ${sn(s)}">Upgrades</button>${t ? `<button data-forget="${s}" aria-label="Forget ${sn(s)}">Forget</button>` : ""}</div></div>`;
+  }).join("");
+  $("gearView").innerHTML = SLOTS.filter((s) => isIA() || B.slots[s]).map((s) => {
+    const t = G[s];
+    let it, mine = !!t;
+    if (t) it = C.parseItem(t);
+    else if (isIA()) { const g = stage.items.find((x) => x.slot === s); if (!g) return ""; it = { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : {}, mods: g.mods, kinds: [] }; }
+    else { const S = B.slots[s]; it = { name: S.name, base: S.base, rarity: S.rar, props: {}, mods: S.mods, kinds: [] }; }
+    it.slot = isIA() ? s : null;
+    return `<div><p class="lab">${esc(sn(s))}${mine ? "" : ` <em>· ${isIA() ? "guide" : "build"} item, not saved</em>`}</p>${tooltip(it, { other: [] })}</div>`;
   }).join("");
   $("gearList").querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
   $("gearList").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete gearOf()[b.dataset.forget]; save(); render(); }));
@@ -594,7 +618,7 @@ function renderEnd() {
 
 /* ---------- levelling checklist ---------- */
 $("lvlStages").innerHTML = STAGES.map((s, i) => `<button data-i="${i}">${String(i + 1).padStart(2, "0")}</button>`).join("");
-$("lvlStages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.stage = +b.dataset.i; save(); render(); });
+$("lvlStages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.stage = +b.dataset.i; save(); render(); if (embedded) try { parent.guideSetStage(st.stage); } catch (err) {} });
 const KIND = { K: "Keystone", N: "Notable", J: "Jewel socket", A: "Ascendancy" };
 function renderLevel() {
   const i = st.stage, P = PLAN[i];
@@ -668,26 +692,26 @@ function renderCraft() {
 
 /* ---------- map mods ---------- */
 const MAPMODS = [
-  ["skip", "+20 to 40% monster elemental resistances", "−9% to −18% damage (Path of Building). Almost all your damage is fire."],
-  ["skip", "Curses have 20 to 50% less effect on monsters", "−7% to −16% damage: Elemental Weakness from the Magus is a big multiplier. Together with the resistance mod: −34%."],
+  ["skip", "+20 to 40% monster elemental resistances", "−6% to −12% damage (Path of Building). Most of your damage is elemental."],
+  ["skip", "Curses have 20 to 50% less effect on monsters", "−4% to −11% damage: Elemental Weakness from the Magus is a big multiplier. Together with the resistance mod: −23%."],
   ["skip", "Player maximum resistances −3 to −10%", "Every elemental hit lands harder on you. Dangerous with Altered Flesh turning hits into fire."],
   ["skip", "Players have 20 to 40% less recovery rate of life and energy shield", "Slower energy shield recharge and weaker flasks. Your life and ES pool refills slowly."],
   ["care", "Monster damage penetrates 6 to 16% elemental resistances", "You and your minions take more elemental damage. Fine on a low tier, risky high up."],
   ["care", "Monsters deal 5 to 24% of damage as extra chaos", "Chaos is the resistance that is hardest to cap. Keep it at 75% (the guide gear does)."],
   ["care", "Monsters deal 5 to 24% of damage as extra cold, fire or lightning", "Minions die faster. The Cleric revives them, but bosses get harder."],
-  ["care", "Monsters' critical hit chance +80 to 300%", "Big spikes on minions and you. Watch the Arsonist count on bosses."],
+  ["care", "Monsters' critical hit chance +80 to 300%", "Big spikes on minions and you. Watch for Vaal Guards dying on bosses."],
   ["care", "Monster life +10 to 30%", "Up to −23% effective clear speed."],
   ["care", "Monsters gain 12 to 25% of life as energy shield", "Works like more monster life: up to −20% effective damage."],
-  ["care", "Monsters are evasive", "Arsonists attack, so some fire bombs miss."],
+  ["care", "Monsters are evasive", "Your minions attack, so some hits miss."],
   ["care", "Monsters' attack, cast and movement speed +10 to 15%", "More pressure on minions and you."],
   ["care", "Players periodically cursed with Elemental Weakness", "Your resistances drop below cap while cursed."],
   ["care", "Players have 20 to 35% reduced flask charges", "Life flask lasts less. Fine with charge regeneration."],
-  ["ok", "Monsters are armoured / take reduced extra crit damage", "No real change: your damage is fire and crit is a small part of it."],
+  ["ok", "Monsters are armoured / take reduced extra crit damage", "No real change: crit is a small part of your damage."],
   ["ok", "Monster accuracy, armour break, stun buildup, ailment threshold", "You stand behind your minions; these barely matter."],
   ["ok", "Monsters inflict bleeding or poison on hit", "Staunching Charm handles bleed. Poison is minor at capped chaos resistance."],
   ["ok", "Periodic Enfeeble or Temporal Chains on players", "Enfeeble lowers your damage, not your minions'. Temporal Chains is just slow."],
   ["ok", "Patches of ignited, chilled or shocked ground", "Fire resistance is overcapped; Thawing and Grounding charms cover the rest."],
-  ["ok", "Players have less cooldown recovery", "The build has no important cooldowns."],
+  ["ok", "Players have less cooldown recovery", "Only your own skills. The Vaal Guards' grenade cooldown is not affected (checked in Path of Building)."],
 ];
 $("mapList").innerHTML = MAPMODS.map(([t, m, w]) => `<div class="mm ${t}"><span class="t">${{ skip: "Skip", care: "Careful", ok: "Fine" }[t]}</span><span><b>${esc(m)}</b></span><span>${esc(w)}</span></div>`).join("");
 
