@@ -345,7 +345,9 @@
   }
   async function tradeUrl(slot, st, cur, opts) {
     const league = (opts && opts.league) || "Standard";
-    const min = cur ? Math.round(tradeScore(cur, st, slot) + MARGIN) : 1;
+    let min = cur ? Math.round(tradeScore(cur, st, slot) + MARGIN) : 1;
+    // "like" = an upgrade item shown on the page: list items at least 90% as good as it (cheapest first).
+    if (opts && opts.like) min = Math.max(min, Math.round(0.9 * tradeScore(opts.like, st, slot)));
     const filters = { type_filters: { filters: { category: { option: TRADE_CAT[slot] }, rarity: { option: "nonunique" } } } };
     if (slot === "Weapon 1") filters.type_filters.filters.category = { option: "weapon.sceptre" };
     if (opts && opts.maxPrice) filters.trade_filters = { filters: { price: { max: opts.maxPrice, option: opts.currency || "exalted" } } };

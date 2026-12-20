@@ -556,7 +556,7 @@ function upgradeFor(s) {
     const g = STAGES[i].items.find((x) => x.slot === s);
     if (!g) continue;
     const r = C.compare(C.statsOfGuide(g), cur, stage);
-    if (r.dpsPct + r.ehpPct * 0.3 > 0.5) return { it: { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : {}, mods: g.mods }, r, label: `the guide's stage ${String(i + 1).padStart(2, "0")} ${sn(s).toLowerCase()}` };
+    if (r.dpsPct + r.ehpPct * 0.3 > 0.5) return { stats: C.statsOfGuide(g), it: { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : {}, mods: g.mods }, r, label: `the guide's stage ${String(i + 1).padStart(2, "0")} ${sn(s).toLowerCase()}` };
   }
   return null;
 }
@@ -571,11 +571,13 @@ function renderDetail(stage) {
       <div class="up-nums"><div class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage</small></div><div class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%<small>effective HP</small></div>${r.ars ? `<div class="${cls(r.ars)}">${fmt(r.ars)}<small>${esc(stage.units || "minions")}</small></div>` : ""}</div>
       ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}
       <ul class="up-mods">${up.it.mods.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
-      <p class="mute" style="font-size:13px;margin:8px 0 0">Anything with similar stats works. Prices: the trade search lists items that beat yours, with their prices.</p></div>`;
+      <p class="mute" style="font-size:13px;margin:8px 0 0">Anything with similar stats works. \u201cFind items like this upgrade\u201d lists items at least 90% as good as it, cheapest first, so you see what it costs. \u201cAny upgrade over mine\u201d lists everything at least 3% better than yours.</p></div>`;
   } else h += `<div class="up-card"><p style="margin:0">Your ${esc(sn(s).toLowerCase())} already beats ${isIA() ? "every guide item for this slot from this stage on" : "the build's item"}. Search the trade site for better rares.</p></div>`;
-  h += `<div class="row"><button class="pri" data-trade="${s}">See upgrades and prices on trade</button>${mine ? `<button data-forget="${s}">Forget this item</button>` : ""}</div>`;
+  const like = up && up.stats && isIA();
+  h += `<div class="row">${like ? `<button class="pri" data-like="${s}">Find items like this upgrade, cheapest first</button>` : ""}<button${like ? "" : ' class="pri"'} data-trade="${s}">${like ? "Any upgrade over mine" : "See upgrades and prices on trade"}</button>${mine ? `<button data-forget="${s}">Forget this item</button>` : ""}</div>`;
   $("gearDetail").innerHTML = h;
   $("gearDetail").querySelectorAll("[data-trade]").forEach((b) => openTrade(b.dataset.trade, b));
+  $("gearDetail").querySelectorAll("[data-like]").forEach((b) => openTrade(b.dataset.like, b, up.stats));
   $("gearDetail").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete gearOf()[b.dataset.forget]; save(); render(); }));
 }
 
@@ -615,16 +617,16 @@ function wireExt(btn, make, label) {
     url = r.url; openExt(url); showLink(btn, url, label);
   };
 }
-function tradeFor(slot) {
+function tradeFor(slot, like) {
   const stage = STAGES[st.stage] || STAGES[0];
   const cand = currentFor(slot, stage)[0];
   const cur = cand ? cand.stats : null;
   const league = st.league || "Standard";
   return isIA()
-    ? C.tradeUrl(slot, stage, cur, { league, maxPrice: +st.maxPrice || 0, esMin: cur && cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot) ? cur.es * 0.9 : 0 })
+    ? C.tradeUrl(slot, stage, cur, { like, league, maxPrice: +st.maxPrice || 0, esMin: cur && cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot) ? cur.es * 0.9 : 0 })
     : C.tradeUrlGeneric(slot, BLD(), cand && cand.cur, { league, maxPrice: +st.maxPrice || 0 });
 }
-function openTrade(slot, btn) { wireExt(btn, () => tradeFor(slot), "Open the search again"); }
+function openTrade(slot, btn, like) { wireExt(btn, () => tradeFor(slot, like), "Open the search again"); }
 function openSell(it, btn) { wireExt(btn, () => C.sellUrl(it, { league: st.league || "Standard" }), "Open the price search again"); }
 
 /* ---------- sync between devices ---------- */
