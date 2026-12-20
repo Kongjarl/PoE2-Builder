@@ -1,7 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
 <PathOfBuilding2>
   <Build targetVersion="0_1" viewMode="TREE" level="90" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" characterLevelAutoMode="true"><Spectre id="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" /></Build>
-  <Notes>^xE8B86BINFERNAL ARMY - 1.0 ONE-BUTTON EDITION (for Mads)^7
+  <Notes>^xE8B86B20 DEC 2026 | GRENADE VAAL GUARDS (PoB 0.27.0)^7
+- Vaal Guards are now set to their grenade skill (Explosive Grenade) in PoB. Before, PoB used their melee punch, which hid most of their damage.
+- 04: 5 Vaal Guards replace the 6 Arsonists after Utzaal. 05: 10 Guards. 06/08: 12 Guards + 1 Arsonist. 07/09: 13 Guards.
+- Guard link: Fire Attunement, Feeding Frenzy II, Heavy Projectiles II, Chaos Attunement, Muster (05 drops Heavy Projectiles).
+- Premium Prism of Belief: +3 Summon Spectre Skills instead of Arsonist.
+- Concentrated Area adds ~12% single-target but halves grenade area: boss-only swap. Controlled Destruction shows big numbers in PoB but cannot support attacks: do not use.
+- Quest rewards are on the passive tree (PoB 0.27).
+
+^xE8B86BINFERNAL ARMY - 1.0 ONE-BUTTON EDITION (for Mads)^7
 Based on Dia's Infernal Army v0.14. Recalculated in Path of Building 0.26.0 (PoE2 1.0 data), 14 Dec 2026.
 Changes vs v0.14 (only Skeletal Arsonist supports changed; tree, gear and config unchanged):
 - 03: Rapid Attacks I -&gt; Elemental Armament I.  04: Rapid Attacks II -&gt; Elemental Armament II.
@@ -241,7 +249,7 @@ Quest data and Fortress I checked 12 Dec 2026; user-facing rewards are not neces
 PoB 0.25.0.
 </Notes>
   <Tree activeSpec="1">
-    <Spec title="01 | Act 1 start | 6 points" treeVersion="1_0" classId="1" ascendClassId="0" classInternalId="1" ascendancyInternalId="" secondaryAscendClassId="0" nodes="1755,4739,18845,22314,41965,51184" masteryEffects="">
+    <Spec title="01 | Act 1 start | 6 points" treeVersion="1_0" classId="1" ascendClassId="0" classInternalId="1" ascendancyInternalId="" secondaryAscendClassId="0" nodes="1755,4739,18845,22314,41965,51184,34570" masteryEffects="">
       <Sockets />
       <Overrides>
         <AttributeOverride strNodes="" dexNodes="" intNodes="" />
