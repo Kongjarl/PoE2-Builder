@@ -137,6 +137,7 @@ footer p{color:var(--dim)}
   <a href="#levelling">Levelling</a>
   <a href="#crafting">Crafting</a>
   <a href="#maps">Map mods</a>
+  <a href="#endgame">Endgame</a>
   <a href="#filter">Loot filter</a>
 </div></header>
 
@@ -145,6 +146,8 @@ footer p{color:var(--dim)}
   <p class="lede">In game, hover the item and press <b>Ctrl+C</b>. Come back here and press <b>Ctrl+V</b>. The verdict uses Path of Building numbers for the stage you are at.</p>
   <div class="grid">
     <div class="card">
+      <label class="l" for="build">Build</label>
+      <select id="build" class="inp" style="margin-bottom:14px"></select>
       <label class="l" id="stageL">Your stage in the guide</label>
       <div class="stages" id="stages" role="group" aria-labelledby="stageL"></div>
       <div class="stagename" id="stageName"></div>
@@ -170,11 +173,15 @@ footer p{color:var(--dim)}
   <div class="sh"><h2>My gear</h2><button id="clearGear">Forget all</button></div>
   <div class="two">
     <div>
-      <p>Save what you wear and new items are compared with your real gear. Fastest: import your character into Path of Building (Import/Export, your account Kongjarl#5847), press <b>Generate</b>, copy the code and paste it here.</p>
-      <label class="l" for="pobCode">Path of Building code</label>
-      <textarea id="pobCode" spellcheck="false" style="min-height:90px" placeholder="Paste a Path of Building code"></textarea>
-      <div class="row"><button class="pri" id="pobImport">Import all gear</button><span id="pobMsg" class="mute" style="font-size:14px"></span></div>
+      <p>Save what you wear and new items are compared with your real gear. Fastest: import your character into Path of Building (Import/Export, your account Kongjarl#5847), press <b>Generate</b>, copy the code and paste it here. Gear is saved per build (<span id="gearBuild"></span>).</p>
+      <label class="l" for="pobCode">Path of Building code, or a sync code from your other device</label>
+      <textarea id="pobCode" spellcheck="false" style="min-height:90px" placeholder="Paste a Path of Building code or a sync code"></textarea>
+      <div class="row"><button class="pri" id="pobImport">Import</button><span id="pobMsg" class="mute" style="font-size:14px"></span></div>
       <p class="mute" style="font-size:14px;margin-top:8px">Or paste one item at a time with Ctrl+V and press <b>Save as what I wear</b>.</p>
+      <h3 style="margin-top:18px">Phone and PC</h3>
+      <p class="mute" style="font-size:14px">Each device keeps its own copy. To move everything (gear for every build, ticked checklists, trade settings), make a sync code here and paste it into the box above on the other device.</p>
+      <div class="row" style="margin-top:0"><button id="syncMake">Make sync code</button><span id="syncMsg" class="mute" style="font-size:14px"></span></div>
+      <textarea id="syncOut" readonly spellcheck="false" style="min-height:70px;margin-top:8px" hidden aria-label="Sync code"></textarea>
     </div>
     <div>
       <label class="l" for="league">Trade league</label>
@@ -205,6 +212,12 @@ footer p{color:var(--dim)}
   <div class="sh"><h2>Waystone mods</h2><span class="mute">PoE2 1.0 mod list, damage from Path of Building at stage 06</span></div>
   <p>Hover a waystone and read its mods. Skip the red ones or swap the map, take care on the yellow ones. Your damage is almost all fire from the Arsonists, and Elemental Weakness from the Demon Magus is a big part of it.</p>
   <div id="mapList" class="maps"></div>
+</section>
+
+<section id="endgame">
+  <div class="sh"><h2>Endgame</h2><span class="mute" id="endProg"></span></div>
+  <p>From the end of Act 6 to the pinnacle bosses, for PoE2 1.0. Tick steps off as you go. Sources are community guides from the 1.0 launch week (December 2026), so check the in-game quest log if a step looks different.</p>
+  <div id="endBody"></div>
 </section>
 
 <section id="filter">
@@ -243,6 +256,7 @@ footer p{color:var(--dim)}
     </div>
     <div>
       <p><b>Not counted:</b> socketed runes' "Bonded" lines, amulet anoints (the checker reminds you to move yours), minion life and resistances, mana, movement speed (shown, not scored), and the special effects of uniques other than Bones of Ullr.</p>
+      <p><b>Other builds:</b> for each library build, Path of Building put every mod that can roll on each slot (top tier) and every other base of the same type onto a bare copy of the build's item and recalculated. Added damage is summed, everything else multiplies. Tested on 58 random items swapped into Path of Building: damage within 0.2 points on average (worst 4.5), effective HP within 2.3 points on average (worst 14). Unique effects that aren't plain stats aren't counted.</p>
       <p><b>Allowed by GGG:</b> the page only reads text you copy yourself with Ctrl+C. Nothing reads the game or draws over it. For trade prices, Exiled Exchange 2 works the same way (hover, Ctrl+D).</p>
     </div>
   </div>
@@ -254,6 +268,9 @@ footer p{color:var(--dim)}
 
 <script src="data.js"></script>
 <script src="extra.js"></script>
+<script src="builds.js"></script>
+<script src="stats.js"></script>
+<script src="endgame.js"></script>
 <script src="checker.js"></script>
 <script>
 {
@@ -261,9 +278,25 @@ const C = window.IAChecker;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const KEY = "ia-loot-v1";
-let st = { stage: 0, mode: "mine", gear: {}, auto: false, text: "", league: "Conquerors of Wraeclast", maxPrice: "", done: {}, craft: "Rattling Sceptre" };
+let st = { stage: 0, mode: "mine", gear: {}, gearB: {}, build: "ia", auto: false, text: "", league: "Conquerors of Wraeclast", maxPrice: "", done: {}, craft: "Rattling Sceptre" };
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+if (!st.gearB) st.gearB = {};
+if (st.build !== "ia" && !BUILDS[st.build]) st.build = "ia";
+const isIA = () => st.build === "ia";
+const BLD = () => BUILDS[st.build];
+const gearOf = () => (isIA() ? st.gear : (st.gearB[st.build] = st.gearB[st.build] || {}));
+// slot for an item class on a generic build
+function slotFor(it) {
+  if (isIA()) return it.slot;
+  const cat = C.CLASS_CAT[it.cls] || "";
+  if (/^accessory\.ring/.test(cat)) return "Ring";
+  if (/^accessory\.amulet/.test(cat)) return "Amulet";
+  if (/^accessory\.belt/.test(cat)) return "Belt";
+  if (/^armour\.(quiver|focus|shield|buckler)/.test(cat)) return "Weapon 2";
+  if (/^weapon\./.test(cat)) return "Weapon 1";
+  return it.slot;
+}
 
 const onPages = /github\.io$/.test(location.hostname);
 if (!onPages && !/^(localhost|127\.)/.test(location.hostname)) {
@@ -274,7 +307,12 @@ const ICON = { "Weapon 1": "sceptre01", "Weapon 2": "crest06", Helmet: "helmetin
   Boots: "bootsint05", Amulet: "bloodstoneamulet", Belt: "belt01", "Ring 1": "rubyring", "Ring 2": "rubyring", Ring: "rubyring", Jewel: "sapphirejewel" };
 const SLOTS = ["Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Belt", "Ring 1", "Ring 2"];
 const SLOTNAME = { "Weapon 1": "Sceptre", "Weapon 2": "Shield", "Ring 1": "Left ring", "Ring 2": "Right ring" };
-const sn = (s) => SLOTNAME[s] || s;
+const sn = (s) => {
+  if (isIA() || !BLD()) return SLOTNAME[s] || s;
+  const S = BLD().slots[s];
+  if (/^Ring/.test(s)) return SLOTNAME[s];
+  return s === "Weapon 1" || s === "Weapon 2" ? (S ? S.type : s === "Weapon 1" ? "Weapon" : "Off hand") : s;
+};
 
 const EXAMPLE = `Item Class: Amulets
 Rarity: Rare
@@ -293,6 +331,11 @@ Item Level: 81
 +29% to Lightning Resistance
 +21 to Intelligence`;
 
+/* build picker */
+$("build").innerHTML = `<option value="ia">Infernal Army (guide stages)</option>` + Object.entries(BUILDS).map(([k, b]) => `<option value="${k}">${esc(b.name)}</option>`).join("");
+$("build").value = st.build;
+$("build").onchange = () => { st.build = $("build").value; save(); render(); };
+
 /* stage buttons */
 $("stages").innerHTML = STAGES.map((s, i) => `<button data-i="${i}" title="${esc(s.name)}">${String(i + 1).padStart(2, "0")}</button>`).join("");
 $("stages").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.stage = +b.dataset.i; save(); render(); });
@@ -307,7 +350,7 @@ document.addEventListener("paste", (e) => {
   const t = e.clipboardData && e.clipboardData.getData("text");
   if (t && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); st.text = t; $("paste").value = t; save(); render(); }
 });
-$("clearGear").onclick = () => { st.gear = {}; save(); render(); };
+$("clearGear").onclick = () => { if (isIA()) st.gear = {}; else st.gearB[st.build] = {}; save(); render(); };
 
 /* auto clipboard (works on the website; the claude.ai frame blocks clipboard reads) */
 if (navigator.clipboard && navigator.clipboard.readText && onPages) {
@@ -338,6 +381,16 @@ function tooltip(it, stats) {
 function currentFor(slot, stage) {
   // returns [{label, stats, mods, slotKey}] candidates the new item would replace
   const out = [];
+  if (!isIA()) {
+    const B = BLD();
+    for (const s of slot === "Ring" ? ["Ring 1", "Ring 2"] : [slot]) {
+      const S = B.slots[s]; if (!S) continue;
+      const mine = st.mode === "mine" && gearOf()[s];
+      if (mine) { const p = C.parseItem(mine); out.push({ label: "your " + sn(s).toLowerCase(), cur: { mods: p.mods, kinds: p.kinds, base: p.base, rarity: p.rarity }, stats: C.statsOfParsed(p), mods: p.mods, slot: s }); }
+      else out.push({ label: "the build's " + sn(s).toLowerCase() + " (" + S.name + ")", cur: null, stats: C.statsOf(S.mods, {}), mods: S.mods, slot: s });
+    }
+    return out;
+  }
   const slots = slot === "Ring" ? ["Ring 1", "Ring 2"] : [slot];
   for (const s of slots) {
     const mine = st.mode === "mine" && st.gear[s];
@@ -351,8 +404,12 @@ function currentFor(slot, stage) {
 
 function render() {
   const stage = STAGES[st.stage] || STAGES[0];
+  const B = BLD();
   document.querySelectorAll("#stages button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === st.stage));
-  $("stageName").textContent = stage.name.replace(/^\d+ /, "") + " · guide DPS " + kfmt(stage.dps);
+  $("stages").style.display = $("stageL").style.display = isIA() ? "" : "none";
+  $("stageName").textContent = isIA() ? stage.name.replace(/^\d+ /, "") + " · guide DPS " + kfmt(stage.dps) : "Path of Building DPS " + kfmt(B.dps) + " with the build's own gear";
+  $("cmpGuide").textContent = isIA() ? "Guide item" : "Build's item";
+  $("gearBuild").textContent = isIA() ? "Infernal Army now" : B.name.replace(/ \(.*\)$/, "") + " now";
   $("cmpMine").setAttribute("aria-pressed", st.mode === "mine");
   $("cmpGuide").setAttribute("aria-pressed", st.mode === "guide");
   if ($("paste").value !== st.text) $("paste").value = st.text;
@@ -365,24 +422,38 @@ function render() {
   const R = $("result");
   if (!it.cls && !it.mods.length) { R.innerHTML = `<div class="empty">That does not look like item text. In game, hover an item and press Ctrl+C, then paste here.</div>`; return; }
   const stats = C.statsOfParsed(it);
+  it.slot = slotFor(it);
+  if (!isIA() && it.slot && !(it.slot === "Ring" ? B.slots["Ring 1"] : B.slots[it.slot])) it.slot = null;
+  if (!isIA() && it.slot && it.slot !== "Ring" && C.CLASS_CAT[it.cls] && /^(Weapon)/.test(it.slot)) {
+    const S = B.slots[it.slot], same = Object.keys(C.CLASS_CAT).find((c) => C.CLASS_CAT[c] === C.CLASS_CAT[it.cls]);
+    if (S && S.base !== it.base && !S.bases[it.base]) it.slot = null; // another weapon type than the build uses
+  }
   let body = "";
   const uniq = C.BUILD_UNIQUES[it.name];
   if (it.unidentified) body += `<div class="note">This item is unidentified. Identify it first, the checker needs its mods.</div>`;
-  if (uniq) body += `<div class="note"><b>${esc(it.name)}:</b> ${esc(uniq)}</div>`;
+  if (uniq && isIA()) body += `<div class="note"><b>${esc(it.name)}:</b> ${esc(uniq)}</div>`;
 
   if (!it.slot) {
-    const why = /Flasks|Charms/.test(it.cls) ? "Flasks and charms are not scored. Use a life flask and a mana flask with charge regeneration, plus Thawing, Staunching and Grounding charms." : "The build does not use this item type. Sell it or salvage it.";
-    R.innerHTML = `<div class="res">${example ? '<p class="ex">Example item, paste your own</p>' : ""}<div class="verdict same"><div><b>Not for this build</b><div class="vs">${esc(it.cls || "Unknown item class")}</div></div></div><div class="note">${why}</div>${body}${tooltip(it, stats)}</div>`;
+    const why = /Flasks|Charms/.test(it.cls) ? (isIA() ? "Flasks and charms are not scored. Use a life flask and a mana flask with charge regeneration, plus Thawing, Staunching and Grounding charms." : "Flasks and charms are not scored.") : "The build does not use this item type. Check what it is worth, then sell it or salvage it.";
+    R.innerHTML = `<div class="res">${example ? '<p class="ex">Example item, paste your own</p>' : ""}<div class="verdict same"><div><b>Not for this build</b><div class="vs">${esc(it.cls || "Unknown item class")}</div></div></div><div class="note">${why}</div>${body}${tooltip(it, stats)}
+      ${example ? "" : `<div class="row"><button data-sell="1">What is it worth?</button></div>`}</div>`;
+    R.querySelectorAll("[data-sell]").forEach((b) => (b.onclick = () => openSell(it, b)));
     return;
   }
   const cands = currentFor(it.slot, stage);
   if (!cands.length) cands.push({ label: "an empty " + sn(it.slot).toLowerCase() + " slot (the guide has none yet)", stats: C.statsOf([], {}), mods: [], slot: it.slot, empty: true });
   let best = null;
-  for (const c of cands) { const r = C.compare(stats, c.stats, stage); if (!best || r.dpsPct + r.ehpPct * 0.3 > best.r.dpsPct + best.r.ehpPct * 0.3) best = { c, r }; }
+  for (const c of cands) {
+    const r = isIA() ? C.compare(stats, c.stats, stage) : C.compareGeneric(it, c.cur, B, c.slot);
+    if (!best || r.dpsPct + r.ehpPct * 0.3 > best.r.dpsPct + best.r.ehpPct * 0.3) best = { c, r };
+  }
   const { c, r } = best;
+  const shown = isIA() ? stats : Object.assign({}, stats, { other: r.other || [] });
+  const ehpTxt = !isIA() && Math.abs(r.ehpPct) >= 0.05 ? `<div class="stat"><span>Effective HP</span><span class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%</span></div>` : "";
+  const sellNote = r.tone === "bad" || r.tone === "same" ? `<div class="note">Not an upgrade. Check what it is worth before you sell or salvage it.</div>` : "";
   const anoint = c.mods.find((m) => /^Allocates /.test(m));
   if (anoint && !it.mods.some((m) => /^Allocates /.test(m))) r.warn.push(`The old amulet has an anoint (${anoint}). Anoint this one the same way, or you lose that passive.`);
-  if (it.slot === "Jewel" && !c.empty) {
+  if (it.slot === "Jewel" && !c.empty && isIA()) {
     const empty = C.compare(stats, C.statsOf([], {}), stage);
     body += `<div class="note">In an empty jewel socket instead: ${fmt(empty.dpsPct, 1)}% damage, ${fmt(empty.es)} energy shield.</div>`;
   }
@@ -397,32 +468,34 @@ function render() {
   R.innerHTML = `<div class="res">
     ${example ? '<p class="ex">Example item, paste your own</p>' : ""}
     <div class="verdict ${r.tone}"><div><b>${esc(r.verdict)}</b><div class="vs">vs ${esc(c.label)}</div></div>
-      <div class="big ${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage · ${kfmt(stage.dps)} → ${kfmt(r.dpsAfter)}</small></div></div>
-    ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}${body}
+      <div class="big ${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage · ${kfmt(isIA() ? stage.dps : B.dps)} → ${kfmt(r.dpsAfter)}</small></div></div>
+    ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}${body}${example ? "" : sellNote}
     <div class="two">
       <div class="stats">
         <div class="stat"><span>Life</span><span class="${cls(r.life)}">${fmt(r.life)}</span></div>
         <div class="stat"><span>Energy shield</span><span class="${cls(r.es)}">${fmt(r.es)}</span></div>
-        ${arsTxt}${spiritTxt}${msTxt}${resRows}${attrRows}
+        ${ehpTxt}${arsTxt}${spiritTxt}${msTxt}${resRows}${attrRows}
       </div>
-      ${tooltip(it, stats)}
+      ${tooltip(it, shown)}
     </div>
-    <div class="row">${example ? "" : saveBtns}<button data-trade="${it.slot === "Ring" ? c.slot : it.slot}">Find upgrades on trade</button></div>
+    <div class="row">${example ? "" : saveBtns}<button data-trade="${it.slot === "Ring" ? c.slot : it.slot}">Find upgrades on trade</button>${example ? "" : `<button data-sell="1">What is it worth?</button>`}</div>
   </div>`;
-  R.querySelectorAll("[data-save]").forEach((b) => (b.onclick = () => { st.gear[b.dataset.save] = text; save(); render(); }));
+  R.querySelectorAll("[data-save]").forEach((b) => (b.onclick = () => { gearOf()[b.dataset.save] = text; save(); render(); }));
+  R.querySelectorAll("[data-sell]").forEach((b) => (b.onclick = () => openSell(it, b)));
   R.querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
 }
 
 function renderGear(stage) {
-  $("gearList").innerHTML = SLOTS.map((s) => {
-    const t = st.gear[s];
+  const G = gearOf(), B = BLD();
+  $("gearList").innerHTML = SLOTS.filter((s) => isIA() || B.slots[s]).map((s) => {
+    const t = G[s];
     const p = t ? C.parseItem(t) : null;
-    const g = stage.items.find((x) => x.slot === s);
-    const sub = p ? esc((p.name !== p.base ? p.name + ", " : "") + p.base) : g ? "Guide: " + esc(g.name.replace(/^Dia /, "")) : "Nothing saved";
-    return `<div class="slot"><img src="art/${ICON[s]}.png" alt=""><div><b>${sn(s)}</b><span>${sub}</span></div><div class="acts"><button data-trade="${s}" aria-label="Find upgrades for ${sn(s)}">Upgrades</button>${t ? `<button data-forget="${s}" aria-label="Forget ${sn(s)}">Forget</button>` : ""}</div></div>`;
+    const g = isIA() ? stage.items.find((x) => x.slot === s) : { name: B.slots[s].name };
+    const sub = p ? esc((p.name !== p.base ? p.name + ", " : "") + p.base) : g ? (isIA() ? "Guide: " : "Build: ") + esc(g.name.replace(/^Dia /, "")) : "Nothing saved";
+    return `<div class="slot">${isIA() ? `<img src="art/${ICON[s]}.png" alt="">` : ""}<div><b>${sn(s)}</b><span>${sub}</span></div><div class="acts"><button data-trade="${s}" aria-label="Find upgrades for ${sn(s)}">Upgrades</button>${t ? `<button data-forget="${s}" aria-label="Forget ${sn(s)}">Forget</button>` : ""}</div></div>`;
   }).join("");
   $("gearList").querySelectorAll("[data-trade]").forEach((b) => (b.onclick = () => openTrade(b.dataset.trade, b)));
-  $("gearList").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete st.gear[b.dataset.forget]; save(); render(); }));
+  $("gearList").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete gearOf()[b.dataset.forget]; save(); render(); }));
 }
 
 /* ---------- trade search ---------- */
@@ -434,23 +507,90 @@ async function openTrade(slot, btn) {
   const cand = currentFor(slot, stage)[0];
   const cur = cand ? cand.stats : null;
   try {
-    const r = await C.tradeUrl(slot, stage, cur, { league: st.league || "Standard", maxPrice: +st.maxPrice || 0, esMin: cur && cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot) ? cur.es * 0.9 : 0 });
+    const r = isIA()
+      ? await C.tradeUrl(slot, stage, cur, { league: st.league || "Standard", maxPrice: +st.maxPrice || 0, esMin: cur && cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot) ? cur.es * 0.9 : 0 })
+      : await C.tradeUrlGeneric(slot, BLD(), cand && cand.cur, { league: st.league || "Standard", maxPrice: +st.maxPrice || 0 });
     const a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
     btn.insertAdjacentHTML("afterend", `<a class="mute" style="font-size:13px;margin-left:6px" href="${esc(r.url)}" target="_blank" rel="noopener">Open search</a>`);
   } catch (e) { btn.textContent = "Could not build the search"; }
 }
 
+async function openSell(it, btn) {
+  try {
+    const r = await C.sellUrl(it, { league: st.league || "Standard" });
+    const a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+    btn.insertAdjacentHTML("afterend", `<a class="mute" style="font-size:13px;margin-left:6px" href="${esc(r.url)}" target="_blank" rel="noopener">Open price search</a>`);
+  } catch (e) { btn.textContent = "Could not build the search"; }
+}
+
+/* ---------- sync between devices ---------- */
+const SYNC = "PTS1.";
+async function packSync() {
+  const data = JSON.stringify({ gear: st.gear, gearB: st.gearB, done: st.done, league: st.league, maxPrice: st.maxPrice, build: st.build, stage: st.stage });
+  const buf = await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer();
+  let bin = ""; new Uint8Array(buf).forEach((b) => (bin += String.fromCharCode(b)));
+  return SYNC + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+async function unpackSync(code) {
+  const s = code.trim().slice(SYNC.length).replace(/-/g, "+").replace(/_/g, "/");
+  const bin = Uint8Array.from(atob(s + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+  return JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate"))).text());
+}
+$("syncMake").onclick = async () => {
+  const code = await packSync();
+  $("syncOut").hidden = false; $("syncOut").value = code; $("syncOut").select();
+  try { await navigator.clipboard.writeText(code); $("syncMsg").textContent = "Copied. Paste it into the import box on your other device."; }
+  catch (e) { $("syncMsg").textContent = "Copy the code below and paste it into the import box on your other device."; }
+};
+
 /* ---------- Path of Building import ---------- */
 $("pobImport").onclick = async () => {
   $("pobMsg").textContent = "Reading…";
   try {
+    if ($("pobCode").value.trim().startsWith(SYNC)) {
+      const d = await unpackSync($("pobCode").value);
+      for (const k of ["gear", "gearB", "done"]) if (d[k]) st[k] = Object.assign(st[k] || {}, d[k]);
+      for (const k of ["league", "maxPrice", "build", "stage"]) if (d[k] != null) st[k] = d[k];
+      if (st.build !== "ia" && !BUILDS[st.build]) st.build = "ia";
+      $("build").value = st.build; $("league").value = st.league || ""; $("maxPrice").value = st.maxPrice || "";
+      save(); render(); renderEnd();
+      const n = Object.keys(st.gear).length + Object.values(st.gearB).reduce((a, g) => a + Object.keys(g).length, 0);
+      $("pobMsg").textContent = `Loaded ${n} saved items, your checklists and trade settings.`;
+      $("pobCode").value = "";
+      return;
+    }
     const list = await C.decodePoB($("pobCode").value);
-    list.forEach(({ slot, text }) => (st.gear[slot] = text));
+    const G = gearOf();
+    list.forEach(({ slot, text }) => (G[slot] = text));
     save(); render();
     $("pobMsg").textContent = `Saved ${list.length} items: ${list.map((x) => sn(x.slot)).join(", ")}.`;
     $("pobCode").value = "";
   } catch (e) { $("pobMsg").textContent = e.message || "Could not read that code."; }
 };
+
+/* ---------- endgame ---------- */
+function renderEnd() {
+  const E = ENDGAME;
+  const steps = E.steps.map((x, j) => `<label class="${st.done["e" + j] ? "done" : ""}"><input type="checkbox" data-e="${j}" ${st.done["e" + j] ? "checked" : ""}><span><b>${j + 1}. ${esc(x.t)}</b><small>${esc(x.s)}</small>${x.warn ? `<small style="color:var(--mixed)">${esc(x.warn)}</small>` : ""}</span></label>`).join("");
+  const done = E.steps.filter((x, j) => st.done["e" + j]).length;
+  $("endProg").textContent = `${done} of ${E.steps.length} done`;
+  const table = (head, rows) => `<div style="overflow-x:auto"><table class="tiers"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  $("endBody").innerHTML = `
+    <div class="two">
+      <div><h3>Steps</h3><div class="chkl">${steps}</div></div>
+      <div>
+        <h3>For this build</h3><ul class="steps">${E.build.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h3 style="margin-top:18px">Waystone tiers</h3>${table(["Tier", "Area level", "Craft with"], E.tiers)}
+        <h3 style="margin-top:18px">Keeping Waystones</h3><ul class="steps">${E.sustain.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h3 style="margin-top:18px">Atlas tree order</h3>${table(["Points", "Take"], E.atlas)}
+        <p class="mute" style="font-size:14px;margin-top:6px">The 1.0 guides give the order by kind of node, not exact node names yet.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:22px">Pinnacle bosses</h3>${table(["Boss", "Where", "Key"], E.pinnacles)}
+    <h3 style="margin-top:22px">Maps that fail for good if you die</h3><p>${E.failmaps.map(esc).join(", ")}. Go in with capped resistances and a plain Waystone.</p>
+    <p class="mute" style="font-size:14px">Sources: ${E.sources.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}.</p>`;
+  $("endBody").querySelectorAll("input[data-e]").forEach((c) => (c.onchange = () => { const k = "e" + c.dataset.e; if (c.checked) st.done[k] = 1; else delete st.done[k]; save(); renderEnd(); }));
+}
 
 /* ---------- levelling checklist ---------- */
 $("lvlStages").innerHTML = STAGES.map((s, i) => `<button data-i="${i}">${String(i + 1).padStart(2, "0")}</button>`).join("");
@@ -561,6 +701,7 @@ const LAB = [
 $("labels").innerHTML = LAB.map(([t, s, d]) => `<div class="lab"><span style="${s}">${esc(t)}</span><span>${esc(d)}</span></div>`).join("");
 
 renderCraft();
+renderEnd();
 render();
 }
 </script>
