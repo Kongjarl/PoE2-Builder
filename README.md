@@ -8,6 +8,7 @@ Open the pages on claude.ai:
 - Infernal Army guide: https://claude.ai/artifact/1XkQY5WKMeHxWA3udFfNTP (source: `infernal-army/out/`)
 - Build library: https://claude.ai/artifact/VQ6gi2zuMWxPT2i8keucyP (source: `library/out/`)
 - Side quests and quest items: https://claude.ai/artifact/PWfDRxkWN76KkhUSoHYp14 (source: `quests/`)
+- Item checker and loot filter: https://claude.ai/artifact/LWWBqr2JwwjxZpPA8CosmL (source: `infernal-army/loot/`, artifact 9dfc30e2-8bd6-4732-b160-9fe5d1b1ef93)
 - Budget endgame candidates: https://claude.ai/artifact/UXwFF1TiiZJQVCTUPSYGe3 (source: `requests/2026-12-15-budget-endgame/out/`)
 
 Path of Building codes are in each build's `pob/` folder (`.pob.txt` to paste into PoB's Import, `.xml` for the raw build).
