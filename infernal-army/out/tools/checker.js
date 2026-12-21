@@ -310,6 +310,8 @@
   // Trade search weights: 1000 points = +100% damage. Only items at least MARGIN points (+3% damage
   // or the same in life/ES) above the item you wear are listed.
   const RESW = 0.5, MARGIN = 30;
+  // "securable" = Instant Buyout only (offline sellers included, fixed price). Same value as PoB uses.
+  const TRADE_STATUS = "securable";
   function tradeWeights(st, slot) {
     const P = 1000, eh = 0.5 * P / (st.life + st.es);
     const spiritPt = (st.arsDps / st.dps) * P / st.arsCost * st.spiritPer;
@@ -354,7 +356,7 @@
     if (slot === "Weapon 1") filters.type_filters.filters.category = { option: "weapon.sceptre" };
     if (opts && opts.maxPrice) filters.trade_filters = { filters: { price: { max: opts.maxPrice, option: opts.currency || "exalted" } } };
     if (opts && opts.esMin && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot)) filters.equipment_filters = { filters: { es: { min: Math.round(opts.esMin) } } };
-    const query = { status: { option: "online" }, filters,
+    const query = { status: { option: TRADE_STATUS }, filters,
       stats: [{ type: "weight", value: { min }, filters: tradeWeights(st, slot).map(([id, w]) => ({ id, value: { weight: w }, disabled: false })) }] };
     if (slot === "Weapon 1") query.type = "Rattling Sceptre";
     // Same packing as Path of Building's trade links: gzip + base64url of the query object.
@@ -509,7 +511,7 @@
     const filters = { type_filters: { filters: { rarity: { option: "nonunique" } } } };
     if (cat) filters.type_filters.filters.category = { option: cat };
     if (opts && opts.maxPrice) filters.trade_filters = { filters: { price: { max: opts.maxPrice, option: "exalted" } } };
-    const query = { query: { status: { option: "online" }, filters,
+    const query = { query: { status: { option: TRADE_STATUS }, filters,
       stats: [{ type: "weight", value: { min }, filters: Object.entries(W).map(([id, w]) => ({ id, value: { weight: w }, disabled: false })) }] }, sort: { "statgroup.0": "desc" } };
     const r = await packTrade(query.query, opts && opts.league);
     return { url: r.url, min, json: r.json };
@@ -520,7 +522,7 @@
     const filters = { type_filters: { filters: {} } };
     const cat = CLASS_CAT[it.cls];
     if (cat) filters.type_filters.filters.category = { option: cat };
-    const q = { status: { option: "online" }, filters, stats: [] };
+    const q = { status: { option: TRADE_STATUS }, filters, stats: [] };
     if (/UNIQUE/i.test(it.rarity)) { q.name = it.name; q.type = it.base; }
     else {
       filters.type_filters.filters.rarity = { option: "nonunique" };
