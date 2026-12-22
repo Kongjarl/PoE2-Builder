@@ -187,6 +187,12 @@
     }
     if (ars < 0) warn.push(`Spirit drops by ${Math.round(-spiritDelta)}: you lose ${-ars} ${ars === -1 ? (st.unit || "Arsonist") : (st.units || "Arsonists")}.`);
 
+    // resistances below the 75% cap that this item raises (a real gain, not just a tie-breaker)
+    let resFix = 0;
+    for (const e of ["Fire", "Cold", "Lightning"]) {
+      const before = Math.min(75, st.res[e]), after = Math.min(75, st.res[e] + d.res[e]);
+      if (after > before) resFix += after - before;
+    }
     const dpsPct = (mult - 1) * 100;
     const ehpPct = ((life + es) / (st.life + st.es)) * 100;
     let verdict, tone;
@@ -194,9 +200,10 @@
     if (dpsPct >= 10 && !hasHole) { verdict = "Big upgrade"; tone = "great"; }
     else if ((dpsPct >= 2 && ehpPct > -5 && !hasHole) || (dpsPct > -1 && ehpPct >= 5 && !hasHole)) { verdict = "Upgrade"; tone = "good"; }
     else if (dpsPct >= 2 && hasHole) { verdict = "More damage, but fix the warnings first"; tone = "mixed"; }
+    else if (resFix >= 10 && dpsPct > -3 && ehpPct > -5 && !hasHole) { verdict = `Upgrade: +${Math.round(resFix)}% resistance you are missing`; tone = "good"; }
     else if (dpsPct > -2 && ehpPct > -5) { verdict = "About the same"; tone = "same"; }
     else { verdict = "Worse than what you have"; tone = "bad"; }
-    return { d, dpsPct, dpsAfter, ars, spiritDelta, spiritLeftAfter, spare: spare0, unitCost: cost, life, es, ehpPct, res: resOut, warn, verdict, tone };
+    return { d, resFix, dpsPct, dpsAfter, ars, spiritDelta, spiritLeftAfter, spare: spare0, unitCost: cost, life, es, ehpPct, res: resOut, warn, verdict, tone };
   }
 
   function guideItems(st, slot) {

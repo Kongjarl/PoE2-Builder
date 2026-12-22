@@ -168,6 +168,7 @@ details.more[open]{padding-bottom:16px}
 html.playonly header.top,html.playonly #tabs,html.playonly #checker,html.playonly footer,html.playonly #play>p.mute{display:none!important}
 html.playonly main.wrap{padding-top:0;padding-bottom:0}html.playonly body{background:transparent}
 html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute{display:none}html.playonly [data-sel]{pointer-events:none}
+.sumhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.srcsw{display:flex;gap:4px}.srcsw button{min-height:30px;font-size:12px;padding:0 10px}.srcsw button[aria-pressed="true"]{border-color:var(--ember);color:var(--ink)}
 .warns{margin:8px 0 0;padding-left:18px;font-size:13px;color:#ffb0a0}
 .nb{margin:0;padding-left:22px;display:grid;gap:8px}.nb li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nb-n{flex:1;min-width:180px;font-size:14px}
 .det-head{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
@@ -346,6 +347,7 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 <script src="builds.js"></script>
 <script src="stats.js"></script>
 <script src="endgame.js"></script>
+<script src="mine.js"></script>
 <script src="checker.js"></script>
 <script>
 {
@@ -360,6 +362,11 @@ if (!st.gearB) st.gearB = {};
 if (st.build !== "ia" && !BUILDS[st.build]) st.build = "ia";
 const isIA = () => st.build === "ia";
 const BLD = () => BUILDS[st.build];
+// Your own character from your PoB code (mine.js, made by src/make_data.py --mine): used instead of the guide's
+// stage when it exists and "My character" is picked. Guide items still come from STAGES.
+const MINE_ = typeof MINE !== "undefined" ? Object.assign(MINE, { isMine: true }) : null;
+if (st.useMine === undefined) st.useMine = !!MINE_;
+const curStage = () => (isIA() && st.useMine && MINE_ ? MINE_ : STAGES[st.stage] || STAGES[0]);
 const gearOf = () => (isIA() ? st.gear : (st.gearB[st.build] = st.gearB[st.build] || {}));
 // slot for an item class on a generic build
 function slotFor(it) {
@@ -521,14 +528,14 @@ function currentFor(slot, stage) {
     const mine = st.mode === "mine" && st.gear[s];
     if (mine) { const p = C.parseItem(mine); out.push({ label: "your " + sn(s).toLowerCase(), stats: C.statsOfParsed(p), mods: p.mods, slot: s }); continue; }
     const g = stage.items.find((x) => x.slot === s) || (slot === "Jewel" && stage.items.find((x) => x.type === "Jewel" && x.rar === "RARE"));
-    if (g) out.push({ label: "the guide's " + sn(s === "Jewel" || /^Jewel/.test(g.slot) ? "jewel" : s).toLowerCase() + " (" + g.name.replace(/^Dia /, "") + ")", stats: C.statsOfGuide(g), mods: g.mods, slot: s });
+    if (g) out.push({ label: (stage.isMine ? "your " : "the guide's ") + sn(s === "Jewel" || /^Jewel/.test(g.slot) ? "jewel" : s).toLowerCase() + " (" + g.name.replace(/^Dia /, "") + ")", stats: C.statsOfGuide(g), mods: g.mods, slot: s });
     else if (slot === "Jewel") out.push({ label: "an empty jewel socket", stats: C.statsOf([], {}), mods: [], slot: s, empty: true });
   }
   return out;
 }
 
 function render() {
-  const stage = STAGES[st.stage] || STAGES[0];
+  const stage = curStage();
   const B = BLD();
   document.querySelectorAll("#stages button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === st.stage));
   $("stages").style.display = $("stageL").style.display = isIA() ? "" : "none";
@@ -666,8 +673,13 @@ function renderSummary(stage, id = "charSum") {
     return `<span class="rs${bad ? " low" : ""}" title="${e} resistance${bad ? ": below the 75% cap" : ""}">${e === "Lightning" ? "Light" : e} ${v}%</span>`;
   }).join("");
   const big = (v) => v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e4 ? Math.round(v / 1e3) + "k" : Math.round(v).toLocaleString("en");
-  box.innerHTML = `<h3 style="margin:0 0 4px">${n ? "Your character" : "The guide's character"} at ${tag}</h3>
-    <p class="mute" style="font-size:13px;margin:0 0 10px">${n ? `Your ${n} saved item${n === 1 ? "" : "s"} counted against the guide's items, with the guide's tree and gems.` : "Save your gear (import your PoB code in My gear) to see your own numbers here."}</p>
+  const own = !!stage.isMine;
+  const title = own ? `Your character (Path of Building, level ${stage.level})` : `${n ? "Your gear on the guide's character" : "The guide's character"} at ${tag}`;
+  const sub = own ? (n ? `Your PoB character with your ${n} saved item${n === 1 ? "" : "s"} swapped in. Upgrades: guide items from ${tag} on.` : `Your own tree, gems and gear. Upgrades: guide items from ${tag} on.`)
+    : n ? `Your ${n} saved item${n === 1 ? "" : "s"} counted against the guide's items, with the guide's tree and gems.` : "Save your gear (import your PoB code in My gear) to see your own numbers here.";
+  const sw = MINE_ ? `<div class="srcsw" role="group" aria-label="Count from"><button data-src="mine" aria-pressed="${own}">My character</button><button data-src="guide" aria-pressed="${!own}">Guide stage</button></div>` : "";
+  box.innerHTML = `<div class="sumhead"><h3 style="margin:0 0 4px">${title}</h3>${sw}</div>
+    <p class="mute" style="font-size:13px;margin:0 0 10px">${sub}</p>
     <div class="sumg">
       <div><small>Damage</small><b>${big(dps)}</b>${n ? `<span class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}% vs guide</span>` : ""}</div>
       <div><small>Life + ES</small><b>${big(life + es)}</b>${n ? `<span class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}% vs guide</span>` : ""}</div>
@@ -676,13 +688,14 @@ function renderSummary(stage, id = "charSum") {
     </div>
     <div class="rsl">${res}</div>
     ${n && r.warn.length ? `<ul class="warns">${r.warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
+  box.querySelectorAll("[data-src]").forEach((b) => (b.onclick = () => { st.useMine = b.dataset.src === "mine"; save(); render(); }));
 }
 
 // what is in a slot: the saved item, or the build's / guide's item
 function wornItem(s) {
   const t = gearOf()[s];
   if (t) { const it = C.parseItem(t); it.mine = true; return it; }
-  if (isIA()) { const g = (STAGES[st.stage] || STAGES[0]).items.find((x) => x.slot === s); if (!g) return { name: "", base: "Empty", rarity: "NORMAL", props: {}, mods: [], kinds: [] };
+  if (isIA()) { const g = curStage().items.find((x) => x.slot === s); if (!g) return { name: "", base: "Empty", rarity: "NORMAL", props: {}, mods: [], kinds: [] };
     return { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : g.spirit ? { spirit: g.spirit } : {}, mods: g.mods, kinds: [] }; }
   const S = BLD().slots[s];
   return { name: S.name, base: S.base, rarity: S.rar, props: {}, mods: S.mods, kinds: [] };
@@ -726,7 +739,7 @@ function upgradeFor(s) {
     const r = C.compareGeneric(it, { mods: p.mods, kinds: p.kinds, base: p.base, rarity: p.rarity }, B, s);
     return r.dpsPct + r.ehpPct * 0.3 > 0.5 ? { it, r, label: "the build's " + sn(s).toLowerCase() } : null;
   }
-  const cur = C.statsOfParsed(p), stage = STAGES[st.stage];
+  const cur = C.statsOfParsed(p), stage = curStage();
   for (let i = st.stage; i < STAGES.length; i++) {
     const g = STAGES[i].items.find((x) => x.slot === s);
     if (!g) continue;
@@ -747,9 +760,9 @@ function renderNextBuy(stage, id = "nextBuy", max = 5) {
     const curG = stage.items.find((x) => x.slot === s);
     if (!t && !curG) continue;
     const cur = t ? C.statsOfParsed(C.parseItem(t)) : C.statsOfGuide(curG);
-    for (let i = t ? st.stage : st.stage + 1; i < STAGES.length; i++) {
+    for (let i = t || stage.isMine ? st.stage : st.stage + 1; i < STAGES.length; i++) {
       const g = STAGES[i].items.find((x) => x.slot === s);
-      if (!g || (!t && curG && g.name === curG.name)) continue;
+      if (!g || (!t && curG && g.name === curG.name && !stage.isMine)) continue;
       const r = C.compare(C.statsOfGuide(g), cur, stage, spareFor(stage));
       const score = r.dpsPct + 0.3 * r.ehpPct;
       if (score > 0.5) { rows.push({ s, g, i, r, score }); break; }
@@ -757,7 +770,7 @@ function renderNextBuy(stage, id = "nextBuy", max = 5) {
   }
   rows.sort((a, b) => b.score - a.score);
   const top = rows.slice(0, max);
-  box.innerHTML = `<h3 style="margin:0 0 4px">Buy this next</h3><p class="mute" style="font-size:13px;margin:0 0 10px">Biggest gains first, from ${Object.keys(gearOf()).length ? "your saved gear" : "the guide's gear at this stage"} to the guide's next better item. Spirit counts as ${esc(stage.units || "minions")}.</p>` +
+  box.innerHTML = `<h3 style="margin:0 0 4px">Buy this next</h3><p class="mute" style="font-size:13px;margin:0 0 10px">Biggest gains first, from ${Object.keys(gearOf()).length ? "your saved gear" : stage.isMine ? "your Path of Building gear" : "the guide's gear at this stage"} to the guide's next better item. Spirit counts as ${esc(stage.units || "minions")}.</p>` +
     (top.length ? `<ol class="nb">${top.map((x) => `<li><button class="sm" data-sel="${x.s}">${esc(sn(x.s))}</button><span class="nb-n"><b class="${cls(x.r.dpsPct)}">${fmt(x.r.dpsPct, 1)}%</b> damage · <span class="${cls(x.r.ehpPct)}">${fmt(x.r.ehpPct, 1)}%</span> EHP${x.r.ars ? ` · ${fmt(x.r.ars)} ${esc(Math.abs(x.r.ars) === 1 ? stage.unit : stage.units)}` : ""}<small class="mute"> stage ${String(x.i + 1).padStart(2, "0")} item${x.r.warn.length ? " · check resistances" : ""}</small></span><button class="sm" data-nbtrade="${x.s}">Search ↗</button></li>`).join("")}</ol>`
       : `<p style="margin:0">Nothing in the guide beats your gear from this stage on. Use the trade buttons on each slot for better rares.</p>`);
   box.querySelectorAll("[data-sel]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.sel; save(); showTab("gear"); renderGear(stage); $("gearDetail").scrollIntoView({ block: "start", behavior: "smooth" }); }));
@@ -828,7 +841,7 @@ function wireExt(btn, make, label) {
   };
 }
 function tradeFor(slot, like) {
-  const stage = STAGES[st.stage] || STAGES[0];
+  const stage = curStage();
   const cand = currentFor(slot, stage)[0];
   const cur = cand ? cand.stats : null;
   const league = st.league || "Standard";
@@ -1075,7 +1088,7 @@ function quickCheck(text) {
   if (KEEP_CLS.test(it.cls)) { out.innerHTML = box("great", "Keep", `${name}: currency, gems and crafting items always go in the stash.`); return; }
   if (it.unidentified) { out.innerHTML = box("same", "Identify it first", `${name}: the mods decide if it is worth anything.`); return; }
   if (/UNIQUE/.test(it.rarity) && C.BUILD_UNIQUES[it.name] && isIA()) { out.innerHTML = box("great", "Keep: build item", esc(C.BUILD_UNIQUES[it.name]), sellBtn); wire(); return; }
-  const stage = STAGES[st.stage] || STAGES[0];
+  const stage = curStage();
   it.slot = slotFor(it);
   if (it.slot && isIA()) {
     let best = null;
