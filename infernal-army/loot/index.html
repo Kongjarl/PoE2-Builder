@@ -165,6 +165,9 @@ details.more[open]{padding-bottom:16px}
 #play .sumg{grid-template-columns:repeat(4,1fr);gap:6px}#play .sumg>div{padding:6px 8px}#play .sumg b{font-size:17px}#play .sumg span{display:none}#play .rsl{margin-top:6px}
 #play .nb li{flex-wrap:nowrap;gap:8px}#play .nb-n{min-width:0;font-size:13px}#play .nb-n small{display:none}#play .card>p.mute{display:none}#play h3{font-size:16px}
 #playPaste{min-height:0;height:64px}
+html.playonly header.top,html.playonly #tabs,html.playonly #checker,html.playonly footer,html.playonly #play>p.mute{display:none!important}
+html.playonly main.wrap{padding-top:0;padding-bottom:0}html.playonly body{background:transparent}
+html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute{display:none}html.playonly [data-sel]{pointer-events:none}
 .warns{margin:8px 0 0;padding-left:18px;font-size:13px;color:#ffb0a0}
 .nb{margin:0;padding-left:22px;display:grid;gap:8px}.nb li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nb-n{flex:1;min-width:180px;font-size:14px}
 .det-head{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
@@ -223,8 +226,9 @@ details.more[open]{padding-bottom:16px}
   <div class="card" id="playBuy" style="margin-bottom:12px"></div>
   <div class="card">
     <h3 style="margin:0 0 6px">Quick check</h3>
-    <p class="mute" style="font-size:13px;margin:0 0 8px">Paste an item or a waystone (Ctrl+C in game). Items open in Check an item, waystones in Waystones.</p>
+    <p class="mute" style="font-size:13px;margin:0 0 8px">Paste an item or a waystone (Ctrl+C in game): Keep, Sell or Trash, and a price search for anything worth selling.</p>
     <textarea id="playPaste" rows="3" placeholder="Paste an item or a waystone" style="width:100%"></textarea>
+    <div id="playOut" aria-live="polite"></div>
   </div>
 </section>
 
@@ -371,8 +375,14 @@ function slotFor(it) {
 
 const onPages = /github\.io$/.test(location.hostname);
 // shown inside the build guide (one page for everything); the guide drives the stage
-const embedded = (() => { try { return !!(window.frameElement && window.frameElement.id === "toolsFrame"); } catch (e) { return false; } })();
+const frameId = (() => { try { return (window.frameElement && window.frameElement.id) || ""; } catch (e) { return ""; } })();
+const embedded = frameId === "toolsFrame" || frameId === "ovPlayFrame";
+// the guide's Overview shows only the Play tab in its own frame
+const playOnly = frameId === "ovPlayFrame" || /[?&]play=1/.test(location.search);
 if (embedded) document.documentElement.classList.add("embed");
+if (playOnly) document.documentElement.classList.add("playonly");
+// two frames of this page can be open (full guide and Overview): take the other's saves
+window.addEventListener("storage", (e) => { if (e.key !== KEY || !e.newValue) return; try { const tab = st.tab; Object.assign(st, JSON.parse(e.newValue)); if (playOnly) st.tab = tab; render(); } catch (err) {} });
 window.setToolsStage = (i) => { if (st.stage !== i && STAGES[i]) { st.stage = i; save(); render(); } };
 window.toolsPaste = (t) => { if (/Item Class:\s*Waystones?/i.test(t)) { st.ws = t; $("wsPaste").value = t; save(); showTab("maps"); renderWaystone(); return; } st.text = t; $("paste").value = t; save(); showTab("checker"); render(); };
 /* ---------- tabs: one tool at a time ---------- */
@@ -381,8 +391,9 @@ document.documentElement.classList.add("tabbed");
 $("tabs").innerHTML = TABS.map(([id, t]) => `<button role="tab" data-tab="${id}" aria-controls="${id}">${t}</button>`).join("");
 $("tabs").setAttribute("role", "tablist");
 function showTab(id, scroll) {
+  if (playOnly) id = "play";
   if (!TABS.some(([t]) => t === id)) id = "gear";
-  st.tab = id;
+  if (!playOnly) st.tab = id;
   for (const [t] of TABS) { const el = $(t); if (el) el.hidden = t !== id; }
   $("tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id));
   if (scroll) (embedded ? window.frameElement : $("tabs")).scrollIntoView({ block: "start", behavior: "smooth" });
@@ -1042,7 +1053,45 @@ function renderWaystone() {
     ${r.found.length ? `<div class="maps" style="margin-top:8px">${r.found.map((x) => `<div class="mm ${x.tone}"><span class="t">${x.tone === "skip" ? "Bad" : "Careful"}</span><span><b>${esc(x.l)}</b></span><span>${esc(x.name)}${x.pct ? ` · ${fmt(x.pct, 0)}% damage` : ""}</span></div>`).join("")}</div>` : `<p style="margin:8px 0 0">No mods that hurt this build.</p>`}
     ${r.bonus.length ? `<p class="mute" style="font-size:13px;margin:8px 0 0">${r.bonus.map(esc).join(" · ")}</p>` : ""}`;
 }
-$("playPaste").addEventListener("input", () => { const t = $("playPaste").value; if (/Item Class:|Rarity:/i.test(t)) { $("playPaste").value = ""; window.toolsPaste(t); } });
+$("playPaste").addEventListener("input", () => quickCheck($("playPaste").value));
+window.toolsQuick = (t) => { $("playPaste").value = t; quickCheck(t); };
+// Keep / Sell / Trash for anything pasted in the Play tab; waystones get the waystone verdict
+const KEEP_CLS = /Currency|Socketable|Omen|Fragment|Tablet|Relic|Essence|Catalyst|Splinter|Expedition|Ritual|Breach|Delirium|Map Fragment|Uncut|Skill Gem|Support Gem/i;
+function quickCheck(text) {
+  const out = $("playOut");
+  if (!text || !text.trim()) { out.innerHTML = ""; return; }
+  const box = (tone, head, sub, btns = "") => `<div class="verdict ${tone}" style="margin-top:10px;padding:12px 14px"><div><b style="font-size:20px">${esc(head)}</b>${sub ? `<div class="vs">${sub}</div>` : ""}</div></div>${btns ? `<div class="row" style="margin-top:8px">${btns}</div>` : ""}`;
+  if (/Item Class:\s*Waystones?/i.test(text)) {
+    const w = checkWaystone(text);
+    out.innerHTML = box(w.t, w.verdict.split(":")[0].replace(/ with care.*/, " with care"), `${w.loss < -0.5 ? `About ${fmt(w.loss, 0)}% effective damage. ` : ""}${w.found.filter((x) => x.tone === "skip").map((x) => esc(x.name)).join(", ") || "No bad mods."}`);
+    return;
+  }
+  const it = C.parseItem(text);
+  if (!it.cls && !it.mods.length) { out.innerHTML = `<p class="mute" style="margin:8px 0 0">That doesn't look like item text. Hover it in game and press Ctrl+C.</p>`; return; }
+  const name = esc(it.name || it.base || it.cls);
+  const rare = /RARE|UNIQUE/.test(it.rarity);
+  const sellBtn = `<button data-qsell="1">Price search ↗</button>`;
+  const wire = () => out.querySelectorAll("[data-qsell]").forEach((b) => openSell(it, b));
+  if (KEEP_CLS.test(it.cls)) { out.innerHTML = box("great", "Keep", `${name}: currency, gems and crafting items always go in the stash.`); return; }
+  if (it.unidentified) { out.innerHTML = box("same", "Identify it first", `${name}: the mods decide if it is worth anything.`); return; }
+  if (/UNIQUE/.test(it.rarity) && C.BUILD_UNIQUES[it.name] && isIA()) { out.innerHTML = box("great", "Keep: build item", esc(C.BUILD_UNIQUES[it.name]), sellBtn); wire(); return; }
+  const stage = STAGES[st.stage] || STAGES[0];
+  it.slot = slotFor(it);
+  if (it.slot && isIA()) {
+    let best = null;
+    for (const c of currentFor(it.slot, stage)) {
+      const r = C.compare(C.statsOfParsed(it), c.stats, stage, spareFor(stage));
+      if (!best || r.dpsPct + r.ehpPct * 0.3 > best.r.dpsPct + best.r.ehpPct * 0.3) best = { c, r };
+    }
+    if (best && (best.r.tone === "great" || best.r.tone === "good" || best.r.tone === "mixed")) {
+      const r = best.r;
+      out.innerHTML = box(r.tone, r.tone === "mixed" ? "Keep: upgrade, fix resistances" : "Keep: upgrade", `${fmt(r.dpsPct, 1)}% damage, ${fmt(r.ehpPct, 1)}% effective HP vs ${esc(best.c.label)}. ${playOnly ? "Open Check an item in the full guide" : "Use the Check an item tab"} to save it as what you wear.`);
+      return;
+    }
+  }
+  if (rare) { out.innerHTML = box("mixed", "Sell? Check the price", `${name} is not an upgrade for you. Rares and uniques can be worth something: look it up before you sell or salvage it.`, sellBtn); wire(); return; }
+  out.innerHTML = box("bad", "Trash", `${name} (${esc((it.rarity || "normal").toLowerCase())}) is not an upgrade. Salvage it or sell it to a vendor.`);
+}
 $("wsPaste").value = st.ws || "";
 $("wsPaste").addEventListener("input", () => { st.ws = $("wsPaste").value; save(); renderWaystone(); });
 renderWaystone();

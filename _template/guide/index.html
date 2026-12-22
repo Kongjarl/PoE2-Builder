@@ -279,6 +279,7 @@ body.ovm .hero,body.ovm .wrap{display:none}
 </header>
 <div id="ov" class="ov" hidden>
 <div class="ovhead"><div><h2 id="ovtitle"></h2><p class="mute" id="ovsub">Arrow keys switch stage. Hover a gem for its text. Item names open poe2db.</p></div><div class="ovstats" id="ovstats"></div></div>
+<iframe id="ovPlayFrame" title="Your character, buy next and quick check" hidden style="width:100%;height:0;border:0;display:block;background:transparent;margin-bottom:12px"></iframe>
 <div class="ovgrid">
 <div class="ovcol" id="ovtree"></div>
 <div class="ovcol"><h3 class="ovh" style="margin-top:0">Skills and links</h3><div id="ovgems"></div><h3 class="ovh">Do this now</h3><div class="card pad ovnow"><div id="ovnow"></div></div><h3 class="ovh">New notables</h3><div class="card pad"><ul class="nl" id="ovnot"></ul></div></div>
@@ -654,7 +655,13 @@ function ovRender(){if(!ovOn)return;const s=S[stage];
 function ovSet(on){if(on==ovOn)return;ovOn=on;document.body.classList.toggle('ovm',on);$('ov').hidden=!on;
  for(const m of OVM){if(on)$(m.t).appendChild(m.el);else m.ph.parentNode.insertBefore(m.el,m.ph.nextSibling)}
  $('ovBtn').textContent=on?'Full guide':'Overview';$('ovBtn').href=on?'#top':'#overview';
- if(on){ovRender();window.scrollTo(0,0)}TW=0;draw()}
+ if(on){ovRender();ovPlay();window.scrollTo(0,0)}TW=0;draw()}
+/* the tools' Play tab (summary, buy next, quick check) in its own frame on the Overview */
+const OPF=$('ovPlayFrame');let ovPlayWin=null;
+function ovPlay(){if(!OPF||!BUILD.tools||OPF.src)return;OPF.hidden=false;OPF.src=BUILD.tools+'index.html?play=1';
+ OPF.addEventListener('load',()=>{let d;try{d=OPF.contentDocument}catch(e){}if(!d)return;ovPlayWin=OPF.contentWindow;
+  const fit=()=>{OPF.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'};fit();new ResizeObserver(fit).observe(d.body);
+  try{ovPlayWin.setToolsStage(stage)}catch(e){}})}
 const ovHash=()=>ovSet(location.hash=='#overview');
 window.addEventListener('hashchange',ovHash);
 document.addEventListener('keydown',e=>{if(!ovOn||e.target.closest('input,textarea,[contenteditable]'))return;if(e.key=='ArrowRight'&&stage<NS-1){e.preventDefault();setStage(stage+1)}else if(e.key=='ArrowLeft'&&stage>0){e.preventDefault();setStage(stage-1)}});
@@ -675,12 +682,15 @@ if(TF&&BUILD.tools){
    window.scrollTo({top:TF.getBoundingClientRect().top+scrollY+el.getBoundingClientRect().top-80,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
  });
  document.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text');
-  if(!t||!/Item Class:|Rarity:/i.test(t)||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||!toolsWin||!toolsWin.toolsPaste)return;
+  if(!t||!/Item Class:|Rarity:/i.test(t)||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  if(ovOn&&ovPlayWin&&ovPlayWin.toolsQuick){e.preventDefault();ovPlayWin.toolsQuick(t);OPF.scrollIntoView({block:'start'});return}
+  if(!toolsWin||!toolsWin.toolsPaste)return;
   e.preventDefault();toolsWin.toolsPaste(t);$('tools').scrollIntoView()});
 }
 window.guideSetStage=i=>{if(i>=0&&i<NS&&i!==stage)setStage(i)};
 function setStage(i,fromRoad){stage=i;try{localStorage.setItem(SKEY,i)}catch(e){}
  try{toolsWin&&toolsWin.setToolsStage&&toolsWin.setToolsStage(i)}catch(e){}
+ try{ovPlayWin&&ovPlayWin.setToolsStage&&ovPlayWin.setToolsStage(i)}catch(e){}
  [...$('stagebar').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i==i));
  tipHide();stats();passives();road();gems();items();dmg();code();draw();ovRender()}
 setStage(stage);ovHash();
