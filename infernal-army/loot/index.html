@@ -159,6 +159,7 @@ details.more{margin-top:22px;border:1px solid var(--line);border-radius:12px;pad
 details.more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
 details.more[open]{padding-bottom:16px}
 #gearDetail{scroll-margin-top:84px}
+.nb{margin:0;padding-left:22px;display:grid;gap:8px}.nb li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nb-n{flex:1;min-width:180px;font-size:14px}
 .det-head{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 </style>
 </head>
@@ -212,6 +213,7 @@ details.more[open]{padding-bottom:16px}
 <section id="gear">
   <div class="sh"><h2>My gear</h2><button id="clearGear">Forget all</button></div>
   <p class="mute" style="font-size:14px;margin-top:0">Tap a slot to see the item, its next upgrade and trade searches for it. Dashed slots have nothing saved and show the build's item.</p>
+  <div class="card" id="nextBuy" style="margin-bottom:16px"></div>
   <div class="wear"><div class="dollc" id="doll"></div><div id="gearDetail"></div></div>
   <details class="more" id="gearSetup">
     <summary>Import from Path of Building, phone and PC sync, trade settings</summary>
@@ -367,7 +369,17 @@ window.toolsGuideTradeUrl = async (slot, stageIdx, name, rar, base) => {
   if (rar === "UNIQUE" && name) {
     return (await C.packTrade({ status: { option: C.TRADE_STATUS }, name, type: base, filters: { type_filters: { filters: { rarity: { option: "unique" } } } } }, league)).url;
   }
-  const stage = STAGES[stageIdx]; if (!stage || !C.TRADE_CAT[slot]) return null;
+  const stage = STAGES[stageIdx]; if (!stage) return null;
+  if (!C.TRADE_CAT[slot] || slot === "Jewel") {
+    // Flasks, charms, jewels: same base, each listed mod at 80% of the guide's value or more.
+    const g = stage.items.find((x) => x.slot === slot || (slot === "Jewel" && x.base === base && x.name === name));
+    if (!g || !g.base) return null;
+    const stats = g.mods.map((m) => [C.statIdOf(m), C.lineValue(m)]).filter(([id]) => id)
+      .map(([id, v]) => ({ id, value: { min: Math.floor(Math.abs(v) * 0.8 * 100) / 100 }, disabled: false }));
+    const q = { status: { option: C.TRADE_STATUS }, type: g.base, filters: { type_filters: { filters: { rarity: { option: "nonunique" } } } } };
+    if (stats.length) q.stats = [{ type: "and", filters: stats }];
+    return (await C.packTrade(q, league)).url;
+  }
   const g = stage.items.find((x) => x.slot === slot); if (!g) return null;
   return (await C.tradeUrl(slot, stage, null, { like: C.statsOfGuide(g), league, maxPrice: +st.maxPrice || 0 })).url;
 };
@@ -580,6 +592,7 @@ function renderGear(stage) {
   }).join("")}</div>`;
   $("doll").querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.s; save(); renderGear(stage); if (innerWidth < 760) $("gearDetail").scrollIntoView({ block: "start", behavior: "smooth" }); }));
   renderDetail(stage);
+  renderNextBuy(stage);
 }
 
 // what is in a slot: the saved item, or the build's / guide's item
@@ -639,6 +652,37 @@ function upgradeFor(s) {
   }
   return null;
 }
+// "Buy this next": for every gear slot, the next guide item that beats what you wear (saved item, or the
+// guide's item for your stage if nothing is saved), ranked by damage plus a third of the effective HP gain.
+function renderNextBuy(stage) {
+  const box = $("nextBuy"); if (!box) return;
+  if (!isIA()) { box.hidden = true; return; }
+  box.hidden = false;
+  const rows = [];
+  for (const s of ["Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt"]) {
+    const t = gearOf()[s];
+    const curG = stage.items.find((x) => x.slot === s);
+    if (!t && !curG) continue;
+    const cur = t ? C.statsOfParsed(C.parseItem(t)) : C.statsOfGuide(curG);
+    for (let i = t ? st.stage : st.stage + 1; i < STAGES.length; i++) {
+      const g = STAGES[i].items.find((x) => x.slot === s);
+      if (!g || (!t && curG && g.name === curG.name)) continue;
+      const r = C.compare(C.statsOfGuide(g), cur, stage, spareFor(stage));
+      const score = r.dpsPct + 0.3 * r.ehpPct;
+      if (score > 0.5) { rows.push({ s, g, i, r, score }); break; }
+    }
+  }
+  rows.sort((a, b) => b.score - a.score);
+  const top = rows.slice(0, 5);
+  box.innerHTML = `<h3 style="margin:0 0 4px">Buy this next</h3><p class="mute" style="font-size:13px;margin:0 0 10px">Biggest gains first, from ${Object.keys(gearOf()).length ? "your saved gear" : "the guide's gear at this stage"} to the guide's next better item. Spirit counts as ${esc(stage.units || "minions")}.</p>` +
+    (top.length ? `<ol class="nb">${top.map((x) => `<li><button class="sm" data-sel="${x.s}">${esc(sn(x.s))}</button><span class="nb-n"><b class="${cls(x.r.dpsPct)}">${fmt(x.r.dpsPct, 1)}%</b> damage · <span class="${cls(x.r.ehpPct)}">${fmt(x.r.ehpPct, 1)}%</span> EHP${x.r.ars ? ` · ${fmt(x.r.ars)} ${esc(Math.abs(x.r.ars) === 1 ? stage.unit : stage.units)}` : ""}<small class="mute"> stage ${String(x.i + 1).padStart(2, "0")} item${x.r.warn.length ? " · check resistances" : ""}</small></span><button class="sm" data-nbtrade="${x.s}">Search ↗</button></li>`).join("")}</ol>`
+      : `<p style="margin:0">Nothing in the guide beats your gear from this stage on. Use the trade buttons on each slot for better rares.</p>`);
+  box.querySelectorAll("[data-sel]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.sel; save(); renderGear(stage); $("gearDetail").scrollIntoView({ block: "start", behavior: "smooth" }); }));
+  box.querySelectorAll("[data-nbtrade]").forEach((b) => { const x = top.find((y) => y.s === b.dataset.nbtrade);
+    // same search as the guide's item card: uniques by name, rares at least 90% as good as that item
+    wireExt(b, () => window.toolsGuideTradeUrl(x.s, x.i, x.g.name, x.g.rar, x.g.base).then((url) => (url ? { url } : null)), "Open the search again"); });
+}
+
 function renderDetail(stage) {
   const s = st.sel, it = wornItem(s), up = upgradeFor(s), mine = !!gearOf()[s];
   it.slot = isIA() ? s : null;
