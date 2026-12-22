@@ -264,6 +264,8 @@ body.ovm .hero,body.ovm .wrap{display:none}
 
 .ascemb{float:right;width:112px;height:112px;margin:0 0 10px 16px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #4a3a2a,0 8px 22px rgba(0,0,0,.6)}
 @media(max-width:600px){.ascemb{width:76px;height:76px}}
+.ttbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;margin:0 12px 6px 0;border-radius:10px;background:var(--ember,#ff6b2c);color:#140b06!important;font-weight:700;text-decoration:none}
+.ttbtn[hidden]{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -600,6 +602,12 @@ function items(){
  $('doll').innerHTML=`<div class="dwrap"><div class="inv">${main}</div><div class="belt">${belt}</div>${jw?`<div class="jw"><span class="jcap">Jewels in the tree</span><div>${jw}</div></div>`:''}</div>`;
  $('doll').onclick=e=>{const b=e.target.closest('button.cell');if(b){isel=b.dataset.a;showItem(by)}};
  if(!by[isel])isel='w1';showItem(by)}
+// Trade search for the recommended item, built by the tools frame (it knows the stat values per stage).
+// Built before the click, so the link is a plain <a href> that opens at once.
+function tradeLink(sl,it){const el=$('ttTrade');if(!el)return;const want=stage+'|'+sl+'|'+it.name;el.dataset.want=want;
+ const go=()=>{const tw=window.toolsWinRef;if(!tw||!tw.toolsGuideTradeUrl)return false;
+  tw.toolsGuideTradeUrl(sl,stage,it.name,it.rar,it.base).then(url=>{if(url&&el.dataset.want===want){el.href=url;el.hidden=false}}).catch(()=>{});return true};
+ if(!go())window.pendingTrade=go}
 function showItem(by){const a=isel,[sl,it]=by[a];const[nm,sub]=title(sl,it);const u=DB(it);
  [...$('doll').querySelectorAll('button.cell')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==a));
  const sec=(arr,c)=>arr&&arr.length?`<div class="sec">${arr.map(m=>`<div class="m ${c}">${esc(m)}</div>`).join('')}</div>`:'';
@@ -607,7 +615,8 @@ function showItem(by){const a=isel,[sl,it]=by[a];const[nm,sub]=title(sl,it);cons
   `<div class="sec meta">${RARN[it.rar]||''} ${esc((SLOTN[a]||'jewel').toLowerCase())}</div>`+
   sec(it.en,'en')+sec(it.imp,'im')+sec(it.mods,'')+(it.corr?'<div class="sec cr">Corrupted</div>':'')+
   (!it.imp.length&&!it.mods.length&&!(it.en||[]).length?'<div class="sec none">No mods needed yet. Wear whatever drops.</div>':'')+
-  (u?`<div class="sec dbl"><a href="${u}" target="_blank" rel="noopener">See it on poe2db ↗</a></div>`:'');
+  `<div class="sec dbl"><a id="ttTrade" class="ttbtn" target="_blank" rel="noopener" hidden>Search on trade ↗</a>${u?`<a href="${u}" target="_blank" rel="noopener">See it on poe2db ↗</a>`:''}</div>`;
+ tradeLink(sl,it);
  const pk=a[0]=='j'?'Jewel':a[0]=='f'||a[0]=='c'?'Flask':sl;
  $('pri').innerHTML=`<h3>What to look for</h3><ol>${(PRI[pk]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}
 
@@ -658,6 +667,7 @@ if(TF&&BUILD.tools){
   const fit=()=>{TF.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'}; // body, not scrollHeight: that never shrinks below the frame's own height when a tab gets shorterfit();
   const toolsRO=new ResizeObserver(fit);toolsRO.observe(d.body);
   try{toolsWin.setToolsStage&&toolsWin.setToolsStage(stage)}catch(e){}
+  window.toolsWinRef=toolsWin;if(window.pendingTrade){const f=window.pendingTrade;window.pendingTrade=null;f()}
   const secs=[['checker','Item checker'],['gear','My gear'],['levelling','What\'s next'],['crafting','Crafting'],['maps','Waystone mods'],['endgame','Endgame'],['filter','Loot filter']].filter(([id])=>d.getElementById(id));
   $('toolsNav').style.display='none'; // the tools page has its own tabs
   $('toolsNav').innerHTML=secs.map(([id,t])=>`<button data-t="${id}">${esc(t)}</button>`).join('');
