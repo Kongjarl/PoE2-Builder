@@ -543,7 +543,7 @@
     return packTrade(q, opts && opts.league);
   }
 
-  const api = { tkey, lineValue, genericValue, genericDelta, compareGeneric, tradeUrlGeneric, sellUrl, statId, CLASS_CAT, parseItem, decodePoB, pobItemsFromXML, pobToClipboard, localES, tradeUrl, tradeWeights, tradeScore, statsOf, statsOfParsed, statsOfGuide, compare, guideItems, resvModel, BUILD_UNIQUES, CLASS_SLOT, TYPE_SLOT };
+  const api = { packTrade, TRADE_STATUS, TRADE_CAT, tkey, lineValue, genericValue, genericDelta, compareGeneric, tradeUrlGeneric, sellUrl, statId, CLASS_CAT, parseItem, decodePoB, pobItemsFromXML, pobToClipboard, localES, tradeUrl, tradeWeights, tradeScore, statsOf, statsOfParsed, statsOfGuide, compare, guideItems, resvModel, BUILD_UNIQUES, CLASS_SLOT, TYPE_SLOT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.IAChecker = api;
 })(this);
