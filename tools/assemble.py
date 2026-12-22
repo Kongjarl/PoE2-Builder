@@ -54,6 +54,17 @@ def assemble(kind, data_dir, out_dir):
             for d in ("art", "filters"):
                 if os.path.isdir(os.path.join(src, d)):
                     shutil.copytree(os.path.join(src, d), os.path.join(dst, d))
+        # optional side quest guide (BUILD.quests, e.g. "quests/"): copied from the repo's quests/ page
+        quests = m.get("quests")
+        qsrc = os.path.join(os.path.dirname(TPL), "quests")
+        if quests and os.path.isdir(qsrc):
+            dst = os.path.join(out_dir, quests)
+            shutil.rmtree(dst, ignore_errors=True)
+            os.makedirs(dst)
+            for f in ("index.html", "data.js"):
+                shutil.copyfile(os.path.join(qsrc, f), os.path.join(dst, f))
+            if os.path.isdir(os.path.join(qsrc, "art")):
+                shutil.copytree(os.path.join(qsrc, "art"), os.path.join(dst, "art"))
     return out_dir
 
 
