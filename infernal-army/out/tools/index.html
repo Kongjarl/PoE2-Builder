@@ -97,6 +97,11 @@ section{padding:44px 0 8px}
 .cell .cn{font:600 clamp(9px,1.7cqw,13px)/1.2 Inter,sans-serif;color:var(--mute);overflow-wrap:anywhere}
 .cell.RARE{border-color:#6b6430}.cell.UNIQUE{border-color:#7a4a22}.cell.MAGIC{border-color:#3d3d80}
 .cell.guide{border-style:dashed;opacity:.7}
+.sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin:6px 0 14px}
+@media(max-width:640px){.sbs{grid-template-columns:minmax(0,1fr)}}
+.sbs-h{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a7a68;margin:0 0 6px}
+.up-nums.sm{margin:0 0 2px}.up-nums.sm div{font-size:20px}
+.dsw{margin:0 0 12px}
 .cell[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(230,191,116,.35)}
 .cell:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .cell .pct{position:absolute;right:3px;bottom:2px;font:700 11px Inter,sans-serif;padding:0 4px;border-radius:4px;background:rgba(0,0,0,.75)}
@@ -633,12 +638,17 @@ function renderGear(stage) {
   const AREA = { "Weapon 1": "w1", "Weapon 2": "w2", Helmet: "hm", "Body Armour": "bd", Gloves: "gl", Boots: "bt", Amulet: "am", Belt: "bl", "Ring 1": "r1", "Ring 2": "r2" };
   const slots = SLOTS.filter((s) => isIA() || B.slots[s]);
   if (!slots.includes(st.sel)) st.sel = slots[0];
-  $("doll").innerHTML = `<div class="inv">${slots.map((s) => {
-    const it = wornItem(s), up = upgradeFor(s);
+  const showGuide = isIA() && st.dollSrc === "guide";
+  const tagS = "stage " + String(st.stage + 1).padStart(2, "0");
+  const sw = isIA() ? `<div class="srcsw dsw" role="group" aria-label="Show"><button data-dsrc="mine" aria-pressed="${!showGuide}">What I wear</button><button data-dsrc="guide" aria-pressed="${showGuide}">The guide's gear, ${tagS}</button></div>` : "";
+  $("doll").innerHTML = sw + `<div class="inv">${slots.map((s) => {
+    const gr = showGuide ? guideRaw(s) : null;
+    const it = showGuide ? (gr ? asItem(gr) : { name: "", base: "Empty", rarity: "NORMAL", props: {}, mods: [], kinds: [] }) : wornItem(s), up = showGuide ? null : upgradeFor(s);
     const pct = up && up.r.dpsPct >= 0.5 ? `<span class="pct up">+${up.r.dpsPct.toFixed(0)}%</span>` : "";
     const icon = isIA() ? `<img src="art/${ICON[s]}.png" alt="">` : `<span class="cn">${esc(sn(s))}</span>`;
-    return `<button class="cell ${esc((it.rarity || "").toUpperCase())}${G[s] || fromPob(s) ? "" : " guide"}" style="grid-area:${AREA[s]}" data-s="${s}" aria-pressed="${s === st.sel}" aria-label="${esc(sn(s))}: ${esc(it.name || it.base || "")}" title="${esc(it.name || "")}">${icon}${pct}</button>`;
+    return `<button class="cell ${esc((it.rarity || "").toUpperCase())}${showGuide || G[s] || fromPob(s) ? "" : " guide"}" style="grid-area:${AREA[s]}" data-s="${s}" aria-pressed="${s === st.sel}" aria-label="${esc(sn(s))}: ${esc(it.name || it.base || "")}" title="${esc(it.name || "")}">${icon}${pct}</button>`;
   }).join("")}</div>`;
+  $("doll").querySelectorAll("[data-dsrc]").forEach((b) => (b.onclick = () => { st.dollSrc = b.dataset.dsrc; save(); renderGear(stage); }));
   $("doll").querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.s; save(); renderGear(stage); if (innerWidth < 760) $("gearDetail").scrollIntoView({ block: "start", behavior: "smooth" }); }));
   renderDetail(stage);
   renderSummary(stage);
@@ -701,6 +711,15 @@ function renderSummary(stage, id = "charSum") {
   box.querySelectorAll("[data-src]").forEach((b) => (b.onclick = () => { st.useMine = b.dataset.src === "mine"; save(); render(); }));
 }
 
+// the guide's item for a slot at a stage, shaped like a parsed item (for tooltips)
+const guideRaw = (s, i = st.stage) => { const S = STAGES[i]; return S ? S.items.find((x) => x.slot === s && x.name) : null; };
+const asItem = (g) => ({ name: /^Dia /.test(g.name) ? "Rare: buy or craft one like this" : g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : g.spirit ? { spirit: g.spirit } : {}, mods: g.mods, kinds: [] });
+// stats of what is worn in a slot: the saved item, else the Path of Building item
+function wornStats(s) {
+  const t = gearOf()[s]; if (t) return C.statsOfParsed(C.parseItem(t));
+  const c = curStage(); const g = c && c.isMine && c.items.find((x) => x.slot === s && x.name);
+  return g ? C.statsOfGuide(g) : null;
+}
 // slot filled from the Path of Building character (not saved by hand)
 const fromPob = (s) => { const c = curStage(); return !!(c && c.isMine && c.items.some((x) => x.slot === s && x.name)); };
 // what is in a slot: the saved item, or the build's / guide's item
@@ -743,20 +762,21 @@ function showSpare(stage) {
 
 function upgradeFor(s) {
   const mine = gearOf()[s];
-  if (!mine) return null;
-  const p = C.parseItem(mine);
+  if (isIA() && !mine && !fromPob(s)) return null;
+  if (!isIA() && !mine) return null;
   if (!isIA()) {
+    const p = C.parseItem(mine);
     const B = BLD(), S = B.slots[s];
     const it = { name: S.name, base: S.base, rarity: S.rar, mods: S.mods, kinds: [] };
     const r = C.compareGeneric(it, { mods: p.mods, kinds: p.kinds, base: p.base, rarity: p.rarity }, B, s);
     return r.dpsPct + r.ehpPct * 0.3 > 0.5 ? { it, r, label: "the build's " + sn(s).toLowerCase() } : null;
   }
-  const cur = C.statsOfParsed(p), stage = curStage();
+  const cur = wornStats(s), stage = curStage();
   for (let i = st.stage; i < STAGES.length; i++) {
     const g = STAGES[i].items.find((x) => x.slot === s);
     if (!g) continue;
     const r = C.compare(C.statsOfGuide(g), cur, stage, spareFor(stage));
-    if (r.dpsPct + r.ehpPct * 0.3 > 0.5) return { stats: C.statsOfGuide(g), it: { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : {}, mods: g.mods }, r, label: `the guide's stage ${String(i + 1).padStart(2, "0")} ${sn(s).toLowerCase()}` };
+    if (r.dpsPct + r.ehpPct * 0.3 > 0.5) return { stats: C.statsOfGuide(g), it: { name: g.name, base: g.base, rarity: g.rar, props: g.es ? { "energy shield": g.es } : {}, mods: g.mods }, r, idx: i, label: `the guide's stage ${String(i + 1).padStart(2, "0")} ${sn(s).toLowerCase()}` };
   }
   return null;
 }
@@ -791,24 +811,41 @@ function renderNextBuy(stage, id = "nextBuy", max = 5) {
     wireExt(b, () => window.toolsGuideTradeUrl(x.s, x.i, x.g.name, x.g.rar, x.g.base).then((url) => (url ? { url } : null)), "Open the search again"); });
 }
 
+// What I wear next to what the guide uses at the selected stage, with the difference.
+// top=true: the two item cards; top=false: nothing (kept for the old call site)
+function sideBySide(s, it, mine, top) {
+  if (!top || !isIA()) return "";
+  const g = guideRaw(s), tagS = "stage " + String(st.stage + 1).padStart(2, "0");
+  let diff = "";
+  if (g && mine) { const cur = wornStats(s); if (cur) { const r = C.compare(C.statsOfGuide(g), cur, curStage(), spareFor(curStage()));
+    diff = `<div class="up-nums sm"><div class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage</small></div><div class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%<small>effective HP</small></div>${r.ars ? `<div class="${cls(r.ars)}">${fmt(r.ars)}<small>${esc(curStage().units || "minions")}</small></div>` : ""}</div><p class="mute" style="font-size:12.5px;margin:0 0 8px">if you swap to the guide's item</p>`; } }
+  return `<div class="sbs">
+    <div><div class="sbs-h">You wear</div>${it.base === "Empty" && !it.name ? `<p class="mute">Nothing.</p>` : mine ? tooltip(it, { other: [] }) : `<p class="mute" style="font-size:13.5px">Nothing saved. Import your PoB code under the gear or paste the item in Check an item.</p>`}</div>
+    <div><div class="sbs-h">The guide uses at ${tagS}</div>${g ? diff + tooltip(asItem(g), { other: [] }) + `<div style="margin-top:8px"><button data-gtrade>Search for this item \u2197</button></div>` : `<p class="mute">The guide has no item here at ${tagS}.</p>`}</div>
+  </div>`;
+}
 function renderDetail(stage) {
   const s = st.sel, it = wornItem(s), up = upgradeFor(s), saved = !!gearOf()[s], pob = !saved && fromPob(s), mine = saved || pob;
   it.slot = isIA() ? s : null;
   const like = up && up.stats && isIA();
   // Slot name and the trade searches first, so a search is one tap away.
   let h = `<h3 style="margin:0 0 4px">${esc(sn(s))}</h3><p class="mute" style="font-size:13px;margin:0 0 10px">${saved ? "Your saved item" : pob ? "From your Path of Building character" : `Nothing saved, showing the ${isIA() ? "guide's" : "build's"} item`}</p>`;
+  if (isIA()) h += sideBySide(s, it, mine, true);
   h += `<div class="det-head">${like ? `<button class="pri" data-like="${s}">Find items like the upgrade</button>` : ""}<button${like ? "" : ' class="pri"'} data-trade="${s}">${like ? "Any upgrade over mine" : "Find upgrades on trade"}</button>${saved ? `<button data-forget="${s}">Forget</button>` : ""}</div>`;
-  h += `<p class="mute" style="font-size:13px;margin:-4px 0 12px">Instant Buyout, cheapest first. ${like ? "\u201cLike the upgrade\u201d = at least 90% as good as the item below. \u201cAny upgrade\u201d = at least 3% better than yours." : "Lists items at least 3% better than yours."}</p>`;
-  if (!mine) h += `<div class="up-card"><p style="margin:0">Save your own ${esc(sn(s).toLowerCase())} (paste it in <b>Check an item</b> and press <b>Save as what I wear</b>, or import your PoB code under the gear) to see your next upgrade.</p></div>`;
+  h += `<p class="mute" style="font-size:13px;margin:-4px 0 12px">Instant Buyout, cheapest first. ${like ? "\u201cLike the upgrade\u201d = at least 90% as good as the guide's next better item. \u201cAny upgrade\u201d = at least 3% better than yours." : "Lists items at least 3% better than yours."}</p>`;
+  if (!mine && !isIA()) h += `<div class="up-card"><p style="margin:0">Save your own ${esc(sn(s).toLowerCase())} (paste it in <b>Check an item</b> and press <b>Save as what I wear</b>, or import your PoB code under the gear) to see your next upgrade.</p></div>`;
+  else if (!mine) {}
+  else if (up && isIA() && up.idx === st.stage) {}
   else if (up) {
     const r = up.r;
-    h += `<div class="up-card"><h4>Next upgrade: ${esc(up.it.name.replace(/^Dia /, ""))}</h4><span class="mute" style="font-size:13px">${esc(up.label)} · ${esc(up.it.base)}</span>
+    h += `<div class="up-card"><h4>Next upgrade: ${esc(/^Dia /.test(up.it.name) ? "a rare " + sn(s).toLowerCase() : up.it.name)}</h4><span class="mute" style="font-size:13px">${esc(up.label)} · ${esc(up.it.base)}</span>
       <div class="up-nums"><div class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage</small></div><div class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%<small>effective HP</small></div>${r.ars ? `<div class="${cls(r.ars)}">${fmt(r.ars)}<small>${esc(stage.units || "minions")}</small></div>` : ""}</div>
       ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}
       <ul class="up-mods">${up.it.mods.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></div>`;
   } else h += `<div class="up-card"><p style="margin:0">Your ${esc(sn(s).toLowerCase())} already beats ${isIA() ? "every guide item for this slot from this stage on" : "the build's item"}. Use the search for better rares.</p></div>`;
-  h += `<div style="margin-top:12px">${tooltip(it, { other: [] })}</div>`;
+  if (!isIA()) h += `<div style="margin-top:12px">${tooltip(it, { other: [] })}</div>`;
   $("gearDetail").innerHTML = h;
+  $("gearDetail").querySelectorAll("[data-gtrade]").forEach((b) => { const g = guideRaw(s); if (g) wireExt(b, () => window.toolsGuideTradeUrl(s, st.stage, g.name, g.rar, g.base).then((url) => (url ? { url } : null)), "Search"); });
   $("gearDetail").querySelectorAll("[data-trade]").forEach((b) => openTrade(b.dataset.trade, b));
   $("gearDetail").querySelectorAll("[data-like]").forEach((b) => openTrade(b.dataset.like, b, up.stats));
   $("gearDetail").querySelectorAll("[data-forget]").forEach((b) => (b.onclick = () => { delete gearOf()[b.dataset.forget]; save(); render(); }));
