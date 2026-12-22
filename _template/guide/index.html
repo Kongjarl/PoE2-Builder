@@ -39,7 +39,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outl
 .stagebar button b{color:var(--ink);font-weight:700;margin-right:6px}.stagebar button i{font-style:normal}
 .stagebar button[aria-pressed=true]{background:var(--ember);color:#1a0904}
 .stagebar button[aria-pressed=true] b{color:#1a0904}
-@media(max-width:760px){.brand span{display:none}.stagebar button i{display:none}.topin{gap:10px}#copyTop{display:none}}
+@media(max-width:760px){.stagebar button i{display:none}.topin{gap:10px}}
 
 /* layout */
 .wrap{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px);display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px}
@@ -232,9 +232,31 @@ footer{color:var(--dim);font-size:13px;padding:30px 0 0}
 footer ul{padding-left:18px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 
+/* pages (one view at a time) */
+[data-view][hidden],[data-view="none"]{display:none!important}
+.topin{max-width:1680px}
+.views{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;flex:0 1 auto;min-width:0}
+.views::-webkit-scrollbar{display:none}
+.views a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:9px;color:var(--mute);text-decoration:none;font:600 14.5px Inter,sans-serif;white-space:nowrap}
+.views a:hover{color:var(--ink);background:var(--s1)}
+.views a[aria-current=page]{color:var(--ink);background:var(--s2);box-shadow:inset 0 -2px 0 var(--ember)}
+.brand{min-width:0}.brand span{overflow:hidden;text-overflow:ellipsis}
+.stagerow{border-top:1px solid var(--line)}
+.stagein{max-width:1680px;margin:0 auto;padding:6px max(2vw,14px);display:flex;align-items:center;gap:12px}
+.stagein .stagebar{margin-left:0}
+.stl{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a7a68;white-space:nowrap}
+body[data-v=filter] .stagerow,body[data-v=about] .stagerow{display:none}
+.wrap{grid-template-columns:minmax(0,1fr)!important;max-width:1400px}
+main section{padding-top:20px}
+main>section:not([hidden])~section:not([hidden]){padding-top:48px}
+.pagenav{margin:22px 0 0}
+.pagenav button[aria-pressed=true]{color:#1a0904;background:var(--ember);border-color:var(--ember)}
+.nowcard{max-width:1360px;margin:0 auto}
+#vNow{max-width:calc(1240px + 2*max(2vw,14px))}
+@media(max-width:900px){.topin{flex-wrap:wrap;row-gap:4px}.views{order:3;flex:1 1 100%;margin-left:0}#copyTop{margin-left:auto}.stl{display:none}}
 /* play overview */
 .ovbtn{min-height:40px}
-body.ovm .hero,body.ovm .wrap{display:none}
+
 .ov{max-width:1680px;margin:0 auto;padding:14px max(2vw,14px) 20px}
 .ovhead{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:12px}
 .ovhead>div:first-child{flex:1 1 280px}
@@ -260,7 +282,7 @@ body.ovm .hero,body.ovm .wrap{display:none}
 #ovgems .gem{font-size:13px}
 .ovbtn{white-space:nowrap}
 #copyTop{white-space:nowrap}
-@media(max-width:1320px){.brand span{display:none}}
+
 
 .ascemb{float:right;width:112px;height:112px;margin:0 0 10px 16px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #4a3a2a,0 8px 22px rgba(0,0,0,.6)}
 @media(max-width:600px){.ascemb{width:76px;height:76px}}
@@ -273,21 +295,26 @@ body.ovm .hero,body.ovm .wrap{display:none}
 <header class="top" id="top">
 <div class="topin">
 <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="fl" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".5" stop-color="#ff6b2c"/><stop offset="1" stop-color="#7a1406"/></radialGradient></defs><path d="M16 2c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 4 4-1-4 0-7 1-10z" fill="url(#fl)"/></svg><span>{{NAME}}</span></div>
-<div class="stagebar" id="stagebar" role="group" aria-label="Build stage"></div>
-<a class="lb ovbtn" id="ovBtn" href="#overview">Overview</a><button class="btn-primary" id="copyTop">Copy PoB</button>
+<nav class="views" id="views" aria-label="Pages"></nav>
+<button class="btn-primary" id="copyTop" title="Copy the Path of Building code with every stage">Copy PoB</button>
 </div>
+<div class="stagerow"><div class="stagein"><span class="stl">Guide stage</span><div class="stagebar" id="stagebar" role="group" aria-label="Build stage"></div></div></div>
 </header>
-<div id="ov" class="ov" hidden>
-<div class="ovhead"><div><h2 id="ovtitle"></h2><p class="mute" id="ovsub">Arrow keys switch stage. Hover a gem for its text. Item names open poe2db.</p></div><div class="ovstats" id="ovstats"></div></div>
+<div class="ov" data-view="now" id="vNow">
+<iframe id="ovPlayFrame" title="Your character, buy next and quick check" hidden style="width:100%;height:0;border:0;display:block;background:transparent;margin-bottom:12px"></iframe>
+<div class="card pad ovnow nowcard"><h3 id="nowh">Do this now</h3><div id="ovnow"></div></div>
+</div>
+<div id="ov" class="ov" data-view="build">
+<div class="ovhead"><div><h2 id="ovtitle"></h2><p class="mute" id="ovsub">Arrow keys switch stage. Hover a gem for its text. Click an item for its stats and a trade search.</p></div><div class="ovstats" id="ovstats"></div></div>
 <iframe id="ovPlayFrame" title="Your character, buy next and quick check" hidden style="width:100%;height:0;border:0;display:block;background:transparent;margin-bottom:12px"></iframe>
 <div class="ovgrid">
 <div class="ovcol" id="ovtree"></div>
-<div class="ovcol"><h3 class="ovh" style="margin-top:0">Skills and links</h3><div id="ovgems"></div><h3 class="ovh">Do this now</h3><div class="card pad ovnow"><div id="ovnow"></div></div><h3 class="ovh">New notables</h3><div class="card pad"><ul class="nl" id="ovnot"></ul></div></div>
+<div class="ovcol"><h3 class="ovh" style="margin-top:0">Skills and links</h3><div id="ovgems"></div><h3 class="ovh">New notables</h3><div class="card pad"><ul class="nl" id="ovnot"></ul></div></div>
 <div class="ovcol"><h3 class="ovh" style="margin-top:0">Gear</h3><div id="ovitems"></div></div>
 </div>
 </div>
 
-<div class="hero">
+<div class="hero" data-view="about">
 <div class="heroin">
 <div>
 <div class="tags" id="htags"></div>
@@ -307,23 +334,24 @@ body.ovm .hero,body.ovm .wrap{display:none}
 </div>
 
 <div class="wrap">
-<nav class="toc" id="toc">
+<nav class="toc" id="toc" hidden>
 <a href="#play">Playstyle</a><a href="#road">Roadmap</a><a href="#passives">Passives</a><a href="#gems">Skills and gems</a><a href="#items">Equipment</a><a href="#tools">Item checker &amp; my gear</a><a href="#weights">Gear priorities</a><a href="#damage">Damage by stage</a><a href="#patch">1.0 changes</a><a href="#alts">Alternatives</a><a href="#import">Import</a><a href="https://kongjarl.github.io/PoE2-Builder/quests/">Side quests &amp; items &#8599;</a>
 </nav>
 <main>
+<nav class="subnav pagenav" id="pageNav" aria-label="Sub pages" hidden></nav>
 
-<section id="play">
+<section id="play" data-view="build">
 <div class="sh"><h2>Playstyle</h2><span class="mute" id="playsub"></span></div>
 <div class="grid3" id="keys"></div>
 <div class="grid3" style="margin-top:14px" id="loops"></div>
 </section>
 
-<section id="road">
+<section id="road" data-view="level">
 <div class="sh"><h2>Roadmap</h2><span class="mute">Click a step to switch the whole page to that stage. Side quests and their rewards: <a href="https://kongjarl.github.io/PoE2-Builder/quests/">quest guide</a>.</span></div>
 <div class="road" id="roadlist"></div>
 </section>
 
-<section id="passives">
+<section id="passives" data-view="build">
 <div class="sh"><h2>Passives</h2><span class="badge" id="pbadge"></span></div>
 <div class="two">
 <div class="card pad"><h3 id="ptitle">New notables at this stage</h3><p class="mute" id="pcount" style="font-size:14px"></p><ul class="nl" id="plist"></ul></div>
@@ -331,14 +359,14 @@ body.ovm .hero,body.ovm .wrap{display:none}
 </div>
 </section>
 
-<section id="gems">
+<section id="gems" data-view="none">
 <div class="sh"><h2>Skills and gems</h2><span class="badge" id="gbadge"></span></div>
 <div class="legend"><span class="gem gr"><i></i>Strength</span><span class="gem gg"><i></i>Dexterity</span><span class="gem gb"><i></i>Intelligence</span><span class="gem a gb"><i></i>Skill</span><span class="gem new gb"><i></i>Changed from original</span><span>Hover or tap any gem for its full text.</span></div>
 <div class="card" id="glist"></div>
 <p class="mute" id="gnote" style="margin-top:12px;font-size:14px"></p>
 </section>
 
-<section id="items">
+<section id="items" data-view="none">
 <div class="sh"><h2>Equipment</h2><span class="badge" id="ibadge"></span></div>
 <div class="eq">
 <div class="card doll" id="doll"></div>
@@ -347,44 +375,42 @@ body.ovm .hero,body.ovm .wrap{display:none}
 <p class="mute" style="margin-top:12px;font-size:14px" id="eqnote"></p>
 </section>
 
-<section id="tools">
-<div class="sh"><h2>Item checker and my gear</h2><span class="mute">Follows the stage selector. Paste an item anywhere on the page with Ctrl+V.</span></div>
-<nav class="subnav" id="toolsNav" aria-label="Tools"></nav>
+<section id="tools" data-view="gear level maps filter">
 <iframe id="toolsFrame" title="Item checker, my gear and tools" style="width:100%;min-height:400px;border:0;display:block;background:transparent"></iframe>
 </section>
 
-<section id="quests" hidden>
+<section id="quests" data-view="level">
 <div class="sh"><h2>Side quests and quest items</h2><span class="mute">Every side quest, optional boss and quest item: where to get it, where to use it, what it gives. Ticks are saved.</span></div>
-<details id="qDetails"><summary class="btn" style="cursor:pointer;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;background:var(--s2)">Show the side quest guide</summary>
+<details id="qDetails" open><summary hidden>Side quest guide</summary>
 <iframe id="questsFrame" title="Side quests and quest items" style="width:100%;height:0;border:0;display:block;background:transparent;margin-top:12px"></iframe>
 </details>
 </section>
 
-<section id="weights">
+<section id="weights" data-view="gear">
 <div class="sh"><h2>Gear priorities</h2><span class="mute" id="wsub"></span></div>
 <div class="card pad"><div class="bars" id="wbars"></div></div>
 <p class="mute" style="margin-top:12px;font-size:14px" id="wnote"></p>
 </section>
 
-<section id="damage">
+<section id="damage" data-view="about">
 <div class="sh"><h2>Damage by stage</h2><span class="mute" id="dsub"></span></div>
 <div class="card pad"><div class="bars" id="dbars"></div></div>
 <p class="mute" style="margin-top:12px;font-size:14px" id="dnote"></p>
 </section>
 
-<section id="patch">
+<section id="patch" data-view="about">
 <div class="sh"><h2 id="patchh"></h2></div>
 <div class="notes" id="notes"></div>
 </section>
 
-<section id="alts">
+<section id="alts" data-view="about">
 <div class="sh"><h2>Alternatives</h2></div>
 <div class="card verdict"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 4 4-1-4 0-7 1-10z" fill="url(#fl)"/></svg><div id="verdict"></div></div>
 <div class="card scroll"><table class="stack"><thead><tr><th>Build</th><th>Buttons</th><th>Endgame</th><th>Cheap gear</th><th>League start</th><th>1.0 notes</th></tr></thead><tbody id="opt"></tbody></table></div>
 <p class="mute" style="margin-top:12px;font-size:14px" id="altnote"></p>
 </section>
 
-<section id="import">
+<section id="import" data-view="about">
 <div class="sh"><h2>Import to Path of Building</h2><span class="badge" id="cbadge"></span></div>
 <div class="card pad">
 <h3 id="allh"></h3>
@@ -650,28 +676,58 @@ secs.forEach(s=>io.observe(s));
 
 /* ---------- stage ---------- */
 
-/* ---------- play overview ---------- */
-const OVM=[['.treecard','ovtree'],['#glist','ovgems'],['.eq','ovitems']].map(([q,t])=>{const el=document.querySelector(q),ph=document.createComment('ov');el.parentNode.insertBefore(ph,el);return{el,ph,t}});
-let ovOn=false;
-function ovRender(){if(!ovOn)return;const s=S[stage];
+/* ---------- pages: one view at a time, picked in the top bar ---------- */
+/* the tree, gems and gear blocks live in the Build page's three columns */
+for(const[q,t]of[['.treecard','ovtree'],['#glist','ovgems'],['.eq','ovitems']]){const el=document.querySelector(q);if(el)$(t).appendChild(el)}
+const ovOn=true;
+function ovRender(){const s=S[stage];
  $('ovtitle').textContent=stName(stage);
  $('ovstats').innerHTML=`<div class="big"><b>${nf(s.dps)}</b><span>DPS</span></div><div><b>${nf(s.life)}</b><span>Life</span></div><div><b>${nf(s.es)}</b><span>ES</span></div><div><b>${s.sp}</b><span>Spirit</span></div>`;
  const st=ROAD.filter(r=>+r[3]-1==stage);
+ $('nowh').textContent=`Do this now (guide ${stName(stage)})`;
  $('ovnow').innerHTML=st.length?st.map(([w,h,l])=>`<div class="st"><small>${esc(w)}</small><b>${esc(h)}</b><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''):'<p class="mute">Nothing new at this stage.</p>';
  $('ovnot').innerHTML=$('plist').innerHTML}
-function ovSet(on){if(on==ovOn)return;ovOn=on;document.body.classList.toggle('ovm',on);$('ov').hidden=!on;
- for(const m of OVM){if(on)$(m.t).appendChild(m.el);else m.ph.parentNode.insertBefore(m.el,m.ph.nextSibling)}
- $('ovBtn').textContent=on?'Full guide':'Overview';$('ovBtn').href=on?'#top':'#overview';
- if(on){ovRender();ovPlay();window.scrollTo(0,0)}TW=0;draw()}
-/* the tools' Play tab (summary, buy next, quick check) in its own frame on the Overview */
+const T=!!BUILD.tools;
+const VIEWS=[['now','My character',T],['build','Build',1],['gear','Gear & trade',T],['level','Levelling & quests',1],['maps','Maps & endgame',T],['filter','Loot filter',T],['about','About & import',1]].filter(v=>v[2]);
+/* sub pages: 't:x' is tab x of the tools frame, anything else is the id of a section */
+const SUB={gear:[['t:gear','My gear'],['t:checker','Check an item'],['t:crafting','Crafting'],['weights','Gear priorities'],['t:how','How it counts']],
+ level:[['road','Roadmap'],['t:levelling','Checklist'],['quests','Side quests']],maps:[['t:maps','Waystones'],['t:endgame','Endgame']],filter:[['t:filter','Loot filter']]};
+for(const v in SUB)SUB[v]=SUB[v].filter(([k])=>k.startsWith('t:')?T:document.getElementById(k)&&$(k).dataset.view!='none');
+const TAB2V={play:'now'};for(const v in SUB)for(const[k]of SUB[v])if(k.startsWith('t:'))TAB2V[k.slice(2)]=v;
+const subTab={};let view='';const VKEY=SKEY+':view';
+$('views').innerHTML=VIEWS.map(([v,t])=>`<a href="#${v}" data-v="${v}">${esc(t)}</a>`).join('');
+function toolsTab(k){if(!k||!k.startsWith('t:'))return;const t=k.slice(2);try{toolsWin&&toolsWin.toolsSetTab&&toolsWin.toolsSetTab(t)}catch(e){}}
+function drawSub(){const n=$('pageNav'),l=SUB[view]||[];n.hidden=l.length<2;
+ n.innerHTML=l.map(([t,x])=>`<button data-t="${t}" aria-pressed="${t==subTab[view]}">${esc(x)}</button>`).join('')}
+function setView(v,opt={}){if(!VIEWS.some(x=>x[0]==v))v=VIEWS[0][0];
+ const changed=v!=view;view=v;document.body.dataset.v=v;try{localStorage.setItem(VKEY,v)}catch(e){}
+ if(SUB[v]&&opt.tab)subTab[v]=opt.tab;if(SUB[v]&&!SUB[v].some(x=>x[0]==subTab[v]))subTab[v]=SUB[v][0][0];
+ const sub=SUB[v]&&subTab[v],subSec=sub&&(sub.startsWith('t:')?'tools':sub);
+ document.querySelectorAll('[data-view]').forEach(el=>{if(el.dataset.view=='none')return;let on=el.dataset.view.split(' ').includes(v);
+  if(on&&subSec&&el.tagName=='SECTION')on=el.id==subSec;el.hidden=!on});
+ document.querySelectorAll('#views a').forEach(a=>a.dataset.v==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('pageNav').hidden=true;if(SUB[v]){if(!opt.fromTools)toolsTab(sub);drawSub()}
+ if(v=='now')ovPlay();if(subSec=='quests'&&window.loadQuests)loadQuests();
+ if(v=='build'){TW=0;draw();ovRender()}
+ if(location.hash.slice(1)!=v&&!opt.keepHash)history.replaceState(null,'','#'+v);
+ if(changed&&!opt.keepScroll)window.scrollTo(0,0);tipHide()}
+$('pageNav').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setView(view,{tab:b.dataset.t,keepScroll:true})});
+/* the tools frame reports its own tab changes (a pasted waystone opens Waystones, and so on) */
+window.guideToolsTab=t=>{const v=TAB2V[t];if(!v||(view==v&&subTab[v]=='t:'+t))return;setView(v,{fromTools:true,tab:'t:'+t})};
+/* old links and section anchors (#overview, #tools, #quests, #import ...) open the page that holds them */
+function route(){const h=location.hash.slice(1);if(!h)return setView(localStorage.getItem(VKEY)||VIEWS[0][0]);
+ if(VIEWS.some(x=>x[0]==h))return setView(h);
+ const alias={overview:'build',top:'build',tools:'gear'};if(alias[h])return setView(alias[h]);
+ const el=document.getElementById(h),host=el&&el.closest('[data-view]');
+ if(host&&host.dataset.view!='none'){const hv=host.dataset.view.split(' ')[0];setView(hv,{keepHash:true,tab:(SUB[hv]||[]).some(x=>x[0]==h)?h:undefined});requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}}
+window.addEventListener('hashchange',route);
+/* the tools' Play tab (summary, buy next, quick check) in its own frame on My character */
 const OPF=$('ovPlayFrame');let ovPlayWin=null;
 function ovPlay(){if(!OPF||!BUILD.tools||OPF.src)return;OPF.hidden=false;OPF.src=BUILD.tools+'index.html?play=1';
  OPF.addEventListener('load',()=>{let d;try{d=OPF.contentDocument}catch(e){}if(!d)return;ovPlayWin=OPF.contentWindow;
   const fit=()=>{OPF.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'};fit();new ResizeObserver(fit).observe(d.body);
   try{ovPlayWin.setToolsStage(stage)}catch(e){}})}
-const ovHash=()=>ovSet(location.hash=='#overview');
-window.addEventListener('hashchange',ovHash);
-document.addEventListener('keydown',e=>{if(!ovOn||e.target.closest('input,textarea,[contenteditable]'))return;if(e.key=='ArrowRight'&&stage<NS-1){e.preventDefault();setStage(stage+1)}else if(e.key=='ArrowLeft'&&stage>0){e.preventDefault();setStage(stage-1)}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable]')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key=='ArrowRight'&&stage<NS-1){e.preventDefault();setStage(stage+1)}else if(e.key=='ArrowLeft'&&stage>0){e.preventDefault();setStage(stage-1)}});
 /* ---------- item checker and gear tools (BUILD.tools: folder of the tools page, shown in a frame) ---------- */
 const TF=$('toolsFrame');let toolsWin=null;
 const toolsDoc=()=>{try{return TF&&TF.contentDocument}catch(e){return null}};
@@ -682,33 +738,28 @@ if(TF&&BUILD.tools){
   const toolsRO=new ResizeObserver(fit);toolsRO.observe(d.body);
   try{toolsWin.setToolsStage&&toolsWin.setToolsStage(stage)}catch(e){}
   window.toolsWinRef=toolsWin;if(window.pendingTrade){const f=window.pendingTrade;window.pendingTrade=null;f()}
-  const secs=[['checker','Item checker'],['gear','My gear'],['levelling','What\'s next'],['crafting','Crafting'],['maps','Waystone mods'],['endgame','Endgame'],['filter','Loot filter']].filter(([id])=>d.getElementById(id));
-  $('toolsNav').style.display='none'; // the tools page has its own tabs
-  $('toolsNav').innerHTML=secs.map(([id,t])=>`<button data-t="${id}">${esc(t)}</button>`).join('');
-  $('toolsNav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const el=d.getElementById(b.dataset.t);if(!el)return;
-   window.scrollTo({top:TF.getBoundingClientRect().top+scrollY+el.getBoundingClientRect().top-80,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  if(SUB[view])toolsTab(subTab[view]);else toolsTab('t:gear');
  });
  document.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text');
   if(!t||!/Item Class:|Rarity:/i.test(t)||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
-  if(ovOn&&ovPlayWin&&ovPlayWin.toolsQuick){e.preventDefault();ovPlayWin.toolsQuick(t);OPF.scrollIntoView({block:'start'});return}
+  if(view=='now'&&ovPlayWin&&ovPlayWin.toolsQuick){e.preventDefault();ovPlayWin.toolsQuick(t);return}
   if(!toolsWin||!toolsWin.toolsPaste)return;
-  e.preventDefault();toolsWin.toolsPaste(t);$('tools').scrollIntoView()});
+  e.preventDefault();toolsWin.toolsPaste(t)});
 }
 /* ---------- side quest guide (BUILD.quests: folder of the quest page, shown in a frame when opened) ---------- */
-if(BUILD.quests){const QS=$('quests'),QD=$('qDetails'),QF=$('questsFrame');QS.hidden=false;
+if(!BUILD.quests)$('quests').dataset.view='none';
+if(BUILD.quests){const QS=$('quests'),QD=$('qDetails'),QF=$('questsFrame');
  document.querySelectorAll('a[href$="/PoE2-Builder/quests/"]').forEach(a=>{a.href='#quests';a.innerHTML=a.innerHTML.replace(/\s*&#8599;|\s*\u2197/,'')});
  const load=()=>{if(QF.src)return;QF.src=BUILD.quests+'index.html';QF.addEventListener('load',()=>{let d;try{d=QF.contentDocument}catch(e){}if(!d)return;
   const fit=()=>{QF.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'};fit();new ResizeObserver(fit).observe(d.body)})};
- QD.addEventListener('toggle',()=>{if(QD.open)load();QD.querySelector('summary').textContent=QD.open?'Hide the side quest guide':'Show the side quest guide'});
- const openQ=()=>{if(location.hash=='#quests'){QD.open=true;load()}};window.addEventListener('hashchange',openQ);openQ();
- document.addEventListener('click',e=>{const a=e.target.closest('a[href="#quests"]');if(a){QD.open=true;load()}});}
+ window.loadQuests=load;if(view=='level')load();}
 window.guideSetStage=i=>{if(i>=0&&i<NS&&i!==stage)setStage(i)};
 function setStage(i,fromRoad){stage=i;try{localStorage.setItem(SKEY,i)}catch(e){}
  try{toolsWin&&toolsWin.setToolsStage&&toolsWin.setToolsStage(i)}catch(e){}
  try{ovPlayWin&&ovPlayWin.setToolsStage&&ovPlayWin.setToolsStage(i)}catch(e){}
  [...$('stagebar').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i==i));
  tipHide();stats();passives();road();gems();items();dmg();code();draw();ovRender()}
-setStage(stage);ovHash();
+setStage(stage);route();
 fetch('tree.json').then(r=>r.json()).then(d=>{TREE=d;N=d.n;L=d.l;NM=d.name;SD=d.sd;buildGrid();classify();loadArt(d.art);passives();draw();ovRender()}).catch(()=>{$('pcount').textContent='The passive tree could not load.'});
 }
 </script>
