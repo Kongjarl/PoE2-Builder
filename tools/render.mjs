@@ -16,7 +16,7 @@ await p.goto(url + (hash || ''), { waitUntil: 'load' });
 await p.evaluate(() => localStorage.clear());
 await p.reload({ waitUntil: 'load' });
 await p.waitForTimeout(1200);
-const out = await p.evaluate(() => ({ text: document.body.innerText, scrollW: document.documentElement.scrollWidth, innerW: innerWidth }));
+const out = await p.evaluate(() => { document.querySelectorAll("[data-view]:not([data-view=none])").forEach((e) => (e.hidden = false)); return { text: document.body.innerText, scrollW: document.documentElement.scrollWidth, innerW: innerWidth }; });
 if (png !== '-') await p.screenshot({ path: png, fullPage: true });
 out.errors = errors.filter(e => !/fonts|ERR_FAILED|net::/.test(e));
 console.log(JSON.stringify(out));

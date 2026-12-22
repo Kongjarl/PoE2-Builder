@@ -145,8 +145,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 50px;colo
 footer p{color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* inside the build guide's frame: the guide has its own header, stage selector and footer */
-.embed .top,.embed footer,.embed #stages,.embed #stageL{display:none!important}
-.embed body{background:transparent}.embed .hero{background:none;border:0}.embed .hero .wrap,.embed .wrap{padding-left:0;padding-right:0}
+.embed .top,.embed footer,.embed #stages,.embed #stageL,.embed #tabs,.embed #charSum,.embed #nextBuy{display:none!important}
+.fitbtn{margin-left:auto;margin-right:8px}
+@media(max-width:560px){#play .sumg{grid-template-columns:repeat(2,1fr)}.fitbtn{margin-left:0}}
+.embed body{background:transparent}.embed:not(.playonly) .wrap{max-width:none}.embed:not(.playonly) main.wrap{padding-top:8px}.embed .hero{background:none;border:0}.embed .hero .wrap,.embed .wrap{padding-left:0;padding-right:0}
 .embed .hero .wrap{padding-top:4px}
 button.sm{padding:6px 12px;font-size:13px;min-height:0}
 [hidden]{display:none!important}
@@ -235,7 +237,7 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 
 <section id="gear">
   <div class="sh"><h2>My gear</h2><button id="clearGear">Forget all</button></div>
-  <p class="mute" style="font-size:14px;margin-top:0">Tap a slot to see the item, its next upgrade and trade searches for it. Dashed slots have nothing saved and show the build's item.</p>
+  <p class="mute" style="font-size:14px;margin-top:0">Tap a slot to see the item, its next upgrade and trade searches for it. Solid slots are your own items (saved or from your Path of Building code); dashed slots show the guide's item.</p>
   <div class="card" id="charSum" style="margin-bottom:16px"></div>
   <div class="card" id="nextBuy" style="margin-bottom:16px"></div>
   <div class="wear"><div class="dollc" id="doll"></div><div id="gearDetail"></div></div>
@@ -403,8 +405,11 @@ function showTab(id, scroll) {
   if (!playOnly) st.tab = id;
   for (const [t] of TABS) { const el = $(t); if (el) el.hidden = t !== id; }
   $("tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id));
-  if (scroll) (embedded ? window.frameElement : $("tabs")).scrollIntoView({ block: "start", behavior: "smooth" });
+  if (scroll && !(frameId === "toolsFrame")) $("tabs").scrollIntoView({ block: "start", behavior: "smooth" });
+  if (frameId === "toolsFrame" && !quietTab) try { parent.guideToolsTab && parent.guideToolsTab(id); } catch (e) {}
 }
+let quietTab = false;
+window.toolsSetTab = (id) => { quietTab = true; showTab(id); quietTab = false; save(); };
 // The guide's Equipment section asks for a trade search of its recommended item (one per slot and stage).
 // Uniques: by name. Rares: items at least 90% as good as the guide's item, cheapest first. Else null.
 window.toolsGuideTradeUrl = async (slot, stageIdx, name, rar, base) => {
@@ -429,7 +434,7 @@ window.toolsGuideTradeUrl = async (slot, stageIdx, name, rar, base) => {
 window.showToolsTab = (id) => { showTab(id, true); save(); };
 $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (b) { showTab(b.dataset.tab, true); save(); } });
 document.querySelectorAll('.topin a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); showTab(a.getAttribute("href").slice(1), true); save(); }));
-showTab((location.hash || "").slice(1) || st.tab || "gear");
+quietTab = true; showTab((location.hash || "").slice(1) || st.tab || "gear"); quietTab = false;
 if (!onPages && !/^(localhost|127\.)/.test(location.hostname)) {
   $("guideLink").href = "https://claude.ai/artifact/1XkQY5WKMeHxWA3udFfNTP";
 }
@@ -632,7 +637,7 @@ function renderGear(stage) {
     const it = wornItem(s), up = upgradeFor(s);
     const pct = up && up.r.dpsPct >= 0.5 ? `<span class="pct up">+${up.r.dpsPct.toFixed(0)}%</span>` : "";
     const icon = isIA() ? `<img src="art/${ICON[s]}.png" alt="">` : `<span class="cn">${esc(sn(s))}</span>`;
-    return `<button class="cell ${esc((it.rarity || "").toUpperCase())}${G[s] ? "" : " guide"}" style="grid-area:${AREA[s]}" data-s="${s}" aria-pressed="${s === st.sel}" aria-label="${esc(sn(s))}: ${esc(it.name || it.base || "")}" title="${esc(it.name || "")}">${icon}${pct}</button>`;
+    return `<button class="cell ${esc((it.rarity || "").toUpperCase())}${G[s] || fromPob(s) ? "" : " guide"}" style="grid-area:${AREA[s]}" data-s="${s}" aria-pressed="${s === st.sel}" aria-label="${esc(sn(s))}: ${esc(it.name || it.base || "")}" title="${esc(it.name || "")}">${icon}${pct}</button>`;
   }).join("")}</div>`;
   $("doll").querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.s; save(); renderGear(stage); if (innerWidth < 760) $("gearDetail").scrollIntoView({ block: "start", behavior: "smooth" }); }));
   renderDetail(stage);
@@ -673,24 +678,31 @@ function renderSummary(stage, id = "charSum") {
     return `<span class="rs${bad ? " low" : ""}" title="${e} resistance${bad ? ": below the 75% cap" : ""}">${e === "Lightning" ? "Light" : e} ${v}%</span>`;
   }).join("");
   const big = (v) => v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e4 ? Math.round(v / 1e3) + "k" : Math.round(v).toLocaleString("en");
-  const own = !!stage.isMine;
+  const own = !!stage.isMine, G0 = STAGES[st.stage] || stage;
+  // own character: compare with the guide stage picked at the top; else: saved gear vs the guide's items
+  const vs = (a, b, k) => own ? `<span class="${cls(a / b * 100 - 100)}">${fmt(a / b * 100 - 100, 0)}% vs guide</span>` : n ? `<span class="${cls(k ? r.dpsPct : r.ehpPct)}">${fmt(k ? r.dpsPct : r.ehpPct, 1)}% vs guide</span>` : "";
+  const fit = own && stage.guideStage !== undefined && stage.guideStage !== st.stage
+    ? `<button class="sm fitbtn" data-gs="${stage.guideStage}">Your level fits stage ${String(stage.guideStage + 1).padStart(2, "0")}, show it</button>` : "";
   const title = own ? `Your character (Path of Building, level ${stage.level})` : `${n ? "Your gear on the guide's character" : "The guide's character"} at ${tag}`;
-  const sub = own ? (n ? `Your PoB character with your ${n} saved item${n === 1 ? "" : "s"} swapped in. Upgrades: guide items from ${tag} on.` : `Your own tree, gems and gear. Upgrades: guide items from ${tag} on.`)
+  const sub = own ? (n ? `Your Path of Building character with your ${n} saved item${n === 1 ? "" : "s"} swapped in, compared with the guide at ${tag}.` : `Your own tree, gems and gear from Path of Building, compared with the guide at ${tag}.`)
     : n ? `Your ${n} saved item${n === 1 ? "" : "s"} counted against the guide's items, with the guide's tree and gems.` : "Save your gear (import your PoB code in My gear) to see your own numbers here.";
   const sw = MINE_ ? `<div class="srcsw" role="group" aria-label="Count from"><button data-src="mine" aria-pressed="${own}">My character</button><button data-src="guide" aria-pressed="${!own}">Guide stage</button></div>` : "";
-  box.innerHTML = `<div class="sumhead"><h3 style="margin:0 0 4px">${title}</h3>${sw}</div>
+  box.innerHTML = `<div class="sumhead"><h3 style="margin:0 0 4px">${title}</h3>${fit}${sw}</div>
     <p class="mute" style="font-size:13px;margin:0 0 10px">${sub}</p>
     <div class="sumg">
-      <div><small>Damage</small><b>${big(dps)}</b>${n ? `<span class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}% vs guide</span>` : ""}</div>
-      <div><small>Life + ES</small><b>${big(life + es)}</b>${n ? `<span class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}% vs guide</span>` : ""}</div>
-      <div><small>${esc(stage.units || "Army")}</small><b>${units}</b>${n && r.ars ? `<span class="${cls(r.ars)}">${fmt(r.ars)} vs guide</span>` : ""}</div>
+      <div><small>Damage</small><b>${big(dps)}</b>${vs(dps, G0.dps, "dps")}</div>
+      <div><small>Life + ES</small><b>${big(life + es)}</b>${vs(life + es, G0.life + G0.es)}</div>
+      <div><small>${esc(stage.units || "Army")}</small><b>${units}</b>${own ? `<span>guide: ${G0.unitCount}</span>` : n && r.ars ? `<span class="${cls(r.ars)}">${fmt(r.ars)} vs guide</span>` : ""}</div>
       <div><small>Spirit left</small><b>${Math.round(left)}</b><span class="mute">next ${esc(stage.unit || "unit")} costs ${Math.round(r.unitCost)}</span></div>
     </div>
     <div class="rsl">${res}</div>
     ${n && r.warn.length ? `<ul class="warns">${r.warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
+  box.querySelectorAll("[data-gs]").forEach((b) => (b.onclick = () => { st.stage = +b.dataset.gs; save(); render(); if (embedded) try { parent.guideSetStage(st.stage); } catch (e) {} }));
   box.querySelectorAll("[data-src]").forEach((b) => (b.onclick = () => { st.useMine = b.dataset.src === "mine"; save(); render(); }));
 }
 
+// slot filled from the Path of Building character (not saved by hand)
+const fromPob = (s) => { const c = curStage(); return !!(c && c.isMine && c.items.some((x) => x.slot === s && x.name)); };
 // what is in a slot: the saved item, or the build's / guide's item
 function wornItem(s) {
   const t = gearOf()[s];
@@ -780,12 +792,12 @@ function renderNextBuy(stage, id = "nextBuy", max = 5) {
 }
 
 function renderDetail(stage) {
-  const s = st.sel, it = wornItem(s), up = upgradeFor(s), mine = !!gearOf()[s];
+  const s = st.sel, it = wornItem(s), up = upgradeFor(s), saved = !!gearOf()[s], pob = !saved && fromPob(s), mine = saved || pob;
   it.slot = isIA() ? s : null;
   const like = up && up.stats && isIA();
   // Slot name and the trade searches first, so a search is one tap away.
-  let h = `<h3 style="margin:0 0 4px">${esc(sn(s))}</h3><p class="mute" style="font-size:13px;margin:0 0 10px">${mine ? "Your saved item" : `Nothing saved, showing the ${isIA() ? "guide's" : "build's"} item`}</p>`;
-  h += `<div class="det-head">${like ? `<button class="pri" data-like="${s}">Find items like the upgrade</button>` : ""}<button${like ? "" : ' class="pri"'} data-trade="${s}">${like ? "Any upgrade over mine" : "Find upgrades on trade"}</button>${mine ? `<button data-forget="${s}">Forget</button>` : ""}</div>`;
+  let h = `<h3 style="margin:0 0 4px">${esc(sn(s))}</h3><p class="mute" style="font-size:13px;margin:0 0 10px">${saved ? "Your saved item" : pob ? "From your Path of Building character" : `Nothing saved, showing the ${isIA() ? "guide's" : "build's"} item`}</p>`;
+  h += `<div class="det-head">${like ? `<button class="pri" data-like="${s}">Find items like the upgrade</button>` : ""}<button${like ? "" : ' class="pri"'} data-trade="${s}">${like ? "Any upgrade over mine" : "Find upgrades on trade"}</button>${saved ? `<button data-forget="${s}">Forget</button>` : ""}</div>`;
   h += `<p class="mute" style="font-size:13px;margin:-4px 0 12px">Instant Buyout, cheapest first. ${like ? "\u201cLike the upgrade\u201d = at least 90% as good as the item below. \u201cAny upgrade\u201d = at least 3% better than yours." : "Lists items at least 3% better than yours."}</p>`;
   if (!mine) h += `<div class="up-card"><p style="margin:0">Save your own ${esc(sn(s).toLowerCase())} (paste it in <b>Check an item</b> and press <b>Save as what I wear</b>, or import your PoB code under the gear) to see your next upgrade.</p></div>`;
   else if (up) {
@@ -824,8 +836,10 @@ if (embedded) document.addEventListener("click", (e) => {
 }, true);
 function showLink(btn, url, label) {
   const old = btn.parentNode.querySelector(".extlink"); if (old) old.remove();
-  btn.insertAdjacentHTML("afterend", `<span class="extlink mute" style="font-size:13px;display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a><button type="button" class="sm" data-copy>Copy link</button></span>`);
+  if (!btn.dataset.t0) btn.dataset.t0 = btn.textContent;
+  btn.textContent = "Opened \u2197";
+  setTimeout(() => { btn.textContent = btn.dataset.t0; }, 2500);
+  btn.insertAdjacentHTML("afterend", `<span class="extlink"><button type="button" class="sm" data-copy title="If no tab opened, copy the link and paste it in your browser">Copy link</button></span>`);
   const c = btn.parentNode.querySelector(".extlink [data-copy]");
   c.onclick = async () => { try { await navigator.clipboard.writeText(url); c.textContent = "Copied, paste it in your browser"; } catch (e) { c.textContent = "Copy failed"; } };
 }
@@ -1098,7 +1112,7 @@ function quickCheck(text) {
     }
     if (best && (best.r.tone === "great" || best.r.tone === "good" || best.r.tone === "mixed")) {
       const r = best.r;
-      out.innerHTML = box(r.tone, r.tone === "mixed" ? "Keep: upgrade, fix resistances" : "Keep: upgrade", `${fmt(r.dpsPct, 1)}% damage, ${fmt(r.ehpPct, 1)}% effective HP vs ${esc(best.c.label)}. ${playOnly ? "Open Check an item in the full guide" : "Use the Check an item tab"} to save it as what you wear.`);
+      out.innerHTML = box(r.tone, r.tone === "mixed" ? "Keep: upgrade, fix resistances" : "Keep: upgrade", `${fmt(r.dpsPct, 1)}% damage, ${fmt(r.ehpPct, 1)}% effective HP vs ${esc(best.c.label)}. ${playOnly ? "Open Gear & trade \u203a Check an item" : "Use Check an item"} to save it as what you wear.`);
       return;
     }
   }

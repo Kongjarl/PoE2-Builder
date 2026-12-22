@@ -58,7 +58,7 @@ def test_non_minion_two_buttons(serve, tmp_path):
         return st, bu + "\nBUILD.buttons=2;BUILD.tags=['Path of Exile 2 · 1.0','Warrior','Melee'];"
     out = render(serve(_fixture(str(tmp_path), edit)))
     assert out["errors"] == [], out["errors"]
-    assert "Buttons" in out["text"] and "Minions" not in out["text"].split("Playstyle")[0]
+    assert "Buttons" in out["text"] and "Minions" not in out["text"].split("Path of Exile 2 · 1.0")[-1].split("Playstyle")[0]  # hero tags
 
 
 def test_narrow_screen(serve, tmp_path):
