@@ -159,6 +159,13 @@ details.more{margin-top:22px;border:1px solid var(--line);border-radius:12px;pad
 details.more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
 details.more[open]{padding-bottom:16px}
 #gearDetail{scroll-margin-top:84px}
+.sumg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sumg>div{background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.sumg small{color:var(--mute,#9a9088);font-size:12px}.sumg b{font-size:20px}.sumg span{font-size:12px}
+@media(max-width:600px){.sumg{grid-template-columns:repeat(2,1fr)}}
+.rsl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.rs{font-size:13px;padding:3px 8px;border-radius:12px;background:rgba(255,255,255,.05)}.rs.low{background:rgba(220,60,40,.25);color:#ffb0a0}
+#play .sumg{grid-template-columns:repeat(4,1fr);gap:6px}#play .sumg>div{padding:6px 8px}#play .sumg b{font-size:17px}#play .sumg span{display:none}#play .rsl{margin-top:6px}
+#play .nb li{flex-wrap:nowrap;gap:8px}#play .nb-n{min-width:0;font-size:13px}#play .nb-n small{display:none}#play .card>p.mute{display:none}#play h3{font-size:16px}
+#playPaste{min-height:0;height:64px}
+.warns{margin:8px 0 0;padding-left:18px;font-size:13px;color:#ffb0a0}
 .nb{margin:0;padding-left:22px;display:grid;gap:8px}.nb li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nb-n{flex:1;min-width:180px;font-size:14px}
 .det-head{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 </style>
@@ -210,9 +217,21 @@ details.more[open]{padding-bottom:16px}
 </div></div>
 
 <main class="wrap">
+<section id="play">
+  <p class="mute" style="font-size:13px;margin:0 0 10px">Everything you need while playing on one screen. Change the stage at the top of the guide.</p>
+  <div class="card" id="playSum" style="margin-bottom:12px"></div>
+  <div class="card" id="playBuy" style="margin-bottom:12px"></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">Quick check</h3>
+    <p class="mute" style="font-size:13px;margin:0 0 8px">Paste an item or a waystone (Ctrl+C in game). Items open in Check an item, waystones in Waystones.</p>
+    <textarea id="playPaste" rows="3" placeholder="Paste an item or a waystone" style="width:100%"></textarea>
+  </div>
+</section>
+
 <section id="gear">
   <div class="sh"><h2>My gear</h2><button id="clearGear">Forget all</button></div>
   <p class="mute" style="font-size:14px;margin-top:0">Tap a slot to see the item, its next upgrade and trade searches for it. Dashed slots have nothing saved and show the build's item.</p>
+  <div class="card" id="charSum" style="margin-bottom:16px"></div>
   <div class="card" id="nextBuy" style="margin-bottom:16px"></div>
   <div class="wear"><div class="dollc" id="doll"></div><div id="gearDetail"></div></div>
   <details class="more" id="gearSetup">
@@ -257,6 +276,12 @@ details.more[open]{padding-bottom:16px}
 <section id="maps">
   <div class="sh"><h2>Waystone mods</h2><span class="mute">PoE2 1.0 mod list, damage from Path of Building at stage 06</span></div>
   <p>Hover a waystone and read its mods. Skip the red ones or swap the map, take care on the yellow ones. Most of your damage is elemental from the Vaal Guards' grenades, and Elemental Weakness from the Demon Magus is a big part of it.</p>
+  <div class="card" style="margin-bottom:14px">
+    <h3 style="margin:0 0 6px">Check a waystone</h3>
+    <p class="mute" style="font-size:13px;margin:0 0 8px">Hover the waystone in game, press Ctrl+C, then paste here (or Ctrl+V anywhere on this page).</p>
+    <textarea id="wsPaste" rows="4" placeholder="Item Class: Waystones&#10;Rarity: Rare&#10;..." style="width:100%"></textarea>
+    <div id="wsOut" aria-live="polite"></div>
+  </div>
   <div id="mapList" class="maps"></div>
 </section>
 
@@ -349,9 +374,9 @@ const onPages = /github\.io$/.test(location.hostname);
 const embedded = (() => { try { return !!(window.frameElement && window.frameElement.id === "toolsFrame"); } catch (e) { return false; } })();
 if (embedded) document.documentElement.classList.add("embed");
 window.setToolsStage = (i) => { if (st.stage !== i && STAGES[i]) { st.stage = i; save(); render(); } };
-window.toolsPaste = (t) => { st.text = t; $("paste").value = t; save(); showTab("checker"); render(); };
+window.toolsPaste = (t) => { if (/Item Class:\s*Waystones?/i.test(t)) { st.ws = t; $("wsPaste").value = t; save(); showTab("maps"); renderWaystone(); return; } st.text = t; $("paste").value = t; save(); showTab("checker"); render(); };
 /* ---------- tabs: one tool at a time ---------- */
-const TABS = [["gear", "My gear"], ["checker", "Check an item"], ["levelling", "What's next"], ["crafting", "Crafting"], ["maps", "Waystones"], ["endgame", "Endgame"], ["filter", "Loot filter"], ["how", "How it counts"]];
+const TABS = [["play", "Play"], ["gear", "My gear"], ["checker", "Check an item"], ["levelling", "What's next"], ["crafting", "Crafting"], ["maps", "Waystones"], ["endgame", "Endgame"], ["filter", "Loot filter"], ["how", "How it counts"]];
 document.documentElement.classList.add("tabbed");
 $("tabs").innerHTML = TABS.map(([id, t]) => `<button role="tab" data-tab="${id}" aria-controls="${id}">${t}</button>`).join("");
 $("tabs").setAttribute("role", "tablist");
@@ -434,8 +459,9 @@ $("cmpGuide").onclick = () => setMode("guide");
 $("clear").onclick = () => { st.text = ""; $("paste").value = ""; save(); render(); $("paste").focus(); };
 $("paste").addEventListener("input", () => { st.text = $("paste").value; save(); render(); });
 document.addEventListener("paste", (e) => {
-  if (e.target === $("paste")) return;
+  if (e.target === $("paste") || e.target === $("wsPaste")) return;
   const t = e.clipboardData && e.clipboardData.getData("text");
+  if (t && /Item Class:\s*Waystones?/i.test(t)) { e.preventDefault(); window.toolsPaste(t); return; }
   if (t && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); st.text = t; $("paste").value = t; save(); render(); }
 });
 $("clearGear").onclick = () => { if (isIA()) st.gear = {}; else st.gearB[st.build] = {}; save(); render(); };
@@ -592,7 +618,53 @@ function renderGear(stage) {
   }).join("")}</div>`;
   $("doll").querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.s; save(); renderGear(stage); if (innerWidth < 760) $("gearDetail").scrollIntoView({ block: "start", behavior: "smooth" }); }));
   renderDetail(stage);
+  renderSummary(stage);
   renderNextBuy(stage);
+  renderSummary(stage, "playSum");
+  renderNextBuy(stage, "playBuy", 3);
+}
+
+// Character summary: all saved items against the guide's items for the same slots, counted at once
+// (same model as the item checker), so resistances, Spirit and army size show for the whole set.
+function addStats(a, b) {
+  for (const k of Object.keys(b)) {
+    if (k === "res") for (const e of Object.keys(b.res)) a.res[e] = (a.res[e] || 0) + (b.res[e] || 0);
+    else if (typeof b[k] === "number") a[k] = (a[k] || 0) + b[k];
+  }
+  return a;
+}
+function renderSummary(stage, id = "charSum") {
+  const box = $(id); if (!box) return;
+  if (!isIA()) { box.hidden = true; return; }
+  box.hidden = false;
+  const G = gearOf(), saved = Object.keys(G).filter((s) => G[s]);
+  const mine = C.statsOf([], {}), guide = C.statsOf([], {});
+  let n = 0;
+  for (const s of saved) {
+    const g = stage.items.find((x) => x.slot === s);
+    try { addStats(mine, C.statsOfParsed(C.parseItem(G[s]))); if (g) addStats(guide, C.statsOfGuide(g)); n++; } catch (e) {}
+  }
+  const r = C.compare(mine, guide, stage);
+  const tag = "stage " + String(st.stage + 1).padStart(2, "0");
+  const units = stage.unitCount + (n ? r.ars : 0);
+  const dps = n ? r.dpsAfter : stage.dps, life = stage.life + (n ? r.life : 0), es = stage.es + (n ? r.es : 0);
+  const left = n ? r.spiritLeftAfter : stage.spiritLeft;
+  const res = ["Fire", "Cold", "Lightning", "Chaos"].map((e) => {
+    const v = Math.round(n ? r.res[e].total : stage.res[e]);
+    const bad = e !== "Chaos" && v < 75;
+    return `<span class="rs${bad ? " low" : ""}" title="${e} resistance${bad ? ": below the 75% cap" : ""}">${e === "Lightning" ? "Light" : e} ${v}%</span>`;
+  }).join("");
+  const big = (v) => v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e4 ? Math.round(v / 1e3) + "k" : Math.round(v).toLocaleString("en");
+  box.innerHTML = `<h3 style="margin:0 0 4px">${n ? "Your character" : "The guide's character"} at ${tag}</h3>
+    <p class="mute" style="font-size:13px;margin:0 0 10px">${n ? `Your ${n} saved item${n === 1 ? "" : "s"} counted against the guide's items, with the guide's tree and gems.` : "Save your gear (import your PoB code in My gear) to see your own numbers here."}</p>
+    <div class="sumg">
+      <div><small>Damage</small><b>${big(dps)}</b>${n ? `<span class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}% vs guide</span>` : ""}</div>
+      <div><small>Life + ES</small><b>${big(life + es)}</b>${n ? `<span class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}% vs guide</span>` : ""}</div>
+      <div><small>${esc(stage.units || "Army")}</small><b>${units}</b>${n && r.ars ? `<span class="${cls(r.ars)}">${fmt(r.ars)} vs guide</span>` : ""}</div>
+      <div><small>Spirit left</small><b>${Math.round(left)}</b><span class="mute">next ${esc(stage.unit || "unit")} costs ${Math.round(r.unitCost)}</span></div>
+    </div>
+    <div class="rsl">${res}</div>
+    ${n && r.warn.length ? `<ul class="warns">${r.warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`;
 }
 
 // what is in a slot: the saved item, or the build's / guide's item
@@ -654,8 +726,8 @@ function upgradeFor(s) {
 }
 // "Buy this next": for every gear slot, the next guide item that beats what you wear (saved item, or the
 // guide's item for your stage if nothing is saved), ranked by damage plus a third of the effective HP gain.
-function renderNextBuy(stage) {
-  const box = $("nextBuy"); if (!box) return;
+function renderNextBuy(stage, id = "nextBuy", max = 5) {
+  const box = $(id); if (!box) return;
   if (!isIA()) { box.hidden = true; return; }
   box.hidden = false;
   const rows = [];
@@ -673,11 +745,11 @@ function renderNextBuy(stage) {
     }
   }
   rows.sort((a, b) => b.score - a.score);
-  const top = rows.slice(0, 5);
+  const top = rows.slice(0, max);
   box.innerHTML = `<h3 style="margin:0 0 4px">Buy this next</h3><p class="mute" style="font-size:13px;margin:0 0 10px">Biggest gains first, from ${Object.keys(gearOf()).length ? "your saved gear" : "the guide's gear at this stage"} to the guide's next better item. Spirit counts as ${esc(stage.units || "minions")}.</p>` +
     (top.length ? `<ol class="nb">${top.map((x) => `<li><button class="sm" data-sel="${x.s}">${esc(sn(x.s))}</button><span class="nb-n"><b class="${cls(x.r.dpsPct)}">${fmt(x.r.dpsPct, 1)}%</b> damage · <span class="${cls(x.r.ehpPct)}">${fmt(x.r.ehpPct, 1)}%</span> EHP${x.r.ars ? ` · ${fmt(x.r.ars)} ${esc(Math.abs(x.r.ars) === 1 ? stage.unit : stage.units)}` : ""}<small class="mute"> stage ${String(x.i + 1).padStart(2, "0")} item${x.r.warn.length ? " · check resistances" : ""}</small></span><button class="sm" data-nbtrade="${x.s}">Search ↗</button></li>`).join("")}</ol>`
       : `<p style="margin:0">Nothing in the guide beats your gear from this stage on. Use the trade buttons on each slot for better rares.</p>`);
-  box.querySelectorAll("[data-sel]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.sel; save(); renderGear(stage); $("gearDetail").scrollIntoView({ block: "start", behavior: "smooth" }); }));
+  box.querySelectorAll("[data-sel]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.sel; save(); showTab("gear"); renderGear(stage); $("gearDetail").scrollIntoView({ block: "start", behavior: "smooth" }); }));
   box.querySelectorAll("[data-nbtrade]").forEach((b) => { const x = top.find((y) => y.s === b.dataset.nbtrade);
     // same search as the guide's item card: uniques by name, rares at least 90% as good as that item
     wireExt(b, () => window.toolsGuideTradeUrl(x.s, x.i, x.g.name, x.g.rar, x.g.base).then((url) => (url ? { url } : null)), "Open the search again"); });
@@ -922,6 +994,59 @@ const MAPMODS = [
   ["ok", "Patches of ignited, chilled or shocked ground", "Fire resistance is overcapped; Thawing and Grounding charms cover the rest."],
   ["ok", "Players have less cooldown recovery", "Only your own skills. The Vaal Guards' grenade cooldown is not affected (checked in Path of Building)."],
 ];
+// Waystone checker: match each pasted mod line, sum the damage cost (PoB numbers above, scaled by the roll)
+const WSRULES = [
+  [/(\d+)% Monster Elemental Resistances/i, "skip", (v) => -0.3 * v, "Monster elemental resistances"],
+  [/(\d+)% less effect of Curses on Monsters/i, "skip", (v) => -0.22 * v, "Less curse effect"],
+  [/-?(\d+)% maximum Player Resistances/i, "skip", null, "Lower max resistances"],
+  [/less Recovery Rate of Life and Energy Shield/i, "skip", null, "Less life and ES recovery"],
+  [/Penetrates (\d+)% Elemental Resistances/i, "care", null, "Monster elemental penetration"],
+  [/Damage as Extra (Chaos|Cold|Fire|Lightning)/i, "care", null, "Monster extra damage"],
+  [/increased Critical Hit Chance/i, "care", null, "Monster crit chance"],
+  [/(\d+)% more Monster Life/i, "care", (v) => (100 / (100 + v) - 1) * 100, "More monster life"],
+  [/(\d+)% of maximum Life as Extra maximum Energy Shield/i, "care", (v) => (100 / (100 + v) - 1) * 100, "Monster energy shield"],
+  [/Monsters are Evasive/i, "care", null, "Evasive monsters"],
+  [/increased (Attack|Cast|Movement) Speed/i, "care", null, "Faster monsters"],
+  [/increased Monster Damage/i, "care", null, "More monster damage"],
+  [/Cursed with Elemental Weakness/i, "care", null, "Elemental Weakness on you"],
+  [/reduced Flask Charges/i, "care", null, "Fewer flask charges"],
+];
+function checkWaystone(text) {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const found = [], bonus = [];
+  let dmg = 1;
+  for (const l of lines) {
+    if (/^(Item Quantity|Item Rarity|Waystone Drop Chance|Monster Pack Size|Magic Monsters|Rare Monsters|Revives Available)[^:]*:/i.test(l)) { bonus.push(l); continue; }
+    for (const [re, tone, f, name] of WSRULES) {
+      const m = l.match(re); if (!m) continue;
+      const pct = f && m[1] && /\d/.test(m[1]) ? f(+m[1]) : 0;
+      if (pct) dmg *= 1 + pct / 100;
+      found.push({ l, tone, name, pct }); break;
+    }
+  }
+  const skip = found.filter((x) => x.tone === "skip"), care = found.filter((x) => x.tone === "care");
+  const loss = (dmg - 1) * 100;
+  let verdict, t;
+  if (skip.length >= 2 || loss <= -15) { verdict = "Avoid: run another waystone"; t = "bad"; }
+  else if (skip.length) { verdict = "Run it with care, or swap the red mod with a Chaos Orb"; t = "mixed"; }
+  else if (care.length >= 3) { verdict = "Run it, watch your minions"; t = "mixed"; }
+  else { verdict = "Run it"; t = "great"; }
+  return { found, bonus, loss, verdict, t, lines };
+}
+function renderWaystone() {
+  const text = st.ws || "", out = $("wsOut");
+  if (!text.trim()) { out.innerHTML = ""; return; }
+  if (!/Waystone/i.test(text)) { out.innerHTML = `<p class="mute" style="margin:8px 0 0">That doesn't look like a waystone. Copy one with Ctrl+C in game.</p>`; return; }
+  const r = checkWaystone(text);
+  out.innerHTML = `<div class="verdict ${r.t}" style="margin-top:10px"><b>${esc(r.verdict)}</b>${r.loss < -0.5 ? `<span> · about ${fmt(r.loss, 0)}% effective damage</span>` : ""}</div>
+    ${r.found.length ? `<div class="maps" style="margin-top:8px">${r.found.map((x) => `<div class="mm ${x.tone}"><span class="t">${x.tone === "skip" ? "Bad" : "Careful"}</span><span><b>${esc(x.l)}</b></span><span>${esc(x.name)}${x.pct ? ` · ${fmt(x.pct, 0)}% damage` : ""}</span></div>`).join("")}</div>` : `<p style="margin:8px 0 0">No mods that hurt this build.</p>`}
+    ${r.bonus.length ? `<p class="mute" style="font-size:13px;margin:8px 0 0">${r.bonus.map(esc).join(" · ")}</p>` : ""}`;
+}
+$("playPaste").addEventListener("input", () => { const t = $("playPaste").value; if (/Item Class:|Rarity:/i.test(t)) { $("playPaste").value = ""; window.toolsPaste(t); } });
+$("wsPaste").value = st.ws || "";
+$("wsPaste").addEventListener("input", () => { st.ws = $("wsPaste").value; save(); renderWaystone(); });
+renderWaystone();
+
 $("mapList").innerHTML = MAPMODS.map(([t, m, w]) => `<div class="mm ${t}"><span class="t">${{ skip: "Skip", care: "Careful", ok: "Fine" }[t]}</span><span><b>${esc(m)}</b></span><span>${esc(w)}</span></div>`).join("");
 
 /* filter legend: the label styles used in the .filter files */
