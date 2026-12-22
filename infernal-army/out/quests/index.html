@@ -55,6 +55,10 @@ main{max-width:1240px;margin:0 auto;padding:6px max(3vw,16px) 80px}
 .q{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;transition:border-color .15s,opacity .15s}
 .q:hover{border-color:#4a3d34}
 .q.done{opacity:.5}
+.q.missed{opacity:1;border-color:#b8463c;box-shadow:0 0 0 1px #b8463c inset}.q .flag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(220,70,60,.2);color:#ff9d90}.q .flag.auto{background:rgba(127,214,122,.14);color:#8fe08a}
+.logbox{margin-top:14px;background:rgba(20,17,16,.85);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.logbox summary{cursor:pointer;font-weight:600}.logbox p{font-size:14px;margin:8px 0}.logbox code{font-size:12px;word-break:break-all}
+.logpick{display:inline-flex;align-items:center;gap:8px;margin:6px 0}.logbox select{margin-left:8px;background:var(--s2);color:var(--ink);border:1px solid var(--line2);border-radius:8px;min-height:34px}
+.miss{margin:10px 0 0;padding-left:18px}.miss li{margin:4px 0}.miss a{cursor:pointer}
 .q.done .nm{text-decoration:line-through;text-decoration-color:var(--dim)}
 .ic{width:64px;height:64px;border-radius:8px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1d2a1a,#0a0806 75%);border:1px solid #3c4a30;box-shadow:inset 0 0 18px rgba(0,0,0,.8)}
 .ic img{max-width:54px;max-height:54px;image-rendering:auto}
@@ -94,6 +98,13 @@ html.embed .hero{padding-top:0}html.embed .hero h1,html.embed .hero .lede{displa
   <h1>Side quests and quest items</h1>
   <p class="lede">Every side quest, optional boss and <b>quest item</b> in the Path of Exile 2 1.0 campaign (Acts 1 to 6): where you get it, where to use it, and what it gives you. Tick a card when it's done, and the totals below fill up.</p>
   <div class="tot" id="tot"></div>
+  <details class="logbox" id="logbox"><summary>Fill in from your game log (PC)</summary>
+    <p>Path of Exile 2 writes every zone you enter to <b>Client.txt</b>. Pick that file and the page ticks quests in zones you have been to, and flags important quests you walked past. The file is read here in your browser and is not uploaded anywhere.</p>
+    <p class="mute">Where it is: Steam <code>C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2\logs\Client.txt</code>, standalone <code>C:\Program Files (x86)\Grinding Gear Games\Path of Exile 2\logs\Client.txt</code>.</p>
+    <label class="logpick"><input type="file" id="logFile" accept=".txt,text/plain"></label>
+    <select id="logChar" hidden aria-label="Character"></select>
+    <div id="logOut" aria-live="polite"></div>
+  </details>
   <p class="hint" id="meta"></p>
 </div></section>
 <header class="top">
@@ -164,11 +175,12 @@ function card(e,terms){
   const perm=(e.perm||[]).map(p=>{const[k,n]=p.split(':');return `<span class="pb">${esc(PERM[k](n))}</span>`}).join('');
   const ri=(e.ricons||[]).map(n=>`<img src="${esc(QART[n])}" alt="${esc(n)}" title="${esc(n)}">`).join('');
   const items=(e.items||[]).map(n=>`<span class="it" role="button" tabindex="0" data-item="${esc(n)}">${hl(n,terms)}</span>`).join('');
-  const d=done.has(e.key);
-  return `<article class="q${d?' done':''}" data-key="${esc(e.key)}">${icon(e)}<div>
+  const d=done.has(e.key),mi=LOG.missed.has(e.key)&&!d,au=LOG.auto.has(e.key)&&d;
+  return `<article class="q${d?' done':''}${mi?' missed':''}" data-key="${esc(e.key)}">${icon(e)}<div>
     <div class="hd"><div><h3 class="nm">${hl(e.name,terms)}</h3><div class="zn">${hl(e.zone,terms)}</div></div>
     <span class="ty ${e.type}">${TYPES[e.type]}</span>
     <button class="chk" aria-pressed="${d}" aria-label="Mark ${esc(e.name)} done" title="Done">${CHK}</button></div>
+    ${mi?`<div class="flag">Missed: you left ${esc(ACTS[e.act])} without going to ${esc(e.target)}</div>`:''}${au?`<div class="flag auto">Ticked from your log</div>`:''}
     ${perm?`<div class="perm">${perm}</div>`:''}
     <dl><dt>Get it</dt><dd>${hl(e.get,terms)}</dd><dt>Use it</dt><dd>${hl(e.use,terms)}</dd><dt>Reward</dt><dd class="rw">${hl(e.reward,terms)}${ri?`<span class="ri">${ri}</span>`:''}</dd></dl>
     ${items?`<div class="items">${items}</div>`:''}
@@ -203,6 +215,58 @@ document.addEventListener('keydown',ev=>{if(ev.key==='/'&&document.activeElement
 const m=location.hash.match(/^#q=(.*)/);if(m){st.q=decodeURIComponent(m[1]);$('#q').value=st.q}
 $('#meta').textContent=`Patch ${QDATA.patch}. Checked ${QDATA.updated}. Your ticks are saved in this browser.`;
 addEventListener('claude:export',ev=>ev.detail.setRows('#list',E.map(e=>({Act:ACTS[e.act],Type:TYPES[e.type],Name:e.name,Zone:e.zone,'Get it':e.get,'Use it':e.use,Reward:e.reward,'Quest items':(e.items||[]).join(', '),Note:e.note||'',Done:done.has(e.key)?'yes':''}))));
+/* ---------- game log (Client.txt): zones entered -> ticks and missed quests ---------- */
+// The zone where each quest is done: the last place in its route that is not a town
+const TOWN=/encampment|caravan|hideout|kingsmarch|refuge|ngakanu|\(varric\)|clearfell encampment|ziggurat encampment|plunder's point/i;
+const zkey=z=>norm(z).replace(/^the /,'').replace(/[^a-z0-9' ]/g,'').trim();
+E.forEach(e=>{const route=String(e.zone).replace(/^Act \d+ · /,'').split(/→/).map(x=>x.trim());
+  const opts=[];for(let i=route.length-1;i>=0;i--){const parts=route[i].split(/,| or |\/| and /).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
+    const real=parts.filter(x=>!TOWN.test(x)&&!/several|islands|encounters|altars|dreams|trial of the sekhemas or/i.test(x));if(real.length){opts.push(...real);break}}
+  e.zones=opts.map(zkey);e.target=opts.join(' or ')});
+const ZACT={};E.forEach(e=>{if(e.act<7)String(e.zone).replace(/^Act \d+ · /,'').split(/→|,| or |\/| and /).forEach(z=>{const k=zkey(z.replace(/\(.*?\)/g,''));if(k&&!(k in ZACT))ZACT[k]=e.act})});
+const LOGK='poe2-quests-log';let LOG={auto:new Set(),missed:new Set()};
+try{const o=JSON.parse(localStorage.getItem(LOGK)||'null');if(o)LOG={auto:new Set(o.auto),missed:new Set(o.missed)}}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(LOGK,JSON.stringify({auto:[...LOG.auto],missed:[...LOG.missed]}));localStorage.setItem(LS,JSON.stringify([...done]))}catch(e){}};
+// Lines we use: zone entries ("You have entered X." or "[SCENE] Set Source [X]"), area ids ("Generating level N area "G2_4_1""),
+// and level-ups ("Name (Class) is now level N") to tell characters apart. Read in chunks: the file can be hundreds of MB.
+async function readLog(file){
+  const ev=[];const dec=new TextDecoder();let rest='';const CH=8<<20;
+  const scan=line=>{let m;
+    if((m=line.match(/: (\S+) \(([^)]+)\) is now level (\d+)/)))ev.push({t:'lvl',name:m[1],cls:m[2],lvl:+m[3]});
+    else if((m=line.match(/You have entered (.+?)\.\s*$/))||(m=line.match(/\[SCENE\] Set Source \[(.+?)\]/)))ev.push({t:'zone',z:m[1]});
+    else if((m=line.match(/Generating level (\d+) area "([^"]+)"/)))ev.push({t:'area',id:m[2],lvl:+m[1]})};
+  for(let o=0;o<file.size;o+=CH){const txt=rest+dec.decode(await file.slice(o,o+CH).arrayBuffer(),{stream:o+CH<file.size});const lines=txt.split(/\r?\n/);rest=lines.pop();lines.forEach(scan);
+    $('#logOut').textContent=`Reading… ${Math.min(100,Math.round((o+CH)/file.size*100))}%`}
+  if(rest)scan(rest);return ev}
+let EV=null;
+function chars(ev){const C=new Map();ev.forEach((x,i)=>{if(x.t==='lvl'){const c=C.get(x.name)||{name:x.name,cls:x.cls,first:i,last:i,lvl:0};c.last=i;c.lvl=Math.max(c.lvl,x.lvl);if(x.lvl<=2)c.first=Math.min(c.first,i);C.set(x.name,c)}});return [...C.values()].sort((a,b)=>b.last-a.last)}
+function applyLog(){
+  if(!EV)return;const cs=chars(EV),sel=$('#logChar');
+  let from=0,to=EV.length,who='';
+  if(cs.length){sel.hidden=false;if(!sel.options.length)sel.innerHTML=cs.map(c=>`<option value="${esc(c.name)}">${esc(c.name)} (${esc(c.cls)}, level ${c.lvl})</option>`).join('');
+    const c=cs.find(x=>x.name===sel.value)||cs[0];who=`${c.name}, level ${c.lvl}`;
+    // this character's part of the log: from its first level-up to the next character's level-up after its last one
+    from=Math.max(0,c.first-50);const nextOther=EV.findIndex((x,i)=>i>c.last&&x.t==='lvl'&&x.name!==c.name);to=nextOther<0?EV.length:nextOther}
+  const seen=new Set();let maxAct=0;
+  for(let i=from;i<to;i++){const x=EV[i];
+    if(x.t==='zone'){const k=zkey(x.z);seen.add(k);if(ZACT[k])maxAct=Math.max(maxAct,ZACT[k])}
+    else if(x.t==='area'){const m=x.id.match(/^G(\d)_/);if(m)maxAct=Math.max(maxAct,+m[1])}}
+  // the act you are in now does not count as left behind
+  const last=[...EV.slice(from,to)].reverse().find(x=>x.t==='zone'&&ZACT[zkey(x.z)]);const curAct=last?ZACT[zkey(last.z)]:maxAct;
+  for(const k of LOG.auto)if(!LOG.missed.has(k))done.delete(k);
+  LOG={auto:new Set(),missed:new Set()};
+  for(const e of E){if(!e.zones.length||e.act===7)continue;const been=e.zones.some(z=>seen.has(z));
+    if(been&&!done.has(e.key)){done.add(e.key);LOG.auto.add(e.key)}
+    else if(!been&&!done.has(e.key)&&e.perm&&e.perm.length&&e.act<curAct)LOG.missed.add(e.key)}
+  saveLog();render();
+  const miss=E.filter(e=>LOG.missed.has(e.key));
+  $('#logOut').innerHTML=seen.size?`<p>${who?esc(who)+': ':''}${seen.size} zones found, furthest Act ${maxAct||'?'}. Ticked <b>${LOG.auto.size}</b> quests in zones you have been to. Untick any you skipped.</p>`+
+    (miss.length?`<p><b style="color:#ff9d90">${miss.length} important quest${miss.length>1?'s':''} missed</b> (permanent rewards in acts you have left):</p><ul class="miss">${miss.map(e=>`<li><a data-q="${esc(e.name)}">${esc(e.name)}</a> · ${esc(ACTS[e.act])} · ${(e.perm||[]).map(p=>{const[k,n]=p.split(':');return esc(PERM[k](n))}).join(', ')}</li>`).join('')}</ul>`:'<p>No important quests missed so far.</p>')
+    :`<p>No zone lines found in that file. Is it Client.txt from the Path of Exile 2 logs folder? If it is, send it to Claude so the reader can be fixed.</p>`;
+  $('#logOut').querySelectorAll('[data-q]').forEach(a=>a.onclick=()=>setQ(a.dataset.q))}
+$('#logFile').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;$('#logChar').innerHTML='';$('#logChar').hidden=true;
+  try{EV=await readLog(f);applyLog()}catch(err){$('#logOut').textContent='Could not read that file: '+err.message}});
+$('#logChar').addEventListener('change',applyLog);
 render();
 </script>
 </body>
