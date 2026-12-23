@@ -1,5 +1,7 @@
 local path = arg[1]
 dofile("HeadlessWrapper.lua")
+-- The grenade Vaal Guard costs 32 Spirit in game (checked by Mads 2026-12-23); PoB 0.27 still has 50.
+data.spectres["Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving"].spectreReservation = 32
 local f = assert(io.open(path, "r")); local xml = f:read("*a"); f:close()
 loadBuildFromXML(xml)
 local o = build.calcsTab.mainOutput

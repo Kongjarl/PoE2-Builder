@@ -14,6 +14,12 @@ ENV = dict(os.environ, LUA_PATH="../runtime/lua/?.lua;../runtime/lua/?/init.lua;
 PD = os.path.join(HERE, "..", "..", "pob")
 
 
+# The shared codes carry "+N to Spirit" to make up for PoB's old Vaal Guard cost. pob_stats.lua sets the real
+# cost instead, so that line has to go or Spirit would be counted twice.
+VG_COST = 32  # also set in pob_stats.lua
+SPIRIT_FIX = re.compile(r'\s*<Input name="customMods" string="\+\d+ to Spirit" />')
+
+
 def run(xml, driver="pob_stats.lua"):
     fd, p = tempfile.mkstemp(suffix=".xml"); os.write(fd, xml.encode()); os.close(fd)
     try:
@@ -75,7 +81,7 @@ TESTS = {
 
 def stage(i, xml=None):
     if xml is None:
-        xml = open(os.path.join(PD, "stage%02d.xml" % i), encoding="utf-8").read()
+        xml = SPIRIT_FIX.sub("", open(os.path.join(PD, "stage%02d.xml" % i), encoding="utf-8").read())
     jobs = {"base": xml, "ars": ars_plus(xml)}
     jobs.update({k: with_mods(xml, [m]) for k, (m, _) in TESTS.items()})
     ullr = "25% increased Reservation Efficiency of Skills which create Undead Minions"
@@ -107,6 +113,11 @@ def stage(i, xml=None):
         "ullr": (-d("noullr", "SpiritUnreserved")) if "noullr" in r else None,
         "items": items,
     }
+    if out["unitLvl"] == "spectre":
+        # Reservation model for the checker: efficiency factor and Spirit reserved before it. Taken from the known base
+        # cost, because PoB rounds each Guard's cost and that error times 20 Guards spoils the +10% efficiency test.
+        out["resvX"] = VG_COST / out["arsCost"]
+        out["resvB"] = (b["Spirit"] - b["SpiritUnreserved"]) * out["resvX"]
     print(i, out["dps"], {k: round(v * dps) for k, v in out["w"].items()}, "lvl x%.3f" % out["lvlMult"], flush=True)
     return out
 

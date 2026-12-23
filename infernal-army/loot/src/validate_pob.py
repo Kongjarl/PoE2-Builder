@@ -1,7 +1,7 @@
 # Checks the item checker against full PoB item swaps: python3 -I validate_pob.py && node validate_pob.js
 import json,re,subprocess,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from make_data import run
+from make_data import SPIRIT_FIX, run
 PD=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","pob")
 CLS={"Amulet":"Amulets","Helmet":"Helmets","Weapon 1":"Sceptres","Boots":"Boots","Ring 1":"Rings","Body Armour":"Body Armours","Gloves":"Gloves","Belt":"Belts","Jewel":"Jewels","Weapon 2":"Crest Shields"}
 CASES=[
@@ -20,7 +20,7 @@ def slot_item(xml,slot):
     m=re.search(r'<Slot name="%s" itemId="(\d+)"'%re.escape(slot),xml); return m.group(1)
 res=[]
 for st,slot,base,imp,mods in CASES:
-    xml=open(f"{PD}/stage{st:02d}.xml").read()
+    xml=SPIRIT_FIX.sub("",open(f"{PD}/stage{st:02d}.xml").read())
     iid=slot_item(xml,slot)
     raw="\nRarity: RARE\nTest Item\n%s\nQuality: 20\nImplicits: %d\n%s\n"%(base,len(imp),"\n".join(imp+mods))
     new=re.sub(r'(<Item id="%s"[^>]*>).*?(</Item>)'%iid,lambda m:m.group(1)+raw+m.group(2),xml,count=1,flags=re.S)
