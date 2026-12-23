@@ -1,7 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <PathOfBuilding2>
   <Build targetVersion="0_1" viewMode="TREE" level="60" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" characterLevelAutoMode="true"><Spectre id="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" /></Build>
-  <Notes>^xE8B86B23 DEC 2026 | VAAL GUARDS COST 32 SPIRIT^7
+  <Notes>^xE8B86B23 DEC 2026 | PATCH 1.0.1: FIRESTARTER^7
+- Stages 04 to 07 take Firestarter (4 points). Since 1.0.1 enemies you ignite have -15% fire resistance, and Flame Wall ignites.
+- It replaces 2 Minion Attack and Cast Speed nodes at every stage, plus Dampening Shield and the node before it at 04, or Hallowed and the node before it at 05 to 07.
+- Path of Building 0.27 still has the old -5%, so Custom Modifiers has a "-10% to Fire Resistance" line, and the enemy is set to Ignited. Delete that line once Path of Building shows -15% on the node.
+
+^xE8B86B23 DEC 2026 | VAAL GUARDS COST 32 SPIRIT^7
 - The grenade Vaal Guard costs 32 Spirit in game (Mads checked). Path of Building 0.27 still says 50.
 - 04: 8 Guards. 05: 17. 06/08: 20 Guards + 1 Skeletal Sniper (its only job is one more minion type for Muster). 07/09: 21.
 - Stages 04 to 07 have a "+ Spirit" line under Configuration, Custom Modifiers. It only makes up for the old cost, so ignore the total Spirit shown here. Delete that line once Path of Building shows 32.
@@ -254,7 +259,7 @@ Quest data and Fortress I checked 12 Dec 2026; user-facing rewards are not neces
 PoB 0.25.0.
 </Notes>
   <Tree activeSpec="1">
-    <Spec title="04 | Campaign | 75 points" treeVersion="1_0" classId="1" ascendClassId="1" classInternalId="1" ascendancyInternalId="Witch1" secondaryAscendClassId="0" nodes="95,517,752,1433,1755,1826,1928,2254,3443,3823,4739,8357,8737,8983,9065,9642,10192,10320,10742,11048,11679,13174,14033,14548,15358,15782,15885,17501,17754,18845,22314,22783,22821,23382,23880,29148,30979,31238,33240,33612,34058,34840,36286,36507,37594,38972,39037,39470,40200,40783,41130,41905,41965,41991,44495,44733,46358,47155,47420,48552,50104,51184,53675,54036,54632,54814,55180,56284,56935,56956,57710,59376,59498,60230,60685,61026,61842,63545,64653,34570,46213,17386,49308,14354,49123,9654" masteryEffects="">
+    <Spec title="04 | Campaign | 75 points" treeVersion="1_0" classId="1" ascendClassId="1" classInternalId="1" ascendancyInternalId="Witch1" secondaryAscendClassId="0" nodes="95,752,1433,1755,1826,2254,3443,3823,4739,8357,8737,8983,9065,9654,10192,10320,10742,11048,11679,13174,14033,14354,14548,15358,15782,15885,17386,17501,17754,18845,22314,22783,22821,23382,23880,29148,30979,31238,33240,33612,34058,34570,34840,36286,36507,37594,38300,38972,39037,39470,39716,40200,40783,41130,41905,41965,41991,44495,44733,46213,46358,47155,47420,48552,49123,49308,50104,51184,53675,54036,54632,54814,54911,55180,56935,56956,57373,57710,59376,59498,60230,60685,61026,61842,63545,64653" masteryEffects="">
       <Sockets />
       <Overrides>
         <AttributeOverride strNodes="1433,1826,29148,50104,56935,59376" dexNodes="39037,44733" intNodes="11679,15782,15885,23382,30979,31238,34058,34840,40783,44495,46358,48552,57710,60685" />
@@ -422,7 +427,9 @@ Implicits: 1
     </Skills>
   <Config activeConfigSet="1">
     <ConfigSet id="1" title="04 | Campaign | 75 points">
-      <Input name="customMods" string="+123 to Spirit" />
+      <Input name="customMods" string="+123 to Spirit
+Nearby Enemies have -10% to Fire Resistance" />
+      <Input name="conditionEnemyIgnited" boolean="true" />
       <Input name="enemyIsBoss" string="None" />
       <Input name="questInterlude 2Khari CrossingMolten Shrine" boolean="false" />
       <Input name="questInterlude 3Kriar VillageLythara" boolean="false" />

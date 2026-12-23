@@ -4,10 +4,11 @@ Re-run after the stage codes change. A pobb.in link always keeps the build it wa
 code gets a new link; links whose build is unchanged are kept. Every link is read back and compared.
 Path of Building (tools/setup_pob.sh, in ~/pob2 at the guide's version) adds the level and calculated stats,
 otherwise the pobb.in page shows 1 life and -60% resistances.
-Anyone with a link can open it, so "(for <name>)" in the build notes is left out of the uploaded copy."""
+Anyone with a link can open it, so the owner's name in the build notes is left out of the uploaded copy."""
 import base64, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request, zlib
 
 UA = "poe2-build-guide/1.0"
+NAMES = ("Mads", "Kongjarl")  # never in a shared build
 HERE = os.path.dirname(os.path.abspath(__file__))
 POB_SRC = os.path.expanduser("~/pob2/src")
 ENV = dict(os.environ, LUA_PATH="../runtime/lua/?.lua;../runtime/lua/?/init.lua;;",
@@ -33,6 +34,10 @@ def build_element(xml):
 
 def public_xml(code):
     xml = re.sub(r" \(for \w+\)", "", unpack(code))
+    xml = re.sub(r"\((?:%s) checked\)" % "|".join(NAMES), "(checked)", xml)
+    left = [n for n in NAMES if n.lower() in xml.lower()]
+    if left:
+        raise SystemExit("the build still names %s: take it out of the notes before sharing" % ", ".join(left))
     # pobb.in refuses builds with items after an item set, so move the item sets last (PoB ignores the order)
     sets = re.findall(r"\s*<ItemSet\b[^>]*[^/]>.*?</ItemSet>", xml, re.S)
     for s in sets:
