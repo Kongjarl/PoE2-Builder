@@ -675,8 +675,8 @@ const shareUrl=(i)=>{const P=typeof PBIN!=='undefined'?PBIN:{};const k=i<0?'all'
  return BUILD.share?`https://kongjarl.github.io/PoE2-Builder/pob/#${BUILD.share}${i<0?'':i+1}`:''};
 if(BUILD.share){const b=$('shareTop');b.hidden=false;b.onclick=async()=>{const u=shareUrl(stage);try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch(e){prompt('Copy this link',u)}setTimeout(()=>b.textContent='Share',1800)};
  $('allp').insertAdjacentHTML('afterend','<p class="mute" style="font-size:14px" id="shareP"></p>')}
-function shareP(){const el=$('shareP');if(!el)return;const a=shareUrl(-1),one=shareUrl(stage);
- el.innerHTML=`Short links to share: <a href="${esc(a)}" target="_blank" rel="noopener">all stages</a> · <a href="${esc(one)}" target="_blank" rel="noopener">${esc(stName(stage))}</a>${/pobb\.in/.test(a)?' (Path of Building imports these links directly)':' (a page with a Copy button)'}.`}
+function shareP(){const el=$('shareP');if(!el)return;const l=(i,t)=>`<a href="${esc(shareUrl(i))}" target="_blank" rel="noopener"${i==stage?' aria-current="true"':''}>${esc(t)}</a>`;
+ el.innerHTML=`Short links to share: ${[l(-1,'all stages'),...BUILD.stages.map((s,i)=>l(i,`0${i+1} ${s[0]}`))].join(' · ')}. ${/pobb\.in/.test(shareUrl(-1))?'Path of Building imports these links directly: paste one in Import/Export Build.':'Each opens a page with a Copy button.'}`}
 /* ---------- toc highlight ---------- */
 const secs=[...document.querySelectorAll('main section')];
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}},{rootMargin:'-30% 0px -60% 0px'});
