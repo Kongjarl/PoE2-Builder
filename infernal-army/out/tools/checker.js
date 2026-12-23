@@ -137,6 +137,7 @@
   // Spirit gained from a change in undead reservation efficiency. Solved from two PoB runs per stage:
   // +10% efficiency (resv10) and, where the guide wears Bones of Ullr, removing its 25% (ullr).
   function resvModel(st) {
+    if (st.resvX) return { x: st.resvX, B: st.resvB };
     if (st.ullr && st.resv10 > 0) {
       // B(1/x - 1/(x+.1)) = resv10 ; B(1/(x-.25) - 1/x) = ullr
       let lo = 0.3, hi = 5;

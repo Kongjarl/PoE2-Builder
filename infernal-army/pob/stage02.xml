@@ -1,9 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
 <PathOfBuilding2>
   <Build targetVersion="0_1" viewMode="TREE" level="22" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1" characterLevelAutoMode="true"><Spectre id="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" /></Build>
-  <Notes>^xE8B86B20 DEC 2026 | GRENADE VAAL GUARDS (PoB 0.27.0)^7
+  <Notes>^xE8B86B23 DEC 2026 | VAAL GUARDS COST 32 SPIRIT^7
+- The grenade Vaal Guard costs 32 Spirit in game (Mads checked). Path of Building 0.27 still says 50.
+- 04: 8 Guards. 05: 17. 06/08: 20 Guards + 1 Skeletal Sniper (its only job is one more minion type for Muster). 07/09: 21.
+- Stages 04 to 07 have a "+ Spirit" line under Configuration, Custom Modifiers. It only makes up for the old cost, so ignore the total Spirit shown here. Delete that line once Path of Building shows 32.
+
+^xE8B86B20 DEC 2026 | GRENADE VAAL GUARDS (PoB 0.27.0)^7
 - Vaal Guards are now set to their grenade skill (Explosive Grenade) in PoB. Before, PoB used their melee punch, which hid most of their damage.
-- 04: 5 Vaal Guards replace the 6 Arsonists after Utzaal. 05: 10 Guards. 06/08: 12 Guards + 1 Arsonist. 07/09: 13 Guards.
+- From stage 04 the Guards replace the Arsonists, after Utzaal.
 - Guard link: Fire Attunement, Feeding Frenzy II, Heavy Projectiles II, Chaos Attunement, Muster (05 drops Heavy Projectiles).
 - Premium Prism of Belief: +3 Summon Spectre Skills instead of Arsonist.
 - Concentrated Area adds ~12% single-target but halves grenade area: boss-only swap. Controlled Destruction shows big numbers in PoB but cannot support attacks: do not use.

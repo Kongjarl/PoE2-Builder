@@ -26,8 +26,8 @@ def grp(x,first,count,incl=True,enabled=None):
         if enabled is not None: h2=re.sub(r' enabled="[^"]*"',' enabled="%s"'%enabled,h2,count=1)
         return g.replace(h,h2,1)
     return re.sub(r'<Skill [^>]*>.*?</Skill>',f,x,flags=re.S)
-def build(v,a,ew=False):
-    y=grp(x,"Spectre: Vaal Guard",v); y=grp(y,"Skeletal Arsonist",a); y=grp(y,"Raging Spirits",3)
+def build(v,a,ew=False):  # no Arsonists = group off, because PoB counts an empty group as a minion type for Muster
+    y=grp(x,"Spectre: Vaal Guard",v); y=grp(y,"Skeletal Arsonist",a,enabled="true" if a else "false"); y=grp(y,"Raging Spirits",3)
     y=grp(y,"Elemental Weakness",1,False,"true" if ew else "false")
     return y
 if __name__=="__main__":
