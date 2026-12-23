@@ -366,6 +366,10 @@
     if (opts && opts.esMin && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot)) filters.equipment_filters = { filters: { es: { min: Math.round(opts.esMin) } } };
     const query = { status: { option: TRADE_STATUS }, filters,
       stats: [{ type: "weight", value: { min }, filters: tradeWeights(st, slot).map(([id, w]) => ({ id, value: { weight: w }, disabled: false })) }] };
+    // Resistances the character needs from this slot: results must keep at least that much (else they are not upgrades).
+    const rf = Object.entries((opts && opts.resMin) || {}).filter(([, v]) => v > 0)
+      .map(([e, v]) => ({ id: `pseudo.pseudo_total_${e.toLowerCase()}_resistance`, value: { min: Math.ceil(v) }, disabled: false }));
+    if (rf.length) query.stats.push({ type: "and", filters: rf });
     if (slot === "Weapon 1") query.type = "Rattling Sceptre";
     // Same packing as Path of Building's trade links: gzip + base64url of the query object.
     const json = JSON.stringify(query);

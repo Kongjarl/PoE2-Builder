@@ -434,7 +434,9 @@ window.toolsGuideTradeUrl = async (slot, stageIdx, name, rar, base) => {
     return (await C.packTrade(q, league)).url;
   }
   const g = stage.items.find((x) => x.slot === slot); if (!g) return null;
-  return (await C.tradeUrl(slot, stage, null, { like: C.statsOfGuide(g), league, maxPrice: +st.maxPrice || 0 })).url;
+  // at least 90% as good as the guide's item, and always better than what you wear
+  const cur = wornStats(slot);
+  return (await C.tradeUrl(slot, stage, cur, upgradeOpts(slot, curStage(), cur, C.statsOfGuide(g)))).url;
 };
 window.showToolsTab = (id) => { showTab(id, true); save(); };
 $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (b) { showTab(b.dataset.tab, true); save(); } });
@@ -832,7 +834,7 @@ function renderDetail(stage) {
   let h = `<h3 style="margin:0 0 4px">${esc(sn(s))}</h3><p class="mute" style="font-size:13px;margin:0 0 10px">${saved ? "Your saved item" : pob ? "From your Path of Building character" : `Nothing saved, showing the ${isIA() ? "guide's" : "build's"} item`}</p>`;
   if (isIA()) h += sideBySide(s, it, mine, true);
   h += `<div class="det-head">${like ? `<button class="pri" data-like="${s}">Find items like the upgrade</button>` : ""}<button${like ? "" : ' class="pri"'} data-trade="${s}">${like ? "Any upgrade over mine" : "Find upgrades on trade"}</button>${saved ? `<button data-forget="${s}">Forget</button>` : ""}</div>`;
-  h += `<p class="mute" style="font-size:13px;margin:-4px 0 12px">Instant Buyout, cheapest first. ${like ? "\u201cLike the upgrade\u201d = at least 90% as good as the guide's next better item. \u201cAny upgrade\u201d = at least 3% better than yours." : "Lists items at least 3% better than yours."}</p>`;
+  h += `<p class="mute" style="font-size:13px;margin:-4px 0 12px">Instant Buyout, cheapest first. ${like ? "\u201cLike the upgrade\u201d = at least 90% as good as the guide's next better item. \u201cAny upgrade\u201d = at least 3% better than yours." : "Lists items at least 3% better than yours."} Every search keeps your item's energy shield and the resistances you need from it.</p>`;
   if (!mine && !isIA()) h += `<div class="up-card"><p style="margin:0">Save your own ${esc(sn(s).toLowerCase())} (paste it in <b>Check an item</b> and press <b>Save as what I wear</b>, or import your PoB code under the gear) to see your next upgrade.</p></div>`;
   else if (!mine) {}
   else if (up && isIA() && up.idx === st.stage) {}
@@ -891,13 +893,28 @@ function wireExt(btn, make, label) {
     url = r.url; openExt(url); showLink(btn, url, label);
   };
 }
+// Upgrade searches always start from what you wear (saved item, else your Path of Building item),
+// whatever the item checker compares with. Results must score above it, keep its energy shield and
+// keep the resistances your character needs from it to stay at the cap.
+function upgradeOpts(slot, stage, cur, like) {
+  const o = { like, league: st.league || "Standard", maxPrice: +st.maxPrice || 0 };
+  if (!cur) return o;
+  if (cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot)) o.esMin = Math.max(cur.es, like && like.es ? like.es * 0.9 : 0);
+  const R = (stage && stage.res) || {};
+  o.resMin = {};
+  for (const e of ["Fire", "Cold", "Lightning"]) {
+    const mine = (cur.res && cur.res[e]) || 0, without = (R[e] || 0) - mine;
+    if (mine > 0) o.resMin[e] = Math.min(mine, Math.max(0, 75 - without));
+  }
+  return o;
+}
 function tradeFor(slot, like) {
   const stage = curStage();
   const cand = currentFor(slot, stage)[0];
-  const cur = cand ? cand.stats : null;
+  const cur = (isIA() && wornStats(slot)) || (cand ? cand.stats : null);
   const league = st.league || "Standard";
   return isIA()
-    ? C.tradeUrl(slot, stage, cur, { like, league, maxPrice: +st.maxPrice || 0, esMin: cur && cur.es && /Helmet|Body|Gloves|Boots|Weapon 2/.test(slot) ? cur.es * 0.9 : 0 })
+    ? C.tradeUrl(slot, stage, cur, upgradeOpts(slot, stage, cur, like))
     : C.tradeUrlGeneric(slot, BLD(), cand && cand.cur, { league, maxPrice: +st.maxPrice || 0 });
 }
 function openTrade(slot, btn, like) { wireExt(btn, () => tradeFor(slot, like), "Open the search again"); }
