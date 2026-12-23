@@ -35,6 +35,10 @@ def assemble(kind, data_dir, out_dir):
     for key in ("NAME", "TITLE", "SEARCH"):
         page = page.replace("{{%s}}" % key, html.escape(str(m.get(key.lower(), "")), quote=True))
     assert "{{" not in page, re.findall(r"\{\{\w+\}\}", page)
+    pb = os.path.join(out_dir, "pobbin.js")  # pobb.in links, made by pob/make_pobbin.py; kept when present
+    if kind == "guide" and not os.path.exists(pb):
+        with open(pb, "w", encoding="utf-8") as f:
+            f.write("// pobb.in links for the PoB codes (index = stage, \"all\" = every stage). Made by pob/make_pobbin.py.\nconst PBIN={};\n")
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
     if os.path.isdir(os.path.join(data_dir, "art")):  # real game art from game_art.py
