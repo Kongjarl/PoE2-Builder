@@ -34,5 +34,5 @@ verdict:["Stick with Infernal Army.","None of the other strong 1.0 builds gets t
 altNote:"Ratings are my reading of the guides. Only Infernal Army is calculated in Path of Building.",
 allP:"One code with every stage as a loadout. In Path of Building PoE2, open Import/Export Build, paste the code and press Import. Then pick the stage in the <b>Loadouts</b> dropdown at the top (01 Act 1 to 07 Premium). Character level follows the points spent in each stage. It opens on 06.",
 foot:"Numbers from Path of Building PoE2 0.27.0 with 1.0 data. Gem and passive texts come from the same data. Game art (passive tree, items, gems) is from Path of Exile 2 by Grinding Gear Games, via Path of Building and the PoE CDN.",
-endgame:{stage:5,mapDps:619923,life:2126,es:3978},
+endgame:{stage:5,mapDps:619923,life:2208,es:3978},
 };
