@@ -698,7 +698,7 @@ function renderSummary(stage, id = "charSum") {
     : n ? `Your ${n} saved item${n === 1 ? "" : "s"} counted against the guide's items, with the guide's tree and gems.` : "Save your gear (import your PoB code in My gear) to see your own numbers here.";
   const sw = MINE_ ? `<div class="srcsw" role="group" aria-label="Count from"><button data-src="mine" aria-pressed="${own}">My character</button><button data-src="guide" aria-pressed="${!own}">Guide stage</button></div>` : "";
   box.innerHTML = `<div class="sumhead"><h3 style="margin:0 0 4px">${title}</h3>${fit}${sw}</div>
-    <p class="mute" style="font-size:13px;margin:0 0 10px">${sub}</p>
+    <p class="mute" style="font-size:13px;margin:0 0 10px">${sub}${own && stage.note ? " " + esc(stage.note) : ""}</p>
     <div class="sumg">
       <div><small>Damage</small><b>${big(dps)}</b>${vs(dps, G0.dps, "dps")}</div>
       <div><small>Life + ES</small><b>${big(life + es)}</b>${vs(life + es, G0.life + G0.es)}</div>
