@@ -17,7 +17,8 @@ PD = os.path.join(HERE, "..", "..", "pob")
 # The shared codes carry "+N to Spirit" to make up for PoB's old Vaal Guard cost. pob_stats.lua sets the real
 # cost instead, so that line has to go or Spirit would be counted twice.
 VG_COST = 32  # also set in pob_stats.lua
-SPIRIT_FIX = re.compile(r'\s*<Input name="customMods" string="\+\d+ to Spirit" />')
+# Only that line is removed: other custom modifiers (Firestarter's 1.0.1 value in 04 to 07) stay.
+SPIRIT_FIX = re.compile(r'(?<=<Input name="customMods" string=")\+\d+ to Spirit\n?')
 
 
 def run(xml, driver="pob_stats.lua"):
