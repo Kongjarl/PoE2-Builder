@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Path of Building code</title>
+<style>
+:root{--bg:#0c0a09;--s1:#16120f;--s2:#1e1915;--line:#2c241e;--ink:#f3ece4;--mute:#a89a8a;--ember:#ff6b2c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:32px 18px 60px}h1{margin:0 0 4px;font-size:28px}p{color:var(--mute);margin:0 0 18px}
+.st{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}.st a{padding:8px 12px;border:1px solid var(--line);border-radius:9px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
+.st a[aria-current]{background:var(--ember);border-color:var(--ember);color:#1a0904}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px}
+.nums{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 14px}.nums b{display:block;font-size:22px}.nums span{font-size:13px;color:var(--mute)}
+button,.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.pri{background:var(--ember);border-color:var(--ember);color:#1a0904}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+textarea{width:100%;height:90px;background:#0f0c0a;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px ui-monospace,monospace;resize:vertical}
+small{color:var(--mute)}
+</style></head><body><div class="w">
+<h1 id="t">Path of Building code</h1><p id="sub"></p>
+<nav class="st" id="st"></nav>
+<div class="card"><div class="nums" id="nums"></div>
+<div class="row"><button class="pri" id="copy">Copy PoB code</button><span id="pbl"></span><small id="msg" aria-live="polite"></small></div>
+<textarea id="code" readonly aria-label="Path of Building code"></textarea>
+<p style="margin:12px 0 0;font-size:14px">In Path of Building (PoE2): Import/Export Build → paste the code (or the pobb.in link) → Import. <a id="guide" style="color:#ffb47a">Open the full guide</a></p></div>
+</div>
+<script>
+/* Short share links: /PoE2-Builder/pob/#ia = every stage in one code, #ia1..#ia7 = one stage */
+const BUILDS={ia:"../infernal-army/out/"};
+const m=(location.hash.slice(1)||"ia").match(/^([a-z]+)(\d*)$/)||[0,"ia",""];
+const dir=BUILDS[m[1]]||BUILDS.ia;
+const load=src=>new Promise(r=>{const s=document.createElement("script");s.src=src;s.onload=r;s.onerror=r;document.head.appendChild(s)});
+(async()=>{await load(dir+"data.js");await load(dir+"pobbin.js");
+ const stg=m[2]?Math.min(+m[2],S.length)-1:-1, nf=v=>Math.round(v).toLocaleString("en");
+ document.title=BUILD.name+" · PoB code";$("t").textContent=BUILD.name+(stg<0?" · all stages":` · stage 0${stg+1}`);
+ $("sub").textContent=stg<0?`All ${S.length} stages as loadouts in one code. Pick a loadout in Path of Building.`:BUILD.stages[stg][1];
+ $("st").innerHTML=`<a href="#${m[1]}"${stg<0?' aria-current="page"':""}>All stages</a>`+S.map((_,i)=>`<a href="#${m[1]}${i+1}"${i==stg?' aria-current="page"':""}>0${i+1} ${BUILD.stages[i][0]}</a>`).join("");
+ const s=S[stg<0?S.length-2:stg];
+ $("nums").innerHTML=stg<0?"":`<div><b>${nf(s.dps)}</b><span>DPS</span></div><div><b>${nf(s.life)}</b><span>Life</span></div><div><b>${nf(s.es)}</b><span>Energy shield</span></div><div><b>${s.sp}</b><span>Spirit</span></div>`;
+ const code=stg<0?ALLCODE:CODES[stg];$("code").value=code;
+ const pb=typeof PBIN!=="undefined"&&PBIN[stg<0?"all":stg];
+ $("pbl").innerHTML=pb?`<button id="cpl">Copy pobb.in link</button>`:"";
+ const cp=async(t,what)=>{try{await navigator.clipboard.writeText(t);$("msg").textContent=what+" copied."}catch(e){$("code").select();$("msg").textContent="Press Ctrl+C to copy."}};
+ $("copy").onclick=()=>cp(code,"Code");if(pb)$("cpl").onclick=()=>cp(pb,"Link");
+ $("guide").href=dir;
+})();
+function $(i){return document.getElementById(i)}
+addEventListener("hashchange",()=>location.reload());
+</script></body></html>
