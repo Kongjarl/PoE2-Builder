@@ -296,7 +296,7 @@ main>section:not([hidden])~section:not([hidden]){padding-top:48px}
 <div class="topin">
 <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="fl" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".5" stop-color="#ff6b2c"/><stop offset="1" stop-color="#7a1406"/></radialGradient></defs><path d="M16 2c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 3 4 4 4-1-4 0-7 1-10z" fill="url(#fl)"/></svg><span>{{NAME}}</span></div>
 <nav class="views" id="views" aria-label="Pages"></nav>
-<button class="btn-primary" id="copyTop" title="Copy the Path of Building code with every stage">Copy PoB</button>
+<button class="lb" id="shareTop" hidden title="Copy a short link to this stage's Path of Building code">Share</button><button class="btn-primary" id="copyTop" title="Copy the Path of Building code with every stage">Copy PoB</button>
 </div>
 <div class="stagerow"><div class="stagein"><span class="stl">Guide stage</span><div class="stagebar" id="stagebar" role="group" aria-label="Build stage"></div></div></div>
 </header>
@@ -428,6 +428,7 @@ main>section:not([hidden])~section:not([hidden]){padding-top:48px}
 </div>
 <div id="tip" role="tooltip"></div>
 <script src="data.js"></script>
+<script src="pobbin.js" onerror="void 0"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -669,6 +670,13 @@ const copy=async()=>{const t=$('code');try{await navigator.clipboard.writeText(C
 $('codeAll').value=ALLCODE;const copyAll=async()=>{try{await navigator.clipboard.writeText(ALLCODE);$('copiedAll').textContent='Copied the all-stages code.'}catch(e){$('codeAll').focus();$('codeAll').select();$('copiedAll').textContent='Selected. Press Ctrl+C to copy.'}};$('copyAll').onclick=copyAll;
 $('copy').onclick=copy;$('copyTop').onclick=async()=>{await copyAll();$('copyTop').textContent='Copied';setTimeout(()=>$('copyTop').textContent='Copy PoB',1600)};
 
+/* ---------- short share link: pobb.in when made (PBIN in pobbin.js), else the share page on the site ---------- */
+const shareUrl=(i)=>{const P=typeof PBIN!=='undefined'?PBIN:{};const k=i<0?'all':i;if(P[k])return P[k];
+ return BUILD.share?`https://kongjarl.github.io/PoE2-Builder/pob/#${BUILD.share}${i<0?'':i+1}`:''};
+if(BUILD.share){const b=$('shareTop');b.hidden=false;b.onclick=async()=>{const u=shareUrl(stage);try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch(e){prompt('Copy this link',u)}setTimeout(()=>b.textContent='Share',1800)};
+ $('allp').insertAdjacentHTML('afterend','<p class="mute" style="font-size:14px" id="shareP"></p>')}
+function shareP(){const el=$('shareP');if(!el)return;const a=shareUrl(-1),one=shareUrl(stage);
+ el.innerHTML=`Short links to share: <a href="${esc(a)}" target="_blank" rel="noopener">all stages</a> · <a href="${esc(one)}" target="_blank" rel="noopener">${esc(stName(stage))}</a>${/pobb\.in/.test(a)?' (Path of Building imports these links directly)':' (a page with a Copy button)'}.`}
 /* ---------- toc highlight ---------- */
 const secs=[...document.querySelectorAll('main section')];
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}},{rootMargin:'-30% 0px -60% 0px'});
@@ -758,7 +766,7 @@ function setStage(i,fromRoad){stage=i;try{localStorage.setItem(SKEY,i)}catch(e){
  try{toolsWin&&toolsWin.setToolsStage&&toolsWin.setToolsStage(i)}catch(e){}
  try{ovPlayWin&&ovPlayWin.setToolsStage&&ovPlayWin.setToolsStage(i)}catch(e){}
  [...$('stagebar').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i==i));
- tipHide();stats();passives();road();gems();items();dmg();code();draw();ovRender()}
+ tipHide();stats();passives();road();gems();items();dmg();code();shareP();draw();ovRender()}
 setStage(stage);route();
 fetch('tree.json').then(r=>r.json()).then(d=>{TREE=d;N=d.n;L=d.l;NM=d.name;SD=d.sd;buildGrid();classify();loadArt(d.art);passives();draw();ovRender()}).catch(()=>{$('pcount').textContent='The passive tree could not load.'});
 }
