@@ -698,7 +698,7 @@ function ovRender(){const s=S[stage];
 const T=!!BUILD.tools;
 const VIEWS=[['now','My character',T],['build','Build',1],['gear','Gear & trade',T],['level','Levelling & quests',1],['maps','Maps & endgame',T],['filter','Loot filter',T],['about','About & import',1]].filter(v=>v[2]);
 /* sub pages: 't:x' is tab x of the tools frame, anything else is the id of a section */
-const SUB={gear:[['t:gear','My gear'],['t:checker','Check an item'],['t:crafting','Crafting'],['weights','Gear priorities'],['t:how','How it counts']],
+const SUB={gear:[['t:gear','My gear'],['t:checker','Check an item'],['t:price','Price check'],['t:crafting','Crafting'],['weights','Gear priorities'],['t:how','How it counts']],
  level:[['road','Roadmap'],['t:levelling','Checklist'],['quests','Side quests']],maps:[['t:maps','Waystones'],['t:endgame','Endgame']],filter:[['t:filter','Loot filter']]};
 for(const v in SUB)SUB[v]=SUB[v].filter(([k])=>k.startsWith('t:')?T:document.getElementById(k)&&$(k).dataset.view!='none');
 const TAB2V={play:'now'};for(const v in SUB)for(const[k]of SUB[v])if(k.startsWith('t:'))TAB2V[k.slice(2)]=v;
