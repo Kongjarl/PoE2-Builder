@@ -97,6 +97,8 @@ section{padding:44px 0 8px}
 .cell .cn{font:600 clamp(9px,1.7cqw,13px)/1.2 Inter,sans-serif;color:var(--mute);overflow-wrap:anywhere}
 .cell.RARE{border-color:#6b6430}.cell.UNIQUE{border-color:#7a4a22}.cell.MAGIC{border-color:#3d3d80}
 .cell.guide{border-style:dashed;opacity:.7}
+.pcmods{display:grid;gap:6px}.pcm{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#0f0c0a;font-size:14px;color:#9db4ff}
+.pcm.off{color:var(--mute)}.pcm span{flex:1;min-width:0}.pcm input[type=checkbox]{width:20px;height:20px;flex:none}.pcmin{width:84px!important;min-height:36px!important;flex:none}
 .sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin:6px 0 14px}
 @media(max-width:640px){.sbs{grid-template-columns:minmax(0,1fr)}}
 .sbs-h{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a7a68;margin:0 0 6px}
@@ -238,6 +240,13 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
     <textarea id="playPaste" rows="3" placeholder="Paste an item or a waystone" style="width:100%"></textarea>
     <div id="playOut" aria-live="polite"></div>
   </div>
+</section>
+
+<section id="price" hidden>
+  <div class="sh"><h2>Price check</h2><button id="pcClear">Clear</button></div>
+  <p class="mute" style="font-size:14px;margin-top:0">Copy any item in game (Ctrl+C), then paste it here (Ctrl+V, or long-press on the phone). Gear, uniques, currency, gems, waystones: anything. You get a trade search for items like it. The cheapest Instant Buyout listings are what it is worth now.</p>
+  <textarea id="pcPaste" spellcheck="false" placeholder="Paste an item here (Ctrl+V)" style="min-height:120px"></textarea>
+  <div id="pcOut" style="margin-top:14px"></div>
 </section>
 
 <section id="gear">
@@ -398,9 +407,9 @@ if (playOnly) document.documentElement.classList.add("playonly");
 // two frames of this page can be open (full guide and Overview): take the other's saves
 window.addEventListener("storage", (e) => { if (e.key !== KEY || !e.newValue) return; try { const tab = st.tab; Object.assign(st, JSON.parse(e.newValue)); if (playOnly) st.tab = tab; render(); } catch (err) {} });
 window.setToolsStage = (i) => { if (st.stage !== i && STAGES[i]) { st.stage = i; save(); render(); } };
-window.toolsPaste = (t) => { if (/Item Class:\s*Waystones?/i.test(t)) { st.ws = t; $("wsPaste").value = t; save(); showTab("maps"); renderWaystone(); return; } st.text = t; $("paste").value = t; save(); showTab("checker"); render(); };
+window.toolsPaste = (t) => { if (st.tab === "price") { setPrice(t); return; } if (/Item Class:\s*Waystones?/i.test(t)) { st.ws = t; $("wsPaste").value = t; save(); showTab("maps"); renderWaystone(); return; } st.text = t; $("paste").value = t; save(); showTab("checker"); render(); };
 /* ---------- tabs: one tool at a time ---------- */
-const TABS = [["play", "Play"], ["gear", "My gear"], ["checker", "Check an item"], ["levelling", "What's next"], ["crafting", "Crafting"], ["maps", "Waystones"], ["endgame", "Endgame"], ["filter", "Loot filter"], ["how", "How it counts"]];
+const TABS = [["play", "Play"], ["gear", "My gear"], ["checker", "Check an item"], ["price", "Price check"], ["levelling", "What's next"], ["crafting", "Crafting"], ["maps", "Waystones"], ["endgame", "Endgame"], ["filter", "Loot filter"], ["how", "How it counts"]];
 document.documentElement.classList.add("tabbed");
 $("tabs").innerHTML = TABS.map(([id, t]) => `<button role="tab" data-tab="${id}" aria-controls="${id}">${t}</button>`).join("");
 $("tabs").setAttribute("role", "tablist");
@@ -489,11 +498,83 @@ $("cmpGuide").onclick = () => setMode("guide");
 $("clear").onclick = () => { st.text = ""; $("paste").value = ""; save(); render(); $("paste").focus(); };
 $("paste").addEventListener("input", () => { st.text = $("paste").value; save(); render(); });
 document.addEventListener("paste", (e) => {
-  if (e.target === $("paste") || e.target === $("wsPaste")) return;
+  if (e.target === $("paste") || e.target === $("wsPaste") || e.target === $("pcPaste")) return;
   const t = e.clipboardData && e.clipboardData.getData("text");
+  if (t && st.tab === "price" && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); setPrice(t); return; }
   if (t && /Item Class:\s*Waystones?/i.test(t)) { e.preventDefault(); window.toolsPaste(t); return; }
   if (t && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); st.text = t; $("paste").value = t; save(); render(); }
 });
+/* ---------- price check: any pasted item -> a trade search for items like it ---------- */
+// Prices cannot load inside this page (the trade site allows no requests from other pages), so the
+// result is a search: same name for uniques and stackables, the same mods (each one can be switched
+// off or set lower) for rares and magic items. Cheapest Instant Buyout listings first.
+const STACK = /Currency|Gems|Fragment|Omen|Splinter|Catalyst|Essence|Rune|Soul Core|Talisman|Idol|Relic|Tablet|Expedition|Breach|Ritual|Delirium|Abyss|Map Fragments|Distilled|Liquid|Socketable|Waystones?/i;
+function setPrice(t) { st.pc = t; st.pcOff = {}; st.pcMin = {}; $("pcPaste").value = t; save(); renderPrice(); }
+$("pcPaste").addEventListener("input", () => setPrice($("pcPaste").value));
+$("pcClear").onclick = () => { setPrice(""); $("pcPaste").focus(); };
+function priceQuery(it) {
+  const local = /Shields|Foci|Bucklers|Helmets|Body Armours|Gloves|Boots|Maces|Bows|Crossbows|Quarterstaves|Staves|Wands|Sceptres|Spears|Swords|Axes|Daggers|Claws|Flails|Talismans/.test(it.cls);
+  const filters = { type_filters: { filters: {} } };
+  const cat = C.CLASS_CAT[it.cls]; if (cat) filters.type_filters.filters.category = { option: cat };
+  const q = { status: { option: C.TRADE_STATUS }, filters, stats: [] };
+  const rows = [];
+  if (/UNIQUE/i.test(it.rarity)) { q.name = it.name; q.type = it.base; filters.type_filters.filters.rarity = { option: "unique" }; return { q, rows, kind: "unique" }; }
+  if (/CURRENCY|GEM/i.test(it.rarity) || (!cat && STACK.test(it.cls))) {
+    q.type = it.base;
+    const lvl = +((/^Level: (\d+)/m.exec(st.pc || "") || [])[1] || 0);
+    if (/GEM/i.test(it.rarity) && lvl) filters.misc_filters = { filters: { gem_level: { min: lvl } } };
+    const tier = +((/^(?:Waystone )?Tier: (\d+)/m.exec(st.pc || "") || [])[1] || 0);
+    if (/Waystone/i.test(it.cls) && tier) filters.map_filters = { filters: { map_tier: { min: tier, max: tier } } };
+    return { q, rows, kind: "stack", lvl, tier };
+  }
+  filters.type_filters.filters.rarity = { option: "nonunique" };
+  if (st.pcBase) q.type = it.base;
+  if (st.pcIlvl && it.ilvl) filters.misc_filters = { filters: { ilvl: { min: it.ilvl } } };
+  const f = [], seen = new Set();
+  it.mods.forEach((l, i) => {
+    const kind = it.kinds ? it.kinds[i] : "explicit";
+    if (kind === "rune" || kind === "enchant") return;
+    const id = C.statId(l, kind, local), key = i;
+    const v = C.lineValue(l);
+    const def = v > 0 ? (Number.isInteger(v) ? Math.floor(v * 0.85) : Math.floor(v * 0.85 * 10) / 10) : null;
+    const min = st.pcMin && st.pcMin[key] !== undefined ? st.pcMin[key] : def;
+    const on = !!id && !seen.has(id) && !(st.pcOff && st.pcOff[key]);
+    rows.push({ key, line: l, kind, id, min, on, can: !!id && !seen.has(id) });
+    if (!on) return;
+    seen.add(id);
+    f.push({ id, value: min !== null && min !== "" ? { min: +min } : {}, disabled: false });
+  });
+  if (f.length) q.stats.push(f.length > 2 && !st.pcAll ? { type: "count", value: { min: f.length - 1 }, filters: f } : { type: "and", filters: f });
+  return { q, rows, kind: "mods", n: f.length };
+}
+function renderPrice() {
+  const out = $("pcOut"); if (!out) return;
+  if ($("pcPaste").value !== (st.pc || "")) $("pcPaste").value = st.pc || "";
+  if (!st.pc || !/Rarity:/i.test(st.pc)) { out.innerHTML = st.pc ? `<div class="note">That does not look like a copied item. In game, hover the item and press Ctrl+C.</div>` : ""; return; }
+  let it; try { it = C.parseItem(st.pc); } catch (e) { out.innerHTML = `<div class="note">Could not read that item.</div>`; return; }
+  if (it.unidentified) { out.innerHTML = `<div class="note">Identify it first: the mods decide what it is worth.</div>`; return; }
+  const P = priceQuery(it);
+  const head = `<h3 style="margin:0 0 2px">${esc(it.name || it.base)}</h3><p class="mute" style="font-size:13px;margin:0 0 12px">${esc([it.name !== it.base ? it.base : "", it.cls, it.ilvl ? "item level " + it.ilvl : ""].filter(Boolean).join(" · "))}</p>`;
+  let body = "";
+  if (P.kind === "unique") body = `<p style="margin:0 0 12px">Searches every <b>${esc(it.name)}</b>. Rolls change the price: compare the mods of the cheapest ones with yours.</p>`;
+  else if (P.kind === "stack") body = `<p style="margin:0 0 12px">Searches <b>${esc(it.base)}</b>${P.lvl ? ` at gem level ${P.lvl}+` : ""}${P.tier ? ` at tier ${P.tier}` : ""}. ${/CURRENCY/i.test(it.rarity) ? " The in-game Currency Exchange shows the going rate too." : ""}</p>`;
+  else {
+    body = `<p style="margin:0 0 8px;font-size:14px">Items with the same mods at 85% of your values or more${P.n > 2 && !st.pcAll ? ", all but one of them" : ""}. Untick a mod that adds little to widen the search.</p>
+    <div class="pcmods">${P.rows.map((r) => `<label class="pcm${r.can ? "" : " off"}"><input type="checkbox" data-pck="${r.key}" ${r.on ? "checked" : ""} ${r.can ? "" : "disabled"}><span>${esc(r.line)}${r.kind === "implicit" ? ' <small class="mute">implicit</small>' : ""}${r.can ? "" : ' <small class="mute">(cannot be searched)</small>'}</span>${r.can && r.min !== null ? `<input class="inp pcmin" type="number" step="any" inputmode="decimal" aria-label="Minimum" data-pcm="${r.key}" value="${esc(String(r.min))}">` : ""}</label>`).join("")}</div>
+    <div class="row" style="margin:10px 0 12px;gap:14px;flex-wrap:wrap;font-size:14px">
+      <label><input type="checkbox" id="pcBase" ${st.pcBase ? "checked" : ""}> Same base (${esc(it.base)})</label>
+      ${it.ilvl ? `<label><input type="checkbox" id="pcIlvl" ${st.pcIlvl ? "checked" : ""}> Item level ${it.ilvl}+</label>` : ""}
+      ${P.n > 2 ? `<label><input type="checkbox" id="pcAll" ${st.pcAll ? "checked" : ""}> Must have every ticked mod</label>` : ""}
+    </div>`;
+  }
+  out.innerHTML = `<div class="card">${head}${body}<div class="row"><button class="pri" id="pcGo">Search prices \u2197</button></div>
+    <p class="mute" style="font-size:13px;margin:10px 0 0">Opens the official trade site, Instant Buyout only, cheapest first, league ${esc(st.league || "Standard")}. The page cannot load the prices itself.</p></div>`;
+  wireExt($("pcGo"), () => C.packTrade(P.q, st.league || "Standard"), "Search prices");
+  out.querySelectorAll("[data-pck]").forEach((b) => (b.onchange = () => { st.pcOff = st.pcOff || {}; st.pcOff[b.dataset.pck] = !b.checked; save(); renderPrice(); }));
+  out.querySelectorAll("[data-pcm]").forEach((b) => (b.onchange = () => { st.pcMin = st.pcMin || {}; st.pcMin[b.dataset.pcm] = b.value; save(); renderPrice(); }));
+  for (const k of ["pcBase", "pcIlvl", "pcAll"]) { const b = $(k); if (b) b.onchange = () => { st[k] = b.checked; save(); renderPrice(); }; }
+}
+renderPrice();
 $("clearGear").onclick = () => { if (isIA()) st.gear = {}; else st.gearB[st.build] = {}; save(); render(); };
 
 /* auto clipboard (works on the website; the claude.ai frame blocks clipboard reads) */
