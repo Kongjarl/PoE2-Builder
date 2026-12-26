@@ -292,7 +292,7 @@ public class Plan {
         p.known = mine.Count > 0;
         if (!p.known) for (int s = 0; s < stage; s++) mine.UnionWith(g.stages[s].path);
         p.have = new HashSet<int>(mine.Where(p.path.Contains));
-        p.gone = mine.Where(i => !p.path.Contains(i)).ToList();
+        p.gone = mine.Where(i => !g.stages.Skip(stage).Any(s => s.path.Contains(i))).ToList(); // taking a later one early is fine
         Dictionary<int, List<int>> near = new Dictionary<int, List<int>>();
         foreach (int i in p.path) near[i] = new List<int>();
         for (int i = 0; i < t.links.Length; i += 2) if (p.path.Contains(t.links[i]) && p.path.Contains(t.links[i + 1])) { near[t.links[i]].Add(t.links[i + 1]); near[t.links[i + 1]].Add(t.links[i]); }
@@ -835,7 +835,7 @@ public class App {
         foreach (int b in p.big.Take(8)) { string[] x = t.big[b.ToString()]; Add(Row(6, ++i + "  " + x[0] + "  ", Ember, x[1], Text)); }
         if (p.big.Count > 8) Add(Row(6, (p.big.Count - 8) + " more big ones after that", Mute));
         foreach (Passive a in s.asc) Add(Row(6, "Ascendancy: " + a.n + "  ", Ember, a.s, Text));
-        if (p.gone.Count > 0) Add(Row(8, p.gone.Count == 1 ? "1 passive to refund" : p.gone.Count + " passives to refund", Bad, ", crossed out in red. They are not in this stage's path.", Mute));
+        if (p.gone.Count > 0) Add(Row(8, p.gone.Count == 1 ? "1 passive to refund" : p.gone.Count + " passives to refund", Bad, ", crossed out in red: not on the guide's path from here on.", Mute));
     }
     void DrawGear(Stage s) {
         bool first = true;

@@ -90,6 +90,12 @@ $one = [IaOverlay.Plan]::Of($g, 1, $w.Cur.taken)
 Check 'the way starts next to what you have' (@($g.tree.links | ForEach-Object -Begin { $k = 0; $prev = 0; $hit = 0 } -Process { if ($k++ % 2) { if (($one.next[0] -eq $_ -and $one.have.Contains($prev)) -or ($one.next[0] -eq $prev -and $one.have.Contains($_))) { $hit++ } } else { $prev = $_ } } -End { $hit -gt 0 })) 'True'
 Check 'and ends at the first big one' ($one.next[$one.next.Count - 1] -eq $one.big[0]) $true
 
+# what a real level 70 character's log says, in order (+ taken, - refunded)
+$real70 = '+spells18 +spells15 +spell_criticals2__ +spell_criticals1 +witch_sorceress_notable1 +elemental14 +cold2 +cold34 +sorcerer_start2 +elemental15 +intelligence15 +intelligence35_ +spells53 +spells57 +spells55 +intelligence16 +intelligence86 +minion_defence20 +minion_defence18 +minion_defence13 +minion_offence25 +minion_offence21_ +intelligence83 +intelligence37 +intelligence38 +intelligence2 +minion_offence18 +minion_offence19 +minion_defence21 +intelligence49 +attributes53 +auras8 +auras6 +auras19 +attributes14 +attributes13 +attributes83 +intelligence41__ +minion_reservation6 +minion_reservation7_ +minion_reservation2___ +intelligence51 +minion_offence7 +minion_offence9 +minion_offence10_ +minion_offence11 +minion_offence12_ +minion_offence14 +minion_offence17 +minion_offence39 +minion_reservation8 +minion_reservation10 +minion_offence41 +minion_offence42 +minion_offence46 +minion_offence48 +attributes33 +intelligence48 +attributes78 +intelligence47 +minion_defence31 +minion_defence33 +minion_defence35 +minion_reservation1 +minion_reservation5 +minion_reservation4 +intelligence17 +energy_shield11 +minion_defence9 +intelligence18 +energy_shield37 +intelligence19 +witch_sorceress_notable2 +minion_offence26 +minion_offence20 +minion_defence15 +intelligence84 +energy_shield12 -energy_shield12 +energy_shield10_ -intelligence19 -intelligence18 +energy_shield12 +energy_shield16 +energy_shield35 +jewel_slot2006 +minion_reservation14 +energy_shield42__ +energy_shield43 +energy_shield38 +stun_threshold_from_energy_shield8 +stun_threshold_from_energy_shield12 +intelligence71 +minion_offence6 +minion_offence5 +minion_offence3 +minion_offence40'.Split(' ') | ForEach-Object { L "Successfully $(if ($_[0] -eq '-') { 'un' })allocated passive skill id: $($_.Substring(1)), name: X" }
+$c = New-State; [void]$c.Line((L ': T (Witch) is now level 2')); foreach ($x in $real70) { [void]$c.Line($x) }
+$r5 = [IaOverlay.Plan]::Of($g, 4, $c.Cur.taken)
+Check 'real log: taken, to take, to refund' "$($r5.have.Count) $($r5.path.Count - $r5.have.Count) $($r5.gone.Count)" '86 27 4'
+
 # ---------- 2. the window ----------
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -TypeDefinition @'
@@ -166,15 +172,16 @@ try {
     for ($i = 0; $i -lt 5; $i++) { Press 0x76 }; Shot '8-price-list'
     Add-Log @((Area 80 'MapBluff'), (L ': Testchar (Infernalist) is now level 96')); Wait 1800
     foreach ($t in 'step', 'gems', 'tree', 'gear', 'quests') { Press 0x76; Shot "9-endgame-$t" }
+    Add-Log (@((L ': Second (Witch) is now level 2')) + $real70 + (L '[SCENE] Set Source [The Ziggurat Refuge]') + (L ': Second (Infernalist) is now level 70')); Wait 1500
+    Shot 'r0'; for ($i = 0; $i -lt 3; $i++) { Press 0x76; Shot "r$($i + 1)" }
     # the path over a stand-in for the game's tree: grey dots where the game would draw its passives
-    Add-Log @((L ': Testchar (Infernalist) is now level 97')); Wait 1200
     $tr = $g.tree; $k = 0.062; $ox = 1000 - 15300 * $k; $oy = 60
     function At($i) { [int]($tr.nodes[$i][0] * $script:k + $script:ox), [int]($tr.nodes[$i][1] * $script:k + $script:oy) }
     $script:k = $k; $script:ox = $ox; $script:oy = $oy
     $game.Add_Paint({ param($o, $e) foreach ($q in $tr.nodes) { $r = $(if ($q[2] -gt 0) { 4 } else { 2 }); $e.Graphics.FillEllipse([System.Drawing.Brushes]::Gray, [int]($q[0] * $script:k + $script:ox) - $r, [int]($q[1] * $script:k + $script:oy) - $r, 2 * $r, 2 * $r) } })
     $game.Refresh(); Wait 300
     # a passive that is new at this stage, and the ring's pixel 9 or 5 to its left
-    $plan = [IaOverlay.Plan]::Of($g, $g.steps[[IaOverlay.Follow]::StepFor($g, (& { $z = New-State; [void]$z.Line((Area 80 'MapBluff')); [void]$z.Line((L ': T (Witch) is now level 97')); $z.Cur }))].stage, (New-State).Cur.taken)
+    $plan = [IaOverlay.Plan]::Of($g, $g.steps[[IaOverlay.Follow]::StepFor($g, (& { $z = New-State; [void]$z.Line((Area 80 'MapBluff')); [void]$z.Line((L ': T (Witch) is now level 70')); $z.Cur }))].stage, $c.Cur.taken)
     $new = $plan.big[$plan.big.Count - 1]
     function Ringed { $c = At $new; foreach ($d in 8, 9, 10) { $p = Pixel ($c[0] - $d) $c[1]; if ($p.R -gt 200 -and $p.G -lt 170 -and $p.B -lt 90) { return $true } }; $false }
     function Point-At($i) { $c = At $i; [void][T]::SetCursorPos($c[0], $c[1]); Wait 120 }
