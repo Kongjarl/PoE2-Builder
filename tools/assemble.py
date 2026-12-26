@@ -12,7 +12,7 @@ import html, os, re, shutil, subprocess, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL = os.path.join(ROOT, "_template")
-TOOL_FILES = ["index.html", "checker.js", "data.js", "extra.js", "builds.js", "stats.js", "endgame.js", "mine.js"]
+TOOL_FILES = ["index.html", "checker.js", "data.js", "extra.js", "builds.js", "stats.js", "endgame.js", "mine.js", "prices.js", "pricelist.js"]
 PARTS = {"guide": ["stages.js", "build.js"], "candidates": ["cands.js"], "library": ["lib.js"]}
 
 
