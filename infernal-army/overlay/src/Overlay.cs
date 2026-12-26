@@ -95,7 +95,7 @@ public class LogState {
         }
         if (l.IndexOf("Generating level", StringComparison.Ordinal) >= 0 && (m = Area.Match(l)).Success) {
             string id = m.Groups[2].Value;
-            Cur.areaLvl = int.Parse(m.Groups[1].Value);
+            Cur.areaLvl = Regex.IsMatch(id, "Hideout|town", RegexOptions.IgnoreCase) ? 0 : int.Parse(m.Groups[1].Value);
             Match a = Regex.Match(id, @"^G(\d)_");
             if (a.Success) Cur.act = Math.Max(Cur.act, a.Groups[1].Value[0] - '0');
             if (Regex.IsMatch(id, "^Map|Endgame", RegexOptions.IgnoreCase)) Cur.maps = true;

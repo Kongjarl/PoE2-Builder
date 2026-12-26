@@ -6,8 +6,8 @@ Tests the built overlay on Windows (run by .github/workflows/overlay.yml, in Win
 param([string]$Shots = "$PWD\shots")
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$file = Join-Path $here '..\Infernal-Army-Overlay.ps1'
-. $file -NoWindow
+$file = Join-Path $here '..\Infernal-Army-Overlay.cmd'
+. ([scriptblock]::Create([IO.File]::ReadAllText($file))) -NoWindow
 $script:Failed = 0
 function Check($Name, $Got, $Want) {
     if ("$Got" -ceq "$Want") { Write-Host "ok   $Name" } else { $script:Failed++; Write-Host "FAIL $Name`n     got  '$Got'`n     want '$Want'" }
@@ -43,6 +43,7 @@ Check 'act 2 step' (Step $s) 'Act 2 · first ascendancy trial'
 $missed = @($g.quests | Where-Object { [IaOverlay.Follow]::Missed($_, $s.Cur) } | ForEach-Object name)
 Check 'Beira is done, Candlemass is missed' "$($missed -contains 'Beira of the Rotten Pack') $($missed -contains 'Candlemass, the Living Rite')" 'False True'
 [void]$s.Line((Area 65 'MapBluff')); [void]$s.Line((L ': Testchar (Infernalist) is now level 70'))
+[void]$s.Line((Area 65 'HideoutShoreline')); Check 'no area level in a hideout' $s.Cur.areaLvl 0
 Check 'an act the log never saw is not called missed' @($g.quests | Where-Object { $_.act -eq 2 -and [IaOverlay.Follow]::Missed($_, $s.Cur) }).Count 0
 Check 'maps step' (Step $s) 'Early maps · level 75 to 90'
 [void]$s.Line((L ': Testchar (Infernalist) is now level 96'))
@@ -107,7 +108,22 @@ function Covered { (Pixel 40 100).R -lt 45 }   # the overlay's dark bar instead 
 
 # the overlay's saved place, so clicks land where the test expects
 [IO.File]::WriteAllText("$tmp\settings.json", '{"x":16,"y":90,"size":1,"opacity":0.92}')
-$ov = Start-Process powershell.exe -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$file`" -DataDir `"$tmp`" -Log `"$log`" -Prices `"$tmp\prices.json`"" -RedirectStandardOutput "$tmp\out.txt" -RedirectStandardError "$tmp\err.txt"
+# Started like on Mads's PC: a file marked as downloaded, in a folder with awkward characters, under the policy that blocks
+# downloaded scripts. The .cmd starts PowerShell and is gone, so the overlay's process is looked up.
+$dl = "$tmp\Mads' hentede filer & ting (1)"; [void](New-Item -ItemType Directory $dl); $cmd = "$dl\Infernal-Army-Overlay (1).cmd"; Copy-Item $file $cmd
+Set-Content -LiteralPath $cmd -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3"
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force -ErrorAction SilentlyContinue
+$env:PSExecutionPolicyPreference = $null  # or it would inherit this test's Bypass
+function Start-Overlay {
+    Start-Process cmd.exe -ArgumentList "/c `"`"$cmd`"`""
+    for ($i = 0; $i -lt 50; $i++) {
+        Wait 200; $c = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like '*env:IA_FILE*' -and $_.ProcessId -ne $script:Old })
+        if ($c.Count) { $script:Old = $c[0].ProcessId; return [Diagnostics.Process]::GetProcessById($c[0].ProcessId) }
+    }
+    throw 'the .cmd did not start the overlay'
+}
+$env:IA_DATADIR = $tmp; $env:IA_LOG = $log; $env:IA_PRICES = "$tmp\prices.json"
+$ov = Start-Overlay
 try {
     $deadline = (Get-Date).AddSeconds(60)
     while (-not (Covered) -and (Get-Date) -lt $deadline -and -not $ov.HasExited) { Wait 300 }
@@ -142,12 +158,11 @@ try {
     Check 'still running' $ov.HasExited $false
     # once more with downloads on: the picture should show prices of the last hours (not checked, needs the network)
     $ov.Kill(); $ov.WaitForExit()
-    $ov = Start-Process powershell.exe -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$file`" -DataDir `"$tmp`" -Log `"$log`"" -RedirectStandardOutput "$tmp\out2.txt"
+    $env:IA_PRICES = $null; $ov = Start-Overlay
     Wait 9000; [void][T]::SetForegroundWindow($game.Handle); Wait 900; Copy-Item2 (Item 'Currency' 'Divine Orb' '' 'Stack Size: 3/10'); Shot 'x-online'
     Check 'still running with downloads' $ov.HasExited $false
 } finally {
     if (-not $ov.HasExited) { $ov.Kill() }
-    Get-Content "$tmp\out.txt", "$tmp\err.txt" -ErrorAction SilentlyContinue
     $game.Close()
 }
 if ($script:Failed) { Write-Host "$script:Failed failed"; exit 1 }

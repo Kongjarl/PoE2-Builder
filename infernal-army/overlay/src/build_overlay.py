@@ -1,7 +1,7 @@
-"""Build the in-game overlay for Windows: one PowerShell file with the program and the guide inside.
+"""Build the in-game overlay for Windows: one file to double-click, with the program and the guide inside.
 
 Run: python3 infernal-army/overlay/src/build_overlay.py   (after any change to stages.js, extra.js, quests.json, Overlay.cs)
-Writes ../guide.json (the overlay loads the newest one from the website at start) and ../Infernal-Army-Overlay.ps1.
+Writes ../guide.json (the overlay loads the newest one from the website at start) and ../Infernal-Army-Overlay.cmd.
 Test: .github/workflows/overlay.yml runs src/test_overlay.ps1 on Windows.
 """
 import base64, datetime, io, json, os, re, subprocess
@@ -110,8 +110,8 @@ def main():
     for part in (cs, text):  # both sit in '@ ... '@ blocks
         assert not re.search(r"(?m)^'@", part)
     ps = ps.replace("{{CODE}}", cs).replace("{{GUIDE}}", text)
-    # Windows PowerShell reads a file without a byte order mark in the old local code page
-    with open(os.path.join(OUT, "Infernal-Army-Overlay.ps1"), "w", encoding="utf-8-sig", newline="\r\n") as f:
+    # no byte order mark: cmd.exe reads the first lines
+    with open(os.path.join(OUT, "Infernal-Army-Overlay.cmd"), "w", encoding="utf-8", newline="\r\n") as f:
         f.write(ps)
     print(f"{len(g['steps'])} steps, {len(g['quests'])} quests, {len(g['icons'])} icons, guide.json {len(text) // 1024} KB")
 

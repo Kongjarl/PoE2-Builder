@@ -1,7 +1,16 @@
+<# :
+@echo off
+rem Double-click this file to start. Windows blocks downloaded .ps1 files, so this is a .cmd: the lines up to "exit"
+rem start PowerShell on the rest of this same file. That allows this one script for this one run and changes no setting.
+rem conhost: the classic console can be hidden, a Windows Terminal window would stay open.
+set "IA_FILE=%~f0"
+start "" conhost.exe powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create([IO.File]::ReadAllText($env:IA_FILE)))"
+exit /b
+#>
 <#
 Infernal Army overlay: your guide and item prices on top of Path of Exile 2.
 
-Run it: right-click this file and pick "Run with PowerShell". Set the game to Windowed Fullscreen.
+Run it: double-click this file. If Windows warns about an unknown publisher, pick Run. Set the game to Windowed Fullscreen.
 Close it with the X in the overlay.
 
 What it reads: the game's own log file (logs\Client.txt) for your zone and level, and the clipboard once each time you
@@ -15,9 +24,9 @@ Made by infernal-army/overlay/src/build_overlay.py. Don't edit this file, edit t
 #>
 param(
     [switch]$NoWindow,                                      # only load the code (used by the tests)
-    [string]$DataDir = "$env:APPDATA\InfernalArmyOverlay",
-    [string]$Log,                                           # another Client.txt
-    [string]$Prices                                         # a saved prices.json; also turns off all downloads
+    [string]$DataDir = $(if ($env:IA_DATADIR) { $env:IA_DATADIR } else { "$env:APPDATA\InfernalArmyOverlay" }),
+    [string]$Log = $env:IA_LOG,                             # another Client.txt
+    [string]$Prices = $env:IA_PRICES                        # a saved prices.json; also turns off all downloads
 )
 $ErrorActionPreference = 'Stop'
 
@@ -30,6 +39,11 @@ $guide = @'
 '@
 
 if (-not $NoWindow) { Write-Host 'Starting the Infernal Army overlay...' }
+trap {
+    # shown instead of a window that closes at once; the block below has its own
+    if (-not $NoWindow) { Write-Host "The overlay did not start: $($_.Exception)" -ForegroundColor Red; [void](Read-Host 'Send this text to Claude. Press Enter to close') }
+    break
+}
 Add-Type -TypeDefinition $code -Language CSharp -ReferencedAssemblies PresentationFramework, PresentationCore, WindowsBase, System.Xaml, System.Web.Extensions, System.Core
 if ($NoWindow) { return }
 
