@@ -72,7 +72,7 @@ def tree_paths(stages):
     names = {t["name"][i]: at[i] for i in keep if n[i][2] == 1}
     # x, y, kind (0 small, 1 notable, 2 keystone, 3 jewel), and the circle it sits on: centre x, y, radius
     return {"nodes": [[*n[i][:5], n[i][6]] for i in keep], "links": [x for l in links for x in l],
-            "ids": [ids[i] if i in used else "" for i in keep],
+            "ids": [ids[i] or "" for i in keep],
             "big": {str(at[i]): [t["name"][i], t["sd"][i]] for i in sorted(used) if n[i][2]},
             "anchors": [names[a] for a in ANCHORS], "anchorNames": ANCHORS}
 
