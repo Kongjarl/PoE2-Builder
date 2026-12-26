@@ -1,0 +1,23 @@
+# Runs the in-game overlay on a real Windows machine: its logic, and its window over a stand-in for the game.
+name: Overlay
+on:
+  push:
+    paths: [infernal-army/overlay/**, .github/workflows/overlay.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File infernal-army\overlay\src\test_overlay.ps1 -Shots shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
+          retention-days: 7
