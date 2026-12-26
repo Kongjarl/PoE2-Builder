@@ -43,7 +43,8 @@ def quest(e):
             break
     return {"act": e["act"], "name": e["name"], "where": re.sub(r"^Act \d+ · ", "", e["zone"]), "use": e["use"],
             "get": e["get"], "reward": e["reward"], "perm": bool(e.get("perm")),
-            "target": [zkey(t) for t in target], "zones": sorted({zkey(p) for leg in legs for p in parts(leg)})}
+            "target": [zkey(t) for t in target], "zones": sorted({zkey(p) for leg in legs for p in parts(leg)}),
+            "last": [zkey(p) for p in parts(legs[-1])]}
 
 
 def icon(rel, size):
@@ -76,7 +77,11 @@ def guide():
             mods = [m for m in it["mods"] if m and not FILLER.search(m)]
             if own and not mods and not it["base"]:
                 continue  # placeholder: any item will do
-            gear.append({"slot": slot, "name": name, "unique": it["rar"] == "UNIQUE", "mods": mods})
+            row = {"slot": slot, "name": name, "unique": it["rar"] == "UNIQUE", "mods": mods}
+            if gear and gear[-1]["name"] == name and gear[-1]["mods"] == mods:
+                gear[-1]["slot"] = f"2 {slot}s"  # two of the same jewel
+            else:
+                gear.append(row)
         stages.append({"name": s["h"], "army": s["m"], "note": s["x"], "gems": gems, "gear": gear, "points": p["points"],
                        "add": [{"n": a["n"], "s": a["s"]} for a in p["add"]], "addSmall": p["addSmall"],
                        "rem": [a["n"] for a in p["rem"]], "remSmall": p["remSmall"]})

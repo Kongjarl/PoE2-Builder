@@ -43,6 +43,7 @@ Check 'act 2 step' (Step $s) 'Act 2 · first ascendancy trial'
 $missed = @($g.quests | Where-Object { [IaOverlay.Follow]::Missed($_, $s.Cur) } | ForEach-Object name)
 Check 'Beira is done, Candlemass is missed' "$($missed -contains 'Beira of the Rotten Pack') $($missed -contains 'Candlemass, the Living Rite')" 'False True'
 [void]$s.Line((Area 65 'MapBluff')); [void]$s.Line((L ': Testchar (Infernalist) is now level 70'))
+Check 'an act the log never saw is not called missed' @($g.quests | Where-Object { $_.act -eq 2 -and [IaOverlay.Follow]::Missed($_, $s.Cur) }).Count 0
 Check 'maps step' (Step $s) 'Early maps · level 75 to 90'
 [void]$s.Line((L ': Testchar (Infernalist) is now level 96'))
 Check 'level 96 step' (Step $s) 'Level 96 · endgame'
@@ -121,6 +122,7 @@ try {
     Check 'clicks on the text reach the game' ($script:Clicks - $before) 1
     $before = $script:Clicks; Click 52 150; Shot '4-after-tab-click'
     Check 'clicks on the bar do not' ($script:Clicks - $before) 0
+    Click 361 111; Shot '4-settings'; Click 361 111
     Check 'the game keeps the keyboard' ([T]::GetForegroundWindow() -eq $game.Handle) $true
     [void][T]::SetCursorPos(600, 300)
     Copy-Item2 (Item 'Currency' 'Exalted Orb' '' 'Stack Size: 1,200/5000'); Shot '5-price-currency'

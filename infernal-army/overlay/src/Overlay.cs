@@ -35,7 +35,7 @@ public class Stage {
     public Passive[] add; public string[] rem;
 }
 public class Quest {
-    public int act; public string name, where, use, get, reward; public bool perm; public string[] target, zones;
+    public int act; public string name, where, use, get, reward; public bool perm; public string[] target, zones, last;
     public bool In(string zone) { return zones.Contains(zone); }
 }
 public class Guide {
@@ -58,7 +58,7 @@ public static class Json {
 // ---------- the game's log file ----------
 public class Hero {
     public string name = "", cls = ""; public int lvl, act, areaLvl, streak; public bool maps;
-    public string zone = ""; public HashSet<string> seen = new HashSet<string>();
+    public string zone = ""; public HashSet<string> seen = new HashSet<string>(); public HashSet<int> acts = new HashSet<int>();
 }
 // Follows one character through Client.txt. Uses three kinds of lines and ignores the rest (chat too):
 //   [SCENE] Set Source [Clearfell]                    the zone
@@ -90,7 +90,7 @@ public class LogState {
             if (NoZone.IsMatch(z)) return false;
             string k = Key(z); int act;
             Cur.zone = z; Cur.seen.Add(k);
-            if (zoneActs.TryGetValue(k, out act)) Cur.act = Math.Max(Cur.act, act);
+            if (zoneActs.TryGetValue(k, out act)) { Cur.act = Math.Max(Cur.act, act); Cur.acts.Add(act); }
             return true;
         }
         if (l.IndexOf("Generating level", StringComparison.Ordinal) >= 0 && (m = Area.Match(l)).Success) {
@@ -183,8 +183,9 @@ public static class Follow {
         return best;
     }
     public static bool Done(Quest q, Hero h) { return q.act < 7 && q.target.Any(h.seen.Contains); }
-    // Permanent rewards in acts you have left, in zones you never entered
-    public static bool Missed(Quest q, Hero h) { return q.perm && q.act < (h.maps ? 7 : h.act) && q.target.Length > 0 && !Done(q, h); }
+    // Permanent rewards in acts you have left, in zones you never entered. An act the log knows nothing about
+    // (the log was deleted since) says nothing.
+    public static bool Missed(Quest q, Hero h) { return q.perm && q.act < (h.maps ? 7 : h.act) && q.target.Length > 0 && h.acts.Contains(q.act) && !Done(q, h); }
 }
 
 // ---------- prices (prices.json, from poe.ninja) ----------
@@ -623,10 +624,13 @@ public class App {
         if (!body.IsVisible) return;
         body.Left = head.Left; body.Top = head.Top + head.ActualHeight;
         // too tall for the room under the bar: shrink it, because clicks and the wheel go to the game
-        bodyBox.LayoutTransform = Transform.Identity;
+        bodyBox.LayoutTransform = Transform.Identity; bodyPanel.Width = W;
         bodyBox.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        double room = SystemParameters.VirtualScreenTop + SystemParameters.PrimaryScreenHeight - body.Top - 8, want = bodyBox.DesiredSize.Height * set.size;
-        double k = set.size * (want > room && room > 100 ? Math.Max(0.6, room / want) : 1);
+        double room = SystemParameters.VirtualScreenTop + SystemParameters.PrimaryScreenHeight - body.Top - 8, k = set.size;
+        while (bodyBox.DesiredSize.Height * k > room && k > set.size * 0.62) { // smaller text on longer lines, same width on screen
+            k -= set.size * 0.04; bodyPanel.Width = (W + 26) * set.size / k - 26;
+            bodyBox.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        }
         bodyBox.LayoutTransform = new ScaleTransform(k, k);
     }
 
@@ -635,7 +639,7 @@ public class App {
         string z = LogState.Key(h.zone);
         List<Quest> here = guide.quests.Where(q => q.act < 7 && z != "" && q.In(z)).OrderByDescending(q => q.perm).Take(3).ToList();
         if (here.Count > 0) Title("In this zone", 12);
-        foreach (Quest q in here) Add(Row(4, q.name + "  ", q.perm ? Ember : Text, q.use + " ", Text, q.reward, Mute));
+        foreach (Quest q in here) Add(Row(4, q.name + "  ", q.perm ? Ember : Text, (q.last.Contains(z) ? q.use : q.get) + " ", Text, q.reward, Mute));
         int miss = guide.quests.Count(q => Follow.Missed(q, h));
         if (miss > 0) Add(Row(10, miss == 1 ? "1 permanent reward missed" : miss + " permanent rewards missed", Bad, " in earlier acts, see Quests", Mute));
         int i = Array.IndexOf(guide.steps, s);

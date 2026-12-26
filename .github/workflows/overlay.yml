@@ -12,6 +12,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Virus scan (information only)
+        shell: powershell
+        continue-on-error: true
+        run: '& "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -DisableRemediation -File "$PWD\infernal-army\overlay\Infernal-Army-Overlay.ps1"'
       - name: Test
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File infernal-army\overlay\src\test_overlay.ps1 -Shots shots
