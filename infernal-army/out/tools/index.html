@@ -99,6 +99,16 @@ section{padding:44px 0 8px}
 .cell.guide{border-style:dashed;opacity:.7}
 .pcmods{display:grid;gap:6px}.pcm{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#0f0c0a;font-size:14px;color:#9db4ff}
 .pcm.off{color:var(--mute)}.pcm span{flex:1;min-width:0}.pcm input[type=checkbox]{width:20px;height:20px;flex:none}.pcmin{width:84px!important;min-height:36px!important;flex:none}
+#blHelp a.pri{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid #ff8a4f}
+.bl{display:grid;gap:6px;margin:0 0 16px}
+.blr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(92px,auto) auto;gap:4px 12px;align-items:center;padding:8px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px}
+.blr b{display:block;font-size:15px;overflow-wrap:anywhere}.blr small{display:block;font-size:13px;color:var(--mute)}
+.blr .v{text-align:right;font-weight:700;white-space:nowrap;color:var(--gold)}.blr .v small{font-weight:500}
+.blr .q{width:64px!important;min-height:36px!important;text-align:center;padding:0 4px!important}
+.blr .a{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.blr .a button{min-height:36px;padding:0 10px;font-size:13px}
+.blt{display:flex;gap:8px 28px;flex-wrap:wrap;align-items:baseline;margin:0 0 12px}.blt b{font-size:26px;line-height:1.1}
+.r-unique{color:#d2743a}.r-rare{color:#f0e27a}.r-magic{color:#9db4ff}.r-currency{color:#cbb891}
+@media(max-width:560px){.blr{grid-template-columns:minmax(0,1fr) auto auto}.blr .a{grid-column:1/-1}}
 .sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin:6px 0 14px}
 @media(max-width:640px){.sbs{grid-template-columns:minmax(0,1fr)}}
 .sbs-h{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a7a68;margin:0 0 6px}
@@ -244,9 +254,20 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 
 <section id="price" hidden>
   <div class="sh"><h2>Price check</h2><button id="pcClear">Clear</button></div>
-  <p class="mute" style="font-size:14px;margin-top:0">Copy any item in game (Ctrl+C), then paste it here (Ctrl+V, or long-press on the phone). Gear, uniques, currency, gems, waystones: anything. You get a trade search for items like it. The cheapest Instant Buyout listings are what it is worth now.</p>
-  <textarea id="pcPaste" spellcheck="false" placeholder="Paste an item here (Ctrl+V)" style="min-height:120px"></textarea>
+  <p class="mute" style="font-size:14px;margin-top:0">Copy any item in game (Ctrl+C), then paste it here (Ctrl+V, or long-press on the phone). Gear, uniques, currency, gems, waystones: anything. You get its price or a trade search for items like it. Paste many items at once for a priced list.</p>
+  <textarea id="pcPaste" spellcheck="false" placeholder="Paste one item, or a whole tab from the helper (Ctrl+V)" style="min-height:120px"></textarea>
   <div id="pcOut" style="margin-top:14px"></div>
+  <div class="sh" style="margin-top:26px"><h2>Full tab</h2><button id="blClear" hidden>Clear list</button></div>
+  <div id="blOut" aria-live="polite"></div>
+  <details class="card" id="blHelp" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">How to price a full tab (Windows)</summary>
+    <ol style="margin:12px 0">
+      <li>Download the helper, right-click the file and pick <b>Run with PowerShell</b>. A small window opens and stays on top (play in Windowed Fullscreen).</li>
+      <li>Open your stash tab, hover each item and press <b>Ctrl+C</b>. The window counts them. For a stack, copy it once: the amount is read too.</li>
+      <li>Press <b>Copy all</b> in the window, come back here and press <b>Ctrl+V</b>.</li>
+    </ol>
+    <p class="mute" style="font-size:14px">The helper only reads what you copy. It sends no keys, never reads the game or your screen, and never goes online. You can open it in Notepad to read it.</p>
+    <div class="row"><a class="pri" id="dlHelper" href="https://kongjarl.github.io/PoE2-Builder/infernal-army/loot/helper/Collect-Items.ps1" download>Download the helper</a></div>
+  </details>
 </section>
 
 <section id="gear">
@@ -365,6 +386,8 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 <script src="endgame.js"></script>
 <script src="mine.js"></script>
 <script src="checker.js"></script>
+<script src="prices.js"></script>
+<script src="pricelist.js"></script>
 <script>
 {
 const C = window.IAChecker;
@@ -407,7 +430,7 @@ if (playOnly) document.documentElement.classList.add("playonly");
 // two frames of this page can be open (full guide and Overview): take the other's saves
 window.addEventListener("storage", (e) => { if (e.key !== KEY || !e.newValue) return; try { const tab = st.tab; Object.assign(st, JSON.parse(e.newValue)); if (playOnly) st.tab = tab; render(); } catch (err) {} });
 window.setToolsStage = (i) => { if (st.stage !== i && STAGES[i]) { st.stage = i; save(); render(); } };
-window.toolsPaste = (t) => { if (st.tab === "price") { setPrice(t); return; } if (/Item Class:\s*Waystones?/i.test(t)) { st.ws = t; $("wsPaste").value = t; save(); showTab("maps"); renderWaystone(); return; } st.text = t; $("paste").value = t; save(); showTab("checker"); render(); };
+window.toolsPaste = (t) => { if (PriceList.split(t).length > 1) { showTab("price"); addBulk(t); return; } if (st.tab === "price") { setPrice(t); return; } if (/Item Class:\s*Waystones?/i.test(t)) { st.ws = t; $("wsPaste").value = t; save(); showTab("maps"); renderWaystone(); return; } st.text = t; $("paste").value = t; save(); showTab("checker"); render(); };
 /* ---------- tabs: one tool at a time ---------- */
 const TABS = [["play", "Play"], ["gear", "My gear"], ["checker", "Check an item"], ["price", "Price check"], ["levelling", "What's next"], ["crafting", "Crafting"], ["maps", "Waystones"], ["endgame", "Endgame"], ["filter", "Loot filter"], ["how", "How it counts"]];
 document.documentElement.classList.add("tabbed");
@@ -500,19 +523,20 @@ $("paste").addEventListener("input", () => { st.text = $("paste").value; save();
 document.addEventListener("paste", (e) => {
   if (e.target === $("paste") || e.target === $("wsPaste") || e.target === $("pcPaste")) return;
   const t = e.clipboardData && e.clipboardData.getData("text");
+  if (t && PriceList.split(t).length > 1) { e.preventDefault(); window.toolsPaste(t); return; }
   if (t && st.tab === "price" && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); setPrice(t); return; }
   if (t && /Item Class:\s*Waystones?/i.test(t)) { e.preventDefault(); window.toolsPaste(t); return; }
   if (t && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); st.text = t; $("paste").value = t; save(); render(); }
 });
 /* ---------- price check: any pasted item -> a trade search for items like it ---------- */
-// Prices cannot load inside this page (the trade site allows no requests from other pages), so the
-// result is a search: same name for uniques and stackables, the same mods (each one can be switched
+// Live listings cannot load inside this page (the trade site allows no requests from other pages), so
+// besides the saved poe.ninja price (pricelist.js) the result is a search: same name for uniques and stackables, the same mods (each one can be switched
 // off or set lower) for rares and magic items. Cheapest Instant Buyout listings first.
 const STACK = /Currency|Gems|Fragment|Omen|Splinter|Catalyst|Essence|Rune|Soul Core|Talisman|Idol|Relic|Tablet|Expedition|Breach|Ritual|Delirium|Abyss|Map Fragments|Distilled|Liquid|Socketable|Waystones?/i;
-function setPrice(t) { st.pc = t; st.pcOff = {}; st.pcMin = {}; $("pcPaste").value = t; save(); renderPrice(); }
+function setPrice(t) { if (PriceList.split(t).length > 1) { addBulk(t); t = ""; } st.pc = t; st.pcOff = {}; st.pcMin = {}; $("pcPaste").value = t; save(); renderPrice(); }
 $("pcPaste").addEventListener("input", () => setPrice($("pcPaste").value));
 $("pcClear").onclick = () => { setPrice(""); $("pcPaste").focus(); };
-function priceQuery(it) {
+function priceQuery(it, text = st.pc || "", o = st) { // o: which mods are off, minimums, options
   const local = /Shields|Foci|Bucklers|Helmets|Body Armours|Gloves|Boots|Maces|Bows|Crossbows|Quarterstaves|Staves|Wands|Sceptres|Spears|Swords|Axes|Daggers|Claws|Flails|Talismans/.test(it.cls);
   const filters = { type_filters: { filters: {} } };
   const cat = C.CLASS_CAT[it.cls]; if (cat) filters.type_filters.filters.category = { option: cat };
@@ -521,15 +545,15 @@ function priceQuery(it) {
   if (/UNIQUE/i.test(it.rarity)) { q.name = it.name; q.type = it.base; filters.type_filters.filters.rarity = { option: "unique" }; return { q, rows, kind: "unique" }; }
   if (/CURRENCY|GEM/i.test(it.rarity) || (!cat && STACK.test(it.cls))) {
     q.type = it.base;
-    const lvl = +((/^Level: (\d+)/m.exec(st.pc || "") || [])[1] || 0);
+    const lvl = +((/^Level: (\d+)/m.exec(text) || [])[1] || 0);
     if (/GEM/i.test(it.rarity) && lvl) filters.misc_filters = { filters: { gem_level: { min: lvl } } };
-    const tier = +((/^(?:Waystone )?Tier: (\d+)/m.exec(st.pc || "") || [])[1] || 0);
+    const tier = +((/^(?:Waystone )?Tier: (\d+)/m.exec(text) || [])[1] || 0);
     if (/Waystone/i.test(it.cls) && tier) filters.map_filters = { filters: { map_tier: { min: tier, max: tier } } };
     return { q, rows, kind: "stack", lvl, tier };
   }
   filters.type_filters.filters.rarity = { option: "nonunique" };
-  if (st.pcBase) q.type = it.base;
-  if (st.pcIlvl && it.ilvl) filters.misc_filters = { filters: { ilvl: { min: it.ilvl } } };
+  if (o.pcBase) q.type = it.base;
+  if (o.pcIlvl && it.ilvl) filters.misc_filters = { filters: { ilvl: { min: it.ilvl } } };
   const f = [], seen = new Set();
   it.mods.forEach((l, i) => {
     const kind = it.kinds ? it.kinds[i] : "explicit";
@@ -537,14 +561,14 @@ function priceQuery(it) {
     const id = C.statId(l, kind, local), key = i;
     const v = C.lineValue(l);
     const def = v > 0 ? (Number.isInteger(v) ? Math.floor(v * 0.85) : Math.floor(v * 0.85 * 10) / 10) : null;
-    const min = st.pcMin && st.pcMin[key] !== undefined ? st.pcMin[key] : def;
-    const on = !!id && !seen.has(id) && !(st.pcOff && st.pcOff[key]);
+    const min = o.pcMin && o.pcMin[key] !== undefined ? o.pcMin[key] : def;
+    const on = !!id && !seen.has(id) && !(o.pcOff && o.pcOff[key]);
     rows.push({ key, line: l, kind, id, min, on, can: !!id && !seen.has(id) });
     if (!on) return;
     seen.add(id);
     f.push({ id, value: min !== null && min !== "" ? { min: +min } : {}, disabled: false });
   });
-  if (f.length) q.stats.push(f.length > 2 && !st.pcAll ? { type: "count", value: { min: f.length - 1 }, filters: f } : { type: "and", filters: f });
+  if (f.length) q.stats.push(f.length > 2 && !o.pcAll ? { type: "count", value: { min: f.length - 1 }, filters: f } : { type: "and", filters: f });
   return { q, rows, kind: "mods", n: f.length };
 }
 function renderPrice() {
@@ -567,13 +591,68 @@ function renderPrice() {
       ${P.n > 2 ? `<label><input type="checkbox" id="pcAll" ${st.pcAll ? "checked" : ""}> Must have every ticked mod</label>` : ""}
     </div>`;
   }
-  out.innerHTML = `<div class="card">${head}${body}<div class="row"><button class="pri" id="pcGo">Search prices \u2197</button></div>
-    <p class="mute" style="font-size:13px;margin:10px 0 0">Opens the official trade site, Instant Buyout only, cheapest first, league ${esc(st.league || "Standard")}. The page cannot load the prices itself.</p></div>`;
+  const L = PriceList.look(it, st.pc, prices());
+  const known = L.kind === "search" ? "" : `<p style="margin:0 0 12px;font-size:22px;font-weight:700;color:var(--gold)">${worth(L)}<small style="display:block;font-size:13px;font-weight:500;color:var(--mute)">${esc([L.qty > 1 ? L.qty + " at " + PriceList.money(L.each, prices()) + " each" : "", L.note, priceAge()].filter(Boolean).join(" · "))}</small></p>`;
+  out.innerHTML = `<div class="card">${head}${known}${body}<div class="row"><button class="pri" id="pcGo">Search prices \u2197</button><button id="pcAdd">Add to the list</button></div>
+    <p class="mute" style="font-size:13px;margin:10px 0 0">Opens the official trade site, Instant Buyout only, cheapest first, league ${esc(st.league || "Standard")}.</p></div>`;
+  $("pcAdd").onclick = () => { addBulk(st.pc); $("pcAdd").textContent = "In the list"; };
   wireExt($("pcGo"), () => C.packTrade(P.q, st.league || "Standard"), "Search prices");
   out.querySelectorAll("[data-pck]").forEach((b) => (b.onchange = () => { st.pcOff = st.pcOff || {}; st.pcOff[b.dataset.pck] = !b.checked; save(); renderPrice(); }));
   out.querySelectorAll("[data-pcm]").forEach((b) => (b.onchange = () => { st.pcMin = st.pcMin || {}; st.pcMin[b.dataset.pcm] = b.value; save(); renderPrice(); }));
   for (const k of ["pcBase", "pcIlvl", "pcAll"]) { const b = $(k); if (b) b.onchange = () => { st[k] = b.checked; save(); renderPrice(); }; }
 }
+/* ---------- full tab: many pasted items -> one priced list (st.bulk: [{t: text, n: how many}]) ---------- */
+let PR = typeof PRICES !== "undefined" ? PRICES : null;
+// the saved prices are for one league: no prices for another
+const prices = () => (PR && PR.league === (st.league || "Standard") ? PR : null);
+function priceAge() {
+  const h = (Date.now() - Date.parse(PR.at)) / 36e5;
+  return "poe.ninja, " + (h < 1 ? "under an hour ago" : h < 48 ? `${Math.round(h)} hour${Math.round(h) === 1 ? "" : "s"} ago` : `${Math.round(h / 24)} days ago`);
+}
+function worth(L, n = 1) {
+  const m = (v) => PriceList.money(v, prices());
+  return L.kind === "price" ? m(L.each * L.qty * n) : m(L.lo * n) + " to " + m(L.hi * n);
+}
+function addBulk(text) {
+  st.bulk = st.bulk || [];
+  for (const t of PriceList.split(text)) if (!st.bulk.some((x) => x.t === t)) st.bulk.push({ t, n: 1 });
+  save(); renderBulk();
+}
+function renderBulk() {
+  const B = st.bulk || [], out = $("blOut"), P = prices();
+  $("blClear").hidden = !B.length; $("blHelp").open = !B.length;
+  if (!B.length) { out.innerHTML = `<p class="mute" style="font-size:14px;margin:0">Nothing in the list yet. Paste several items at once in the box above.</p>`; return; }
+  const rows = B.map((x, i) => { const it = C.parseItem(x.t); return { x, i, it, L: PriceList.look(it, x.t, P) }; });
+  const top = (r) => (r.L.kind === "price" ? r.L.each * r.L.qty : r.L.lo) * r.x.n;
+  const priced = rows.filter((r) => r.L.kind !== "search").sort((a, b) => top(b) - top(a));
+  const rank = (r) => (/RARE/i.test(r.it.rarity) ? 0 : /UNIQUE/i.test(r.it.rarity) ? 1 : /MAGIC/i.test(r.it.rarity) ? 2 : 3);
+  const open = rows.filter((r) => r.L.kind === "search").sort((a, b) => rank(a) - rank(b));
+  const row = (r) => {
+    const { it, L, x, i } = r, sub = [it.base !== it.name ? it.base : "", L.qty > 1 ? "stack of " + L.qty.toLocaleString("en") : "", it.unidentified && !L.note ? "Unidentified" : "", L.note].filter(Boolean).join(" · ");
+    const each = L.kind === "price" && L.qty * x.n > 1 ? `<small>${PriceList.money(L.each, P)} each</small>` : "";
+    return `<div class="blr"><div><b class="r-${esc(it.rarity.toLowerCase())}">${esc(it.name || it.base)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>
+      <input class="inp q" type="number" min="1" value="${x.n}" data-bn="${i}" aria-label="How many" title="How many like this">
+      <div class="v">${L.kind === "search" ? "" : worth(L, x.n) + each}</div>
+      <div class="a">${it.unidentified && !/UNIQUE/i.test(it.rarity) ? "" : `<button data-bs="${i}">Search \u2197</button>`}${/RARE|MAGIC/i.test(it.rarity) && !it.unidentified ? `<button data-be="${i}">Pick mods</button>` : ""}<button data-bx="${i}" aria-label="Remove ${esc(it.name || it.base)}">\u2715</button></div></div>`;
+  };
+  const total = priced.filter((r) => r.L.kind === "price").reduce((a, r) => a + top(r), 0);
+  const old = P && Date.now() - Date.parse(P.at) > 864e5;
+  out.innerHTML = (P ? `<div class="blt"><div><b>${PriceList.money(total, P)}</b> <span class="mute">for the ${priced.filter((r) => r.L.kind === "price").length} items with a price</span></div><span class="mute" style="font-size:13px">${priceAge()} · 1 div = ${Math.round(P.div.ex)} ex</span></div>${old ? `<div class="note" style="margin:0 0 12px">These prices are from ${esc(P.at.slice(0, 10))}.${onPages ? "" : " The website version of this page loads new ones every hour."}</div>` : ""}`
+    : `<div class="note" style="margin:0 0 12px">No saved prices for ${esc(st.league || "Standard")}${PR ? `, only for ${esc(PR.league)}` : ""}. Use the search buttons, or change the league under My gear.</div>`)
+    + (priced.length ? `<div class="bl">${priced.map(row).join("")}</div>` : "")
+    + (open.length ? `<h3>Look these up (${open.length})</h3><p class="mute" style="font-size:14px;margin:0 0 10px">No price list covers these. The search finds items with about the same mods, cheapest first.</p><div class="bl">${open.map(row).join("")}</div>` : "");
+  out.querySelectorAll("[data-bs]").forEach((b) => { const r = rows[+b.dataset.bs]; wireExt(b, () => C.packTrade(PL_Q(r), st.league || "Standard"), "Search"); });
+  out.querySelectorAll("[data-be]").forEach((b) => (b.onclick = () => { setPrice(B[+b.dataset.be].t); $("price").scrollIntoView({ block: "start", behavior: "smooth" }); }));
+  out.querySelectorAll("[data-bx]").forEach((b) => (b.onclick = () => { B.splice(+b.dataset.bx, 1); save(); renderBulk(); }));
+  out.querySelectorAll("[data-bn]").forEach((b) => (b.onchange = () => { B[+b.dataset.bn].n = Math.max(1, Math.round(+b.value) || 1); save(); renderBulk(); }));
+}
+const PL_Q = (r) => (r.it.unidentified ? { status: { option: C.TRADE_STATUS }, type: r.it.base, filters: { type_filters: { filters: { rarity: { option: "unique" } } } } } : priceQuery(r.it, r.x.t, {}).q);
+$("blClear").onclick = () => { st.bulk = []; save(); renderBulk(); };
+$("league").addEventListener("change", () => { renderPrice(); renderBulk(); });
+// The website gets new prices every hour (.github/workflows/prices.yml keeps them on the "prices" branch).
+if (onPages) fetch("https://raw.githubusercontent.com/Kongjarl/PoE2-Builder/prices/prices.json").then((r) => (r.ok ? r.json() : null))
+  .then((d) => { if (d && d.items && (!PR || d.at > PR.at)) { PR = d; renderPrice(); renderBulk(); } }).catch(() => {});
+renderBulk();
 renderPrice();
 $("clearGear").onclick = () => { if (isIA()) st.gear = {}; else st.gearB[st.build] = {}; save(); render(); };
 

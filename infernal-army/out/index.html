@@ -750,6 +750,7 @@ if(TF&&BUILD.tools){
  });
  document.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text');
   if(!t||!/Item Class:|Rarity:/i.test(t)||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  if((t.match(/^Item Class:/gm)||[]).length>1&&toolsWin&&toolsWin.toolsPaste){e.preventDefault();toolsWin.toolsPaste(t);return} // many items: the Full tab price list
   if(view=='now'&&ovPlayWin&&ovPlayWin.toolsQuick){e.preventDefault();ovPlayWin.toolsQuick(t);return}
   if(!toolsWin||!toolsWin.toolsPaste)return;
   e.preventDefault();toolsWin.toolsPaste(t)});
