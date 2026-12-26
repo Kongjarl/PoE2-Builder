@@ -112,7 +112,7 @@ function Covered { (Pixel 40 100).R -lt 45 }   # the overlay's dark bar instead 
 # downloaded scripts. The .cmd starts PowerShell and is gone, so the overlay's process is looked up.
 $dl = "$tmp\Mads' hentede filer & ting (1)"; [void](New-Item -ItemType Directory $dl); $cmd = "$dl\Infernal-Army-Overlay (1).cmd"; Copy-Item $file $cmd
 Set-Content -LiteralPath $cmd -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3"
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force -ErrorAction SilentlyContinue
+try { Set-ExecutionPolicy -Scope CurrentUser RemoteSigned -Force } catch { } # it complains that this shell itself has another policy
 $env:PSExecutionPolicyPreference = $null  # or it would inherit this test's Bypass
 function Start-Overlay {
     Start-Process cmd.exe -ArgumentList "/c `"`"$cmd`"`""
