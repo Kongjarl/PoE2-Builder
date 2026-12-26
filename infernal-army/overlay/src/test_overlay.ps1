@@ -140,6 +140,11 @@ try {
     $other.Close(); [void][T]::SetForegroundWindow($game.Handle); Wait 1200
     Check 'and comes back with the game' (Covered) $true
     Check 'still running' $ov.HasExited $false
+    # once more with downloads on: the picture should show prices of the last hours (not checked, needs the network)
+    $ov.Kill(); $ov.WaitForExit()
+    $ov = Start-Process powershell.exe -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$file`" -DataDir `"$tmp`" -Log `"$log`"" -RedirectStandardOutput "$tmp\out2.txt"
+    Wait 9000; [void][T]::SetForegroundWindow($game.Handle); Wait 900; Copy-Item2 (Item 'Currency' 'Divine Orb' '' 'Stack Size: 3/10'); Shot 'x-online'
+    Check 'still running with downloads' $ov.HasExited $false
 } finally {
     if (-not $ov.HasExited) { $ov.Kill() }
     Get-Content "$tmp\out.txt", "$tmp\err.txt" -ErrorAction SilentlyContinue
