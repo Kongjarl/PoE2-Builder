@@ -1,0 +1,1846 @@
+{
+ "name": "Infernal Army",
+ "author": "Infernal Army guide",
+ "link": "https://kongjarl.github.io/PoE2-Builder/infernal-army/out/",
+ "description": "Infernalist minion army, from level 1 to endgame. Shows the part of the guide for your level.",
+ "ascendancy": "Witch1",
+ "passives": [
+  {
+   "id": "elemental14",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "witch_sorceress_notable1",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spell_criticals1",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spell_criticals2__",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spells15",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spells18",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "cold2",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "cold34",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "sorcerer_start2",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "elemental15",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "intelligence15",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "intelligence16",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "intelligence86",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence20",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence18",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence13",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence25",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence21_",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "intelligence35_",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "spells53",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "spells57",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "spells55",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "intelligence83",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "intelligence37",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "intelligence38",
+   "level_interval": [
+    6,
+    100
+   ]
+  },
+  {
+   "id": "intelligence2",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "intelligence49",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "attributes53",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "auras8",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "auras6",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "auras19",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "attributes14",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "attributes13",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "attributes83",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "intelligence51",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence7",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence9",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence10_",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence11",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence12_",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence14",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "intelligence41__",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation6",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation7_",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation2___",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "attributes33",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "intelligence48",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence18",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence19",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence21",
+   "level_interval": [
+    21,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence26",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence20",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence41",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence42",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "attributes78",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "intelligence47",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence31",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence33",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence35",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation1",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation5",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation4",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "intelligence17",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "intelligence18",
+   "level_interval": [
+    41,
+    56
+   ],
+   "additional_text": "Choose <b>{Strength}\n<red>{Refund this at about level 57}"
+  },
+  {
+   "id": "intelligence19",
+   "level_interval": [
+    41,
+    56
+   ],
+   "additional_text": "Choose <b>{Intelligence}\n<red>{Refund this at about level 57}"
+  },
+  {
+   "id": "witch_sorceress_notable2",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation10",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation8",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "ignite11",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "ignite9",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "ignite7_",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "ignite10",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence9",
+   "level_interval": [
+    41,
+    91
+   ],
+   "additional_text": "<red>{Refund this at about level 92}"
+  },
+  {
+   "id": "minion_offence17",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence39",
+   "level_interval": [
+    41,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence15",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "intelligence39",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "intelligence40",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "intelligence33_",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence1",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence13",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence4",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield42__",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield43",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield38",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield10_",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield37",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield11",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "intelligence71",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "attributes3",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "sentinels5",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "sentinels4",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "sentinels1",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "sentinels3",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "sentinels2",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "sentinels10",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence6",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence5",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence3",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "intelligence84",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield12",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield16",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield35",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation14",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "jewel_slot2006",
+   "level_interval": [
+    57,
+    100
+   ],
+   "additional_text": "<gold>{Jewel}\nMinion damage\nMinion attack and cast speed\nEnergy shield %"
+  },
+  {
+   "id": "attributes62",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation11",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation12",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation13_",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation15_",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "jewel_slot2009",
+   "level_interval": [
+    57,
+    100
+   ],
+   "additional_text": "<gold>{Jewel}\nMinion damage\nMinion attack and cast speed\nEnergy shield %"
+  },
+  {
+   "id": "attributes63",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "stun_threshold_from_energy_shield17",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "stun_threshold_from_energy_shield15",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "stun_threshold_from_energy_shield22",
+   "level_interval": [
+    57,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence30_",
+   "level_interval": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence33_",
+   "level_interval": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence40",
+   "level_interval": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "sentinels11",
+   "level_interval": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield_recovery32_",
+   "level_interval": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield_recovery33",
+   "level_interval": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield_recovery18",
+   "level_interval": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "AscendancyWitch1Small10",
+   "level_interval": [
+    20,
+    100
+   ],
+   "additional_text": "Ascendancy points 1 and 2"
+  },
+  {
+   "id": "AscendancyWitch1Notable10",
+   "level_interval": [
+    20,
+    100
+   ],
+   "additional_text": "Ascendancy points 1 and 2"
+  },
+  {
+   "id": "AscendancyWitch1Small7",
+   "level_interval": [
+    20,
+    100
+   ],
+   "additional_text": "Ascendancy points 3 and 4"
+  },
+  {
+   "id": "AscendancyWitch1Notable7",
+   "level_interval": [
+    20,
+    100
+   ],
+   "additional_text": "Ascendancy points 3 and 4"
+  },
+  {
+   "id": "AscendancyWitch1Small4",
+   "level_interval": [
+    57,
+    100
+   ],
+   "additional_text": "Ascendancy points 5 and 6"
+  },
+  {
+   "id": "AscendancyWitch1Notable4",
+   "level_interval": [
+    57,
+    100
+   ],
+   "additional_text": "Ascendancy points 5 and 6"
+  },
+  {
+   "id": "AscendancyWitch1Small3",
+   "level_interval": [
+    57,
+    100
+   ],
+   "additional_text": "Ascendancy points 7 and 8"
+  },
+  {
+   "id": "AscendancyWitch1Notable3",
+   "level_interval": [
+    57,
+    100
+   ],
+   "additional_text": "Ascendancy points 7 and 8"
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+   "level_interval": [
+    1,
+    9
+   ],
+   "additional_text": "x2",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemMartialTempo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemUnearth",
+   "level_interval": [
+    1,
+    9
+   ],
+   "additional_text": "Until Arsonist unlocks",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemArcaneTempo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+   "level_interval": [
+    1,
+    9
+   ],
+   "additional_text": "Free, from the sceptre",
+   "support_skills": [
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gems/SupportGemElementalArmy"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "x3",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemMartialTempo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+   "level_interval": [
+    10,
+    64
+   ],
+   "additional_text": "From Flame Wall",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemPersistence"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFlameWall",
+   "level_interval": [
+    10,
+    41
+   ],
+   "additional_text": "Your button",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemArcaneTempo",
+    "Metadata/Items/Gems/SupportGemFortress"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "Free",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShield",
+    "Metadata/Items/Gem/SupportGemLastGasp"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "x6",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemPrimalArmament",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzy"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemElementalWeakness",
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "Bosses, optional",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemInspiration",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFrostBomb",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Socket this in <b>{Demon Magus}"
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemLivingBombPlayer",
+   "level_interval": [
+    22,
+    100
+   ],
+   "additional_text": "Socket this in <b>{Demon Magus}"
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFirestorm",
+   "level_interval": [
+    41,
+    100
+   ],
+   "additional_text": "Socket this in <b>{Demon Magus}"
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound",
+   "level_interval": [
+    22,
+    64
+   ],
+   "additional_text": "Free",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShield",
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gems/SupportGemElementalArmy"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+   "level_interval": [
+    22,
+    64
+   ],
+   "additional_text": "Free",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShield",
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gems/SupportGemMaim"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "Bind the <b>{Vaal Guard} that throws grenades, x8",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzy"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+   "level_interval": [
+    52,
+    64
+   ],
+   "additional_text": "From level 52",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+    "Metadata/Items/Gems/SupportGemArcaneTempoTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFlameWall",
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "Your button",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFortress"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemElementalWeakness",
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "Bosses, optional",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemInspirationTwo",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "Bind the <b>{Vaal Guard} that throws grenades, x17",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gem/SupportGemMuster"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "From Flame Wall",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo",
+    "Metadata/Items/Gem/SupportGemMuster"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "Healer",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+    "Metadata/Items/Gems/SupportGemArcaneTempoTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFlameWall",
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "Only button, gem level 19+",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+    "Metadata/Items/Gems/SupportGemFortress"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemElementalWeakness",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Socket this in <b>{Demon Magus}",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemHeightenedCurse"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Free",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gem/SupportGemEnormity",
+    "Metadata/Items/Gems/SupportGemElementalArmy",
+    "Metadata/Items/Gems/SupportGemMinionMastery"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "Free",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gems/SupportGemMaim",
+    "Metadata/Items/Gem/SupportGemEnormity",
+    "Metadata/Items/Gem/SupportGemCullingStrikeTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "Bind the <b>{Vaal Guard} that throws grenades, x20",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gems/SupportGemDecelerationTwo",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gem/SupportGemMuster"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "x1, extra minion type for Muster",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gem/SupportGemMuster"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "From Flame Wall",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "Healer",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+    "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gems/SupportGemMinionMastery"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFlameWall",
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "Only button, gem level 20",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+    "Metadata/Items/Gems/SupportGemFortress"
+   ]
+  }
+ ],
+ "inventory_slots": [
+  {
+   "inventory_id": "Weapon1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    9
+   ],
+   "additional_text": "<gold>{Rattling Sceptre}"
+  },
+  {
+   "inventory_id": "Weapon1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Rattling Sceptre}\n24% increased Spirit\n+1 to Level of all Minion Skills"
+  },
+  {
+   "inventory_id": "Offhand1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Emblem Crest Shield}\n+25 to maximum Life\n+12% to Fire Resistance"
+  },
+  {
+   "inventory_id": "Helm1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Beaded Circlet}\n+25 to maximum Life\n+12% to Cold Resistance"
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Mail Vestments}\n+25 to maximum Life\n+12% to Fire Resistance\n+15% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Gloves1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Stitched Gloves}\n+25 to maximum Life\n+12% to Cold Resistance"
+  },
+  {
+   "inventory_id": "Boots1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Lattice Sandals}\n+25 to maximum Life\n10% increased Movement Speed"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Lapis Amulet}\n+15 to Spirit"
+  },
+  {
+   "inventory_id": "Belt1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Rawhide Belt}\n+25 to maximum Life\n+10% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Ring1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Ruby Ring}\n+15 to maximum Life\n+10% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Ring2",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    10,
+    21
+   ],
+   "additional_text": "<gold>{Sapphire Ring}\n+15 to maximum Life\n+10% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Weapon1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Rattling Sceptre}\n32% increased Spirit\n+2 to Level of all Minion Skills"
+  },
+  {
+   "inventory_id": "Offhand1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Omen Crest Shield}\n+40 to maximum Life\n+18% to Fire Resistance"
+  },
+  {
+   "inventory_id": "Helm1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Gold Circlet}\n+40 to maximum Life\n+18% to Cold Resistance\n+1 to Level of all Minion Skills"
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Sacrificial Mantle}\n+40 to maximum Life\n+18% to Fire Resistance\n+25 to Spirit"
+  },
+  {
+   "inventory_id": "Gloves1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Intricate Gloves}\n+40 to maximum Life\n+18% to Cold Resistance\n+20% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Boots1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Feathered Sandals}\n+40 to maximum Life\n15% increased Movement Speed\n+15% to Fire Resistance"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Solar Amulet}\n+20 to Spirit\n+1 to Level of all Minion Skills"
+  },
+  {
+   "inventory_id": "Belt1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Rawhide Belt}\n+40 to maximum Life\n+18% to Lightning Resistance\n+10 to Strength\n+15% to Cold Resistance"
+  },
+  {
+   "inventory_id": "Ring1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Ruby Ring}\n+30 to maximum Life\n+18% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Ring2",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    22,
+    41
+   ],
+   "additional_text": "<gold>{Sapphire Ring}\n+30 to maximum Life\n+18% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Weapon1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Rattling Sceptre}\n38% increased Spirit\n+2 to Level of all Minion Skills"
+  },
+  {
+   "inventory_id": "Offhand1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Stoic Crest Shield}\n+55 to maximum Life\n+24% to Fire Resistance\n+20% to Cold Resistance"
+  },
+  {
+   "inventory_id": "Helm1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Twilight Tiara}\n+55 to maximum Life\n+24% to Cold Resistance\n+1 to Level of all Minion Skills\n+20% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Gilded Vestments}\n+55 to maximum Life\n+24% to Fire Resistance\n+35 to Spirit\n+20% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Gloves1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Embroidered Gloves}\n+55 to maximum Life\n+24% to Cold Resistance\n+20% to Fire Resistance"
+  },
+  {
+   "inventory_id": "Boots1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Studded Sandals}\n+55 to maximum Life\n20% increased Movement Speed\n+20% to Fire Resistance"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Solar Amulet}\n+30 to Spirit\n+1 to Level of all Minion Skills"
+  },
+  {
+   "inventory_id": "Belt1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Rawhide Belt}\n+60 to maximum Life\n+25% to Lightning Resistance\n+20% to Cold Resistance\n+20 to Strength"
+  },
+  {
+   "inventory_id": "Ring1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Ruby Ring}\n+45 to maximum Life\n+25% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Ring2",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    42,
+    64
+   ],
+   "additional_text": "<gold>{Sapphire Ring}\n+45 to maximum Life\n+25% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Weapon1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "<gold>{Rattling Sceptre}\n38% increased Spirit\n+2 to Level of all Minion Skills\nMinions have 38% increased maximum Life\nAllies in your Presence deal 55% increased Damage\nAllies in your Presence have 8% increased Attack Speed"
+  },
+  {
+   "inventory_id": "Offhand1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "<gold>{Vaal Crest Shield}\n80% increased Armour and Energy Shield\n+70 to maximum Life\n+30% to Fire Resistance\n+30% to Cold Resistance\n+20% to Lightning Resistance\n+80 to Armour\n+24 to maximum Energy Shield"
+  },
+  {
+   "inventory_id": "Helm1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "<gold>{Saintly Crown}\n60% increased Armour and Energy Shield\n+65 to maximum Life\n+1 to Level of all Minion Skills\n+30% to Lightning Resistance\n+20 to Intelligence\n+80 to Armour\n+24 to maximum Energy Shield"
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "<gold>{Enlightened Robe}\n+50 to Spirit\n90% increased Energy Shield\n+55 to maximum Energy Shield\n+25% to Fire Resistance\n+25% to Cold Resistance\n+25% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Gloves1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "<gold>{Ancient Cuffs}\n60% increased Armour and Energy Shield\n+65 to maximum Life\n+25 to Strength\n+35% to Cold Resistance\n+30% to Chaos Resistance\n+65 to Armour\n+20 to maximum Energy Shield"
+  },
+  {
+   "inventory_id": "Boots1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    100
+   ],
+   "unique_name": "Bones of Ullr",
+   "additional_text": "<unique>{Bones of Ullr}\n55% increased Energy Shield\n+35 to maximum Life\n+35 to maximum Mana\n25% increased Reservation Efficiency of Skills which create Undead Minions\n15% increased Movement Speed"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "<gold>{Bloodstone Amulet}\n+30 to Spirit\n+1 to Level of all Minion Skills\n+60 to maximum Life\n+25 to Intelligence\n+25% to Lightning Resistance\n+45 to maximum Energy Shield"
+  },
+  {
+   "inventory_id": "Belt1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "<gold>{Rawhide Belt}\n+70 to maximum Life\n+25% to Fire Resistance\n+25% to Cold Resistance\n+20% to Chaos Resistance"
+  },
+  {
+   "inventory_id": "Ring1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "<gold>{Ruby Ring}\n+65 to maximum Life\n+25 to Intelligence\n+25 to Strength\n+25% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Ring2",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    91
+   ],
+   "additional_text": "<gold>{Sapphire Ring}\n+65 to maximum Life\n+25 to Intelligence\n+35% to Fire Resistance\n+25% to Chaos Resistance"
+  },
+  {
+   "inventory_id": "Flask1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "<gold>{Grand Life Flask}\nLife Flasks gain 0.1 charges per Second"
+  },
+  {
+   "inventory_id": "Flask1",
+   "slot_x": 1,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "<gold>{Grand Mana Flask}\nMana Flasks gain 0.1 charges per Second"
+  },
+  {
+   "inventory_id": "Charm1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "<gold>{Thawing Charm}"
+  },
+  {
+   "inventory_id": "Charm1",
+   "slot_x": 1,
+   "slot_y": 0,
+   "level_interval": [
+    65,
+    100
+   ],
+   "additional_text": "<gold>{Staunching Charm}"
+  },
+  {
+   "inventory_id": "Weapon1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "<gold>{Rattling Sceptre}\n55% increased Spirit\n+3 to Level of all Minion Skills\nMinions have 38% increased maximum Life\nAllies in your Presence deal 90% increased Damage\nAllies in your Presence deal 20 to 31 added Attack Fire Damage\nAllies in your Presence have 14% increased Attack Speed"
+  },
+  {
+   "inventory_id": "Offhand1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    92,
+    100
+   ],
+   "unique_name": "Prism Guardian",
+   "additional_text": "<unique>{Prism Guardian}\n190% increased Armour and Energy Shield\n+50 to Spirit\n+25 to Dexterity\n+20% to all Elemental Resistances\n1% increased Spirit Reservation Efficiency of Buff Skills per 100 Maximum Life"
+  },
+  {
+   "inventory_id": "Helm1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "<gold>{Saintly Crown}\n90% increased Armour and Energy Shield\n+65 to maximum Life\n+2 to Level of all Minion Skills\n+30% to Lightning Resistance\n+20 to Intelligence\n+80 to Armour\n+24 to maximum Energy Shield"
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "<gold>{Enlightened Robe}\n+50 to Spirit\n100% increased Energy Shield\n+65 to maximum Energy Shield\n+25% to Fire Resistance\n+25% to Cold Resistance\n+25% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Gloves1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "<gold>{Ancient Cuffs}\n90% increased Armour and Energy Shield\n+65 to maximum Life\n+25 to Strength\n+40% to Cold Resistance\n+30% to Chaos Resistance\n+65 to Armour\n+20 to maximum Energy Shield"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "<gold>{Bloodstone Amulet}\n+40 to Spirit\n+2 to Level of all Minion Skills\n+60 to maximum Life\n+25 to Intelligence\n+25% to Lightning Resistance\n+45 to maximum Energy Shield"
+  },
+  {
+   "inventory_id": "Ring1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "<gold>{Ruby Ring}\n+65 to maximum Life\n+25 to Intelligence\n+35 to Strength\n+35% to Lightning Resistance"
+  },
+  {
+   "inventory_id": "Ring2",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "<gold>{Sapphire Ring}\n+65 to maximum Life\n+25 to Intelligence\n+40% to Fire Resistance\n+25% to Chaos Resistance"
+  },
+  {
+   "inventory_id": "Charm1",
+   "slot_x": 2,
+   "slot_y": 0,
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "<gold>{Grounding Charm}"
+  }
+ ]
+}
