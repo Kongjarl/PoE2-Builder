@@ -69,7 +69,7 @@ Check 'a list is not an item' ([IaOverlay.Item]::Is((Item 'Rare' 'A' 'B') + "`r`
 $real = [IaOverlay.Prices]::Parse($json)
 Check 'real price file' ($real.items['Divine Orb']) 1
 [IO.File]::WriteAllText("$tmp\prices.json", $json)
-Check 'link round trip' ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String((([IaOverlay.App]::ItemUrl("Rarity: Ünique ab")) -replace '^.*#item=' -replace '-', '+' -replace '_', '/').PadRight(28, '=')))) 'Rarity: Ünique ab'
+Check 'link round trip' ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String((([IaOverlay.App]::ItemUrl("Rarity: Ünique ab")) -replace '^.*#item=' -replace '-', '+' -replace '_', '/').PadRight(24, '=')))) 'Rarity: Ünique ab'
 
 # ---------- 2. the window ----------
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
