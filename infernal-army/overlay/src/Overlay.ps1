@@ -14,7 +14,7 @@ Run it: double-click this file. If Windows warns about an unknown publisher, pic
 Close it with the X in the overlay.
 
 What it reads: the game's own log file (logs\Client.txt) for your zone and level, and the clipboard once each time you
-copy an item in the game with Ctrl+C.
+copy an item in the game with Ctrl+C. For the path on the passive tree, where the mouse is when you press F9.
 What it does not do: it sends no keys or clicks to the game, never opens the game's process or files, and never looks at the screen.
 Online it only loads two data files: item prices and guide updates from github.com/Kongjarl/PoE2-Builder.
 Settings are saved in %APPDATA%\InfernalArmyOverlay.
@@ -44,7 +44,7 @@ trap {
     if (-not $NoWindow) { Write-Host "The overlay did not start: $($_.Exception)" -ForegroundColor Red; [void](Read-Host 'Send this text to Claude. Press Enter to close') }
     break
 }
-Add-Type -TypeDefinition $code -Language CSharp -ReferencedAssemblies PresentationFramework, PresentationCore, WindowsBase, System.Xaml, System.Web.Extensions, System.Core
+Add-Type -TypeDefinition $code -Language CSharp -ReferencedAssemblies PresentationFramework, PresentationCore, WindowsBase, System.Xaml, System.Web.Extensions, System.Core, System.Windows.Forms, System.Drawing
 if ($NoWindow) { return }
 
 $mutex = New-Object System.Threading.Mutex($false, 'InfernalArmyOverlay')

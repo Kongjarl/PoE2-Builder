@@ -73,6 +73,12 @@ Check 'real price file' ($real.items['Divine Orb']) 1
 [IO.File]::WriteAllText("$tmp\prices.json", $json)
 Check 'link round trip' ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String((([IaOverlay.App]::ItemUrl("Rarity: Ünique ab")) -replace '^.*#item=' -replace '-', '+' -replace '_', '/').PadRight(24, '=')))) 'Rarity: Ünique ab'
 
+$a = New-Object Windows.Point(100, 50); $b = New-Object Windows.Point(40, 850)
+$f = [IaOverlay.Fit]::Two($a, (New-Object Windows.Point(30, 15)), $b, (New-Object Windows.Point(18, 175)))
+Check 'two points give the zoom' ('{0:0.###} {1:0.#} {2:0.#}' -f $f.k, $f.x, $f.y) ('{0:0.###} {1:0.#} {2:0.#}' -f 0.2, 10, 5)
+Check 'two wrong points are refused' ($null -eq [IaOverlay.Fit]::Two($a, (New-Object Windows.Point(30, 15)), $b, (New-Object Windows.Point(200, 20)))) $true
+$h = New-State; [void]$h.Line((Area 46 'MapHideoutShoreline_Claimable')); Check 'claiming a hideout is not a map' $h.Cur.maps $false
+
 # ---------- 2. the window ----------
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -TypeDefinition @'
@@ -149,6 +155,28 @@ try {
     for ($i = 0; $i -lt 5; $i++) { Press 0x76 }; Shot '8-price-list'
     Add-Log @((Area 80 'MapBluff'), (L ': Testchar (Infernalist) is now level 96')); Wait 1800
     foreach ($t in 'step', 'gems', 'tree', 'gear', 'quests') { Press 0x76; Shot "9-endgame-$t" }
+    # the path over a stand-in for the game's tree: grey dots where the game would draw its passives
+    Add-Log @((L ': Testchar (Infernalist) is now level 97')); Wait 1200
+    $tr = $g.tree; $k = 0.062; $ox = 1000 - 15300 * $k; $oy = 60
+    function At($i) { [int]($tr.nodes[$i][0] * $script:k + $script:ox), [int]($tr.nodes[$i][1] * $script:k + $script:oy) }
+    $script:k = $k; $script:ox = $ox; $script:oy = $oy
+    $game.Add_Paint({ param($o, $e) foreach ($q in $tr.nodes) { $r = $(if ($q[2] -gt 0) { 4 } else { 2 }); $e.Graphics.FillEllipse([System.Drawing.Brushes]::Gray, [int]($q[0] * $script:k + $script:ox) - $r, [int]($q[1] * $script:k + $script:oy) - $r, 2 * $r, 2 * $r) } })
+    $game.Refresh(); Wait 300
+    # a passive that is new at this stage, and the ring's pixel 9 or 5 to its left
+    $st = $g.stages[$g.steps[[IaOverlay.Follow]::StepFor($g, (& { $z = New-State; [void]$z.Line((Area 80 'MapBluff')); [void]$z.Line((L ': T (Witch) is now level 97')); $z.Cur }))].stage]
+    $new = $st.big[0]
+    function Ringed { $c = At $new; foreach ($d in 8, 9, 10) { $p = Pixel ($c[0] - $d) $c[1]; if ($p.R -gt 200 -and $p.G -lt 170 -and $p.B -lt 90) { return $true } }; $false }
+    function Point-At($i) { $c = At $i; [void][T]::SetCursorPos($c[0], $c[1]); Wait 120 }
+    Press 0x78; Shot 'p1-hint'
+    Point-At $tr.anchors[0]; Press 0x78; Check 'nothing drawn after one point the first time' (Ringed) $false
+    Point-At $tr.anchors[1]; Press 0x78; Shot 'p2-path'; Check 'the path sits on the passives' (Ringed) $true
+    $before = $script:Clicks; Click 700 500; Check 'clicks go through the path' ($script:Clicks - $before) 1
+    Press 0x78; Check 'F9 removes it' (Ringed) $false
+    $script:ox += 40; $script:oy += 25; $game.Refresh(); Wait 300
+    Press 0x78; Point-At $tr.anchors[0]; Press 0x78; Check 'one point is enough the next time' (Ringed) $true
+    $script:k *= 0.9; $game.Refresh(); Wait 300; Point-At $tr.anchors[0]; Press 0x78; Check 'pointing away from the second passive removes it' (Ringed) $false
+    Press 0x78; Press 0x78; Point-At $tr.anchors[1]; Press 0x78; Shot 'p3-new-zoom'; Check 'a second point fixes a new zoom' (Ringed) $true
+    [void][T]::SetCursorPos(700, 700); Press 0x78
     Press 0x75; Check 'F6 hides it' (Covered) $false
     Press 0x75; Check 'F6 shows it again' (Covered) $true
     $other = New-Object System.Windows.Forms.Form; $other.Text = 'Notepad'; $other.StartPosition = 'Manual'; $other.Bounds = New-Object System.Drawing.Rectangle(600, 400, 300, 200); $other.Show(); $other.Activate(); Wait 1200
