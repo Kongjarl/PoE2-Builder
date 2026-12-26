@@ -1,0 +1,120 @@
+"""Build the in-game overlay for Windows: one PowerShell file with the program and the guide inside.
+
+Run: python3 infernal-army/overlay/src/build_overlay.py   (after any change to stages.js, extra.js, quests.json, Overlay.cs)
+Writes ../guide.json (the overlay loads the newest one from the website at start) and ../Infernal-Army-Overlay.ps1.
+Test: .github/workflows/overlay.yml runs src/test_overlay.ps1 on Windows.
+"""
+import base64, datetime, io, json, os, re, subprocess
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+IA = os.path.join(HERE, "..", "..")
+OUT = os.path.join(HERE, "..")
+
+# When each step of the guide's levelling roadmap starts: (act, level). Act 7 is maps. None: only by hand.
+# Same order as ROAD in stages.js; the build stops when the two no longer match.
+WHEN = [("Level 1 to 6", 1, 1), ("Level 6", 1, 6), ("Act 1 boss", 1, 10), ("Act 2", 2, 1), ("Act 3", 3, 1),
+        ("Act 3", 3, 38), ("Level 41", 3, 41), ("Act 4", 4, 1), ("Act 5", 5, 1), ("Early maps", 7, 1),
+        ("Level 96", 7, 96), ("Later", None, None)]
+
+# Same rules as the quest page (quests/index.html), so both tick the same quests from the same log.
+TOWN = re.compile(r"encampment|caravan|hideout|hideaway|kingsmarch|refuge|ngakanu|\(varric\)|plunder's point", re.I)
+VAGUE = re.compile(r"several|islands|encounters|altars|dreams|trial of the sekhemas or", re.I)
+
+
+# Item mods left out of the gear tab to keep it short
+FILLER = re.compile(r"^\+\d+ to (Armour|maximum Mana)$|^\d+% increased Armour and Energy Shield$")
+
+
+def zkey(z):
+    return re.sub(r"[^a-z0-9' ]", "", re.sub(r"^the ", "", z.lower().replace("\u2019", "'"))).strip()
+
+
+def parts(leg):
+    return [p for p in (re.sub(r"\(.*?\)", "", x).strip() for x in re.split(r",| or |/| and ", leg)) if p]
+
+
+def quest(e):
+    legs = [x.strip() for x in re.sub(r"^Act \d+ · ", "", e["zone"]).split("→")]
+    target = []
+    for leg in reversed(legs):
+        target = [p for p in parts(leg) if not TOWN.search(p) and not VAGUE.search(p)]
+        if target:
+            break
+    return {"act": e["act"], "name": e["name"], "where": re.sub(r"^Act \d+ · ", "", e["zone"]), "use": e["use"],
+            "get": e["get"], "reward": e["reward"], "perm": bool(e.get("perm")),
+            "target": [zkey(t) for t in target], "zones": sorted({zkey(p) for leg in legs for p in parts(leg)}),
+            "last": [zkey(p) for p in parts(legs[-1])]}
+
+
+def icon(rel, size):
+    im = Image.open(os.path.join(IA, rel)).convert("RGBA")
+    im.thumbnail((size, size), Image.LANCZOS)
+    b = io.BytesIO()
+    im.save(b, "PNG")
+    return base64.b64encode(b.getvalue()).decode()
+
+
+def guide():
+    d = json.loads(subprocess.run(["node", os.path.join(HERE, "dump_guide.js")], capture_output=True, text=True, check=True).stdout)
+    assert len(d["ROAD"]) == len(WHEN), "the roadmap changed: update WHEN"
+    steps = []
+    for (when, title, text, stage), (label, act, lvl) in zip(d["ROAD"], WHEN):
+        assert when.startswith(label), f"the roadmap changed: {when!r} is not {label!r}"
+        steps.append({"when": when, "title": title, "text": text, "stage": int(stage) - 1, "act": act or 0, "lvl": lvl or 0})
+    art, used, stages = d["ART"], set(), []
+    for i, (s, p) in enumerate(zip(d["S"], d["PLAN"])):
+        gems = []
+        for name, note, links in s["k"]:
+            links = [x.lstrip("*") for x in links]
+            used.update([name] + links)
+            gems.append({"name": name, "note": note, "links": links})
+        gear = []
+        for slot, it in d["IT"][str(i)]:
+            # "Dia ..." are the build author's own names for example rares: the base says more
+            own = it["name"].startswith("Dia ")
+            name = (it["base"] or slot) if own else it["name"]
+            mods = [m for m in it["mods"] if m and not FILLER.search(m)]
+            if own and not mods and not it["base"]:
+                continue  # placeholder: any item will do
+            row = {"slot": slot, "name": name, "unique": it["rar"] == "UNIQUE", "mods": mods}
+            if gear and gear[-1]["name"] == name and gear[-1]["mods"] == mods:
+                gear[-1]["slot"] = f"2 {slot}s"  # two of the same jewel
+            else:
+                gear.append(row)
+        stages.append({"name": s["h"], "army": s["m"], "note": s["x"], "gems": gems, "gear": gear, "points": p["points"],
+                       "add": [{"n": a["n"], "s": a["s"]} for a in p["add"]], "addSmall": p["addSmall"],
+                       "rem": [a["n"] for a in p["rem"]], "remSmall": p["remSmall"]})
+    icons = {n: icon(art["gem"][n], 40) for n in sorted(used) if n in art["gem"]}
+    q = json.load(open(os.path.join(IA, "..", "quests", "quests.json"), encoding="utf-8"))["entries"]
+    quests = [quest(e) for e in q]
+    zact = {}
+    for e in quests:
+        if e["act"] < 7:
+            for z in e["zones"]:
+                zact.setdefault(z, e["act"])
+    return {"steps": steps, "stages": stages, "quests": quests, "zoneActs": zact, "icons": icons}
+
+
+def main():
+    path, g = os.path.join(OUT, "guide.json"), guide()
+    old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    made = old.pop("made", None)
+    if old != g or not made:  # keep the date when nothing changed, so rebuilds give the same file
+        made = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    text = json.dumps({"made": made, **g}, ensure_ascii=False, separators=(",", ":"))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    cs = open(os.path.join(HERE, "Overlay.cs"), encoding="utf-8").read()
+    ps = open(os.path.join(HERE, "Overlay.ps1"), encoding="utf-8").read()
+    for part in (cs, text):  # both sit in '@ ... '@ blocks
+        assert not re.search(r"(?m)^'@", part)
+    ps = ps.replace("{{CODE}}", cs).replace("{{GUIDE}}", text)
+    # Windows PowerShell reads a file without a byte order mark in the old local code page
+    with open(os.path.join(OUT, "Infernal-Army-Overlay.ps1"), "w", encoding="utf-8-sig", newline="\r\n") as f:
+        f.write(ps)
+    print(f"{len(g['steps'])} steps, {len(g['quests'])} quests, {len(g['icons'])} icons, guide.json {len(text) // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()

@@ -217,7 +217,7 @@ $('#meta').textContent=`Patch ${QDATA.patch}. Checked ${QDATA.updated}. Your tic
 addEventListener('claude:export',ev=>ev.detail.setRows('#list',E.map(e=>({Act:ACTS[e.act],Type:TYPES[e.type],Name:e.name,Zone:e.zone,'Get it':e.get,'Use it':e.use,Reward:e.reward,'Quest items':(e.items||[]).join(', '),Note:e.note||'',Done:done.has(e.key)?'yes':''}))));
 /* ---------- game log (Client.txt): zones entered -> ticks and missed quests ---------- */
 // The zone where each quest is done: the last place in its route that is not a town
-const TOWN=/encampment|caravan|hideout|kingsmarch|refuge|ngakanu|\(varric\)|clearfell encampment|ziggurat encampment|plunder's point/i;
+const TOWN=/encampment|caravan|hideout|hideaway|kingsmarch|refuge|ngakanu|\(varric\)|clearfell encampment|ziggurat encampment|plunder's point/i;
 const zkey=z=>norm(z).replace(/^the /,'').replace(/[^a-z0-9' ]/g,'').trim();
 E.forEach(e=>{const route=String(e.zone).replace(/^Act \d+ · /,'').split(/→/).map(x=>x.trim());
   const opts=[];for(let i=route.length-1;i>=0;i--){const parts=route[i].split(/,| or |\/| and /).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean);

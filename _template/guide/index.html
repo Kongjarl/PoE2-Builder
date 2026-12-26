@@ -351,6 +351,20 @@ main>section:not([hidden])~section:not([hidden]){padding-top:48px}
 <div class="road" id="roadlist"></div>
 </section>
 
+<section id="overlay" data-view="level">
+<div class="sh"><h2>In-game overlay</h2><span class="mute">This guide on top of the game, for Windows. It follows your zone and level.</span></div>
+<div class="card pad">
+<ol style="margin:0 0 14px;padding-left:20px">
+<li>In the game's graphics settings, pick <b>Windowed Fullscreen</b>.</li>
+<li>Download the overlay, right-click the file and pick <b>Run with PowerShell</b>. Run it again each time you play.</li>
+<li>Hover an item and press <b>Ctrl+C</b>: its price pops up. Rares get no automatic price, so press <b>F8</b> to open them in the price check.</li>
+</ol>
+<p><b>F6</b> shows or hides it, <b>F7</b> goes to the next tab. Drag it by its top line. Clicks on the text go through to the game.</p>
+<p><a id="ovlGet" target="_blank" rel="noopener" style="font-weight:600">Download the overlay</a></p>
+<p class="mute" style="font-size:14px;margin-bottom:0">It reads the game's log file, and an item when you copy it. It sends no keys or clicks to the game and never opens the game's process. Not affiliated with or endorsed by Grinding Gear Games.</p>
+</div>
+</section>
+
 <section id="passives" data-view="build">
 <div class="sh"><h2>Passives</h2><span class="badge" id="pbadge"></span></div>
 <div class="two">
@@ -698,8 +712,9 @@ function ovRender(){const s=S[stage];
 const T=!!BUILD.tools;
 const VIEWS=[['now','My character',T],['build','Build',1],['gear','Gear & trade',T],['level','Levelling & quests',1],['maps','Maps & endgame',T],['filter','Loot filter',T],['about','About & import',1]].filter(v=>v[2]);
 /* sub pages: 't:x' is tab x of the tools frame, anything else is the id of a section */
+if(BUILD.overlay)$('ovlGet').href=BUILD.overlay;else $('overlay').dataset.view='none';
 const SUB={gear:[['t:gear','My gear'],['t:checker','Check an item'],['t:price','Price check'],['t:crafting','Crafting'],['weights','Gear priorities'],['t:how','How it counts']],
- level:[['road','Roadmap'],['t:levelling','Checklist'],['quests','Side quests']],maps:[['t:maps','Waystones'],['t:endgame','Endgame']],filter:[['t:filter','Loot filter']]};
+ level:[['road','Roadmap'],['t:levelling','Checklist'],['quests','Side quests'],['overlay','In-game overlay']],maps:[['t:maps','Waystones'],['t:endgame','Endgame']],filter:[['t:filter','Loot filter']]};
 for(const v in SUB)SUB[v]=SUB[v].filter(([k])=>k.startsWith('t:')?T:document.getElementById(k)&&$(k).dataset.view!='none');
 const TAB2V={play:'now'};for(const v in SUB)for(const[k]of SUB[v])if(k.startsWith('t:'))TAB2V[k.slice(2)]=v;
 const subTab={};let view='';const VKEY=SKEY+':view';
