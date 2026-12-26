@@ -1,7 +1,7 @@
-"""Build the in-game overlay for Windows: one PowerShell file with the program and the guide inside.
+"""Build the in-game overlay for Windows: one file to double-click, with the program and the guide inside.
 
 Run: python3 infernal-army/overlay/src/build_overlay.py   (after any change to stages.js, extra.js, quests.json, Overlay.cs)
-Writes ../guide.json (the overlay loads the newest one from the website at start) and ../Infernal-Army-Overlay.ps1.
+Writes ../guide.json (the overlay loads the newest one from the website at start) and ../Infernal-Army-Overlay.cmd.
 Test: .github/workflows/overlay.yml runs src/test_overlay.ps1 on Windows.
 """
 import base64, datetime, io, json, os, re, subprocess
@@ -47,6 +47,36 @@ def quest(e):
             "last": [zkey(p) for p in parts(legs[-1])]}
 
 
+# Two passives everyone can find, far apart: pointing at them tells the overlay where the game drew its tree
+ANCHORS = ["Raw Destruction", "Lord of Horrors"]
+
+
+def tree_paths(stages):
+    """Adds each stage's path (node numbers) to the stages and returns the part of the tree around them."""
+    t = json.load(open(os.path.join(IA, "tree.json"), encoding="utf-8"))
+    ids = json.load(open(os.path.join(HERE, "passive_ids.json"), encoding="utf-8"))
+    n, near = t["n"], {}
+    for a, b in zip(t["l"][::2], t["l"][1::2]):
+        near.setdefault(a, set()).add(b)
+        near.setdefault(b, set()).add(a)
+    # sockets inside a jewel stand alone in the data and are not on the tree itself
+    paths = [{i for i in t["s"][str(k + 1)] if near.get(i, set()) & set(t["s"][str(k + 1)])} for k in range(len(stages))]
+    used = set().union(*paths)
+    x0, x1 = min(n[i][0] for i in used) - 700, max(n[i][0] for i in used) + 700
+    y0, y1 = min(n[i][1] for i in used) - 700, max(n[i][1] for i in used) + 700
+    keep = [i for i in range(len(n)) if x0 <= n[i][0] <= x1 and y0 <= n[i][1] <= y1 and near.get(i)]
+    at = {i: k for k, i in enumerate(keep)}
+    for st, path in zip(stages, paths):
+        st["path"] = sorted(at[i] for i in path)
+    links = [(at[a], at[b]) for a in keep for b in near[a] if a < b and b in at]
+    names = {t["name"][i]: at[i] for i in keep if n[i][2] == 1}
+    # x, y, kind (0 small, 1 notable, 2 keystone, 3 jewel), and the circle it sits on: centre x, y, radius
+    return {"nodes": [[*n[i][:5], n[i][6]] for i in keep], "links": [x for l in links for x in l],
+            "ids": [ids[i] or "" for i in keep],
+            "big": {str(at[i]): [t["name"][i], t["sd"][i]] for i in sorted(used) if n[i][2]},
+            "anchors": [names[a] for a in ANCHORS], "anchorNames": ANCHORS}
+
+
 def icon(rel, size):
     im = Image.open(os.path.join(IA, rel)).convert("RGBA")
     im.thumbnail((size, size), Image.LANCZOS)
@@ -83,8 +113,9 @@ def guide():
             else:
                 gear.append(row)
         stages.append({"name": s["h"], "army": s["m"], "note": s["x"], "gems": gems, "gear": gear, "points": p["points"],
-                       "add": [{"n": a["n"], "s": a["s"]} for a in p["add"]], "addSmall": p["addSmall"],
-                       "rem": [a["n"] for a in p["rem"]], "remSmall": p["remSmall"]})
+                       # the other passives come from the tree, which has the Witch's own versions of those by the start
+                       "asc": [{"n": a["n"], "s": a["s"]} for a in p["add"] if a["k"] == "A"]})
+    tree = tree_paths(stages)
     icons = {n: icon(art["gem"][n], 40) for n in sorted(used) if n in art["gem"]}
     q = json.load(open(os.path.join(IA, "..", "quests", "quests.json"), encoding="utf-8"))["entries"]
     quests = [quest(e) for e in q]
@@ -93,7 +124,7 @@ def guide():
         if e["act"] < 7:
             for z in e["zones"]:
                 zact.setdefault(z, e["act"])
-    return {"steps": steps, "stages": stages, "quests": quests, "zoneActs": zact, "icons": icons}
+    return {"steps": steps, "stages": stages, "quests": quests, "zoneActs": zact, "tree": tree, "icons": icons}
 
 
 def main():
@@ -110,8 +141,8 @@ def main():
     for part in (cs, text):  # both sit in '@ ... '@ blocks
         assert not re.search(r"(?m)^'@", part)
     ps = ps.replace("{{CODE}}", cs).replace("{{GUIDE}}", text)
-    # Windows PowerShell reads a file without a byte order mark in the old local code page
-    with open(os.path.join(OUT, "Infernal-Army-Overlay.ps1"), "w", encoding="utf-8-sig", newline="\r\n") as f:
+    # no byte order mark: cmd.exe reads the first lines
+    with open(os.path.join(OUT, "Infernal-Army-Overlay.cmd"), "w", encoding="utf-8", newline="\r\n") as f:
         f.write(ps)
     print(f"{len(g['steps'])} steps, {len(g['quests'])} quests, {len(g['icons'])} icons, guide.json {len(text) // 1024} KB")
 

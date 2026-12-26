@@ -31,19 +31,22 @@ public class GemLink { public string name, note; public string[] links; }
 public class Gear { public string slot, name; public bool unique; public string[] mods; }
 public class Passive { public string n, s; }
 public class Stage {
-    public string name, army, note; public GemLink[] gems; public Gear[] gear; public int points, addSmall, remSmall;
-    public Passive[] add; public string[] rem;
+    public string name, army, note; public GemLink[] gems; public Gear[] gear; public int points;
+    public Passive[] asc; public int[] path; // ascendancy passives new here; the stage's nodes on the tree
 }
 public class Quest {
     public int act; public string name, where, use, get, reward; public bool perm; public string[] target, zones, last;
     public bool In(string zone) { return zones.Contains(zone); }
 }
+// The passive tree around the build: nodes are x, y, kind, and the circle they sit on (centre x, y, radius)
+public class Tree { public double[][] nodes; public int[] links, anchors; public string[] anchorNames, ids; public Dictionary<string, string[]> big; public Point At(int i) { return new Point(nodes[i][0], nodes[i][1]); } }
 public class Guide {
+    public Tree tree;
     public string made; public Step[] steps; public Stage[] stages; public Quest[] quests;
     public Dictionary<string, int> zoneActs; public Dictionary<string, string> icons;
     public static Guide Parse(string json) {
         Guide g = Json.Read<Guide>(json);
-        if (g == null || g.steps == null || g.steps.Length == 0 || g.stages == null || g.quests == null || g.zoneActs == null || g.icons == null)
+        if (g == null || g.steps == null || g.steps.Length == 0 || g.stages == null || g.quests == null || g.zoneActs == null || g.icons == null || g.tree == null)
             throw new FormatException("not a guide file");
         foreach (Step s in g.steps) if (s.stage < 0 || s.stage >= g.stages.Length) throw new FormatException("step without a stage");
         return g;
@@ -58,16 +61,18 @@ public static class Json {
 // ---------- the game's log file ----------
 public class Hero {
     public string name = "", cls = ""; public int lvl, act, areaLvl, streak; public bool maps;
-    public string zone = ""; public HashSet<string> seen = new HashSet<string>(); public HashSet<int> acts = new HashSet<int>();
+    public string zone = ""; public HashSet<string> seen = new HashSet<string>(); public HashSet<int> acts = new HashSet<int>(); public HashSet<string> taken = new HashSet<string>();
 }
 // Follows one character through Client.txt. Uses three kinds of lines and ignores the rest (chat too):
 //   [SCENE] Set Source [Clearfell]                    the zone
 //   Generating level 10 area "G1_11" with seed 1      act and area level
 //   : Name (Infernalist) is now level 12              the level (also logged for party members)
+//   Successfully allocated passive skill id: spells18, name: Spell Damage      (or "unallocated")
 public class LogState {
     static readonly Regex Lvl = new Regex(@"\] : (\S+) \(([^)]+)\) is now level (\d+)\s*$");
     static readonly Regex Scene = new Regex(@"\] \[SCENE\] Set Source \[(.+)\]\s*$");
     static readonly Regex Area = new Regex(@"\] Generating level (\d+) area ""([^""]+)""");
+    static readonly Regex Took = new Regex(@"\] Successfully (un)?allocated passive skill id: (\S+), name:");
     static readonly Regex NoZone = new Regex(@"^(\(.*\)|Act \d+)$"); // written while a zone loads
     readonly Dictionary<string, int> zoneActs;
     readonly string pinned;
@@ -95,11 +100,15 @@ public class LogState {
         }
         if (l.IndexOf("Generating level", StringComparison.Ordinal) >= 0 && (m = Area.Match(l)).Success) {
             string id = m.Groups[2].Value;
-            Cur.areaLvl = int.Parse(m.Groups[1].Value);
+            Cur.areaLvl = Regex.IsMatch(id, "Hideout|town", RegexOptions.IgnoreCase) ? 0 : int.Parse(m.Groups[1].Value);
             Match a = Regex.Match(id, @"^G(\d)_");
             if (a.Success) Cur.act = Math.Max(Cur.act, a.Groups[1].Value[0] - '0');
-            if (Regex.IsMatch(id, "^Map|Endgame", RegexOptions.IgnoreCase)) Cur.maps = true;
+            if (Regex.IsMatch(id, "^Map(?!Hideout)|Endgame", RegexOptions.IgnoreCase)) Cur.maps = true;
             return true;
+        }
+        if (l.IndexOf("allocated passive", StringComparison.Ordinal) >= 0 && (m = Took.Match(l)).Success) {
+            string id = m.Groups[2].Value;
+            return m.Groups[1].Success ? Cur.taken.Remove(id) : Cur.taken.Add(id);
         }
         return false;
     }
@@ -272,10 +281,112 @@ public class Quote {
     }
 }
 
+// ---------- the path on the passive tree ----------
+// What to take next: the stage's path against what the log says this character has.
+public class Plan {
+    public bool known; // the log lists this character's passives; otherwise the stages before this one count as taken
+    public HashSet<int> path, have; public List<int> big = new List<int>(), next = new List<int>(), gone;
+    public static Plan Of(Guide g, int stage, HashSet<string> taken) {
+        Tree t = g.tree; Plan p = new Plan { path = new HashSet<int>(g.stages[stage].path) };
+        HashSet<int> mine = new HashSet<int>(Enumerable.Range(0, t.ids.Length).Where(i => t.ids[i] != "" && taken.Contains(t.ids[i])));
+        p.known = mine.Count > 0;
+        if (!p.known) for (int s = 0; s < stage; s++) mine.UnionWith(g.stages[s].path);
+        p.have = new HashSet<int>(mine.Where(p.path.Contains));
+        p.gone = mine.Where(i => !g.stages.Skip(stage).Any(s => s.path.Contains(i))).ToList(); // taking a later one early is fine
+        Dictionary<int, List<int>> near = new Dictionary<int, List<int>>();
+        foreach (int i in p.path) near[i] = new List<int>();
+        for (int i = 0; i < t.links.Length; i += 2) if (p.path.Contains(t.links[i]) && p.path.Contains(t.links[i + 1])) { near[t.links[i]].Add(t.links[i + 1]); near[t.links[i + 1]].Add(t.links[i]); }
+        // steps from what you have, or from the lowest passive, by the class start
+        Dictionary<int, int> dist = new Dictionary<int, int>(), from = new Dictionary<int, int>(); Queue<int> q = new Queue<int>();
+        IEnumerable<int> start = p.have.Count > 0 ? p.have : (IEnumerable<int>)p.path.OrderByDescending(i => t.nodes[i][1]).Take(1);
+        foreach (int i in start) { dist[i] = p.have.Contains(i) ? 0 : 1; q.Enqueue(i); }
+        while (q.Count > 0) { int i = q.Dequeue(); foreach (int j in near[i]) if (!dist.ContainsKey(j)) { dist[j] = dist[i] + 1; from[j] = i; q.Enqueue(j); } }
+        // passives of earlier stages first, then the closest
+        Func<int, int> first = i => { for (int s = 0; s < stage; s++) if (g.stages[s].path.Contains(i)) return s; return stage; };
+        List<int> todo = p.path.Where(i => !p.have.Contains(i) && dist.ContainsKey(i)).OrderBy(first).ThenBy(i => dist[i]).ThenByDescending(i => t.nodes[i][1]).ToList();
+        p.big = todo.Where(i => t.nodes[i][2] > 0).ToList();
+        if (todo.Count > 0) for (int i = p.big.Count > 0 ? p.big[0] : todo[0]; ; i = from[i]) { if (p.have.Contains(i)) break; p.next.Insert(0, i); if (!from.ContainsKey(i)) break; }
+        return p;
+    }
+}
+// Where the game drew the tree: screen = tree * k + (x, y). Two passives pointed at with the mouse give it.
+public class Fit {
+    public double k, x, y;
+    public Point To(Point t) { return new Point(t.X * k + x, t.Y * k + y); }
+    public static Fit One(Point tree, Point screen, double k) { return new Fit { k = k, x = screen.X - tree.X * k, y = screen.Y - tree.Y * k }; }
+    // null when the two points can't be those passives: the tree is never turned, so their direction must match
+    public static Fit Two(Point t1, Point s1, Point t2, Point s2) {
+        Vector t = t2 - t1, s = s2 - s1;
+        if (s.Length < 80 || Math.Abs(Vector.AngleBetween(t, s)) > 4) return null;
+        double k = s.Length / t.Length;
+        return new Fit { k = k, x = (s1.X + s2.X - (t1.X + t2.X) * k) / 2, y = (s1.Y + s2.Y - (t1.Y + t2.Y) * k) / 2 };
+    }
+}
+public class TreeArt : FrameworkElement {
+    public Tree tree; public Plan plan; public Fit fit; public bool map; public string hint = ""; public Point origin; // the window's corner on the desktop
+    static SolidColorBrush B(string c) { SolidColorBrush b = new SolidColorBrush((Color)ColorConverter.ConvertFromString(c)); b.Freeze(); return b; }
+    static readonly Brush New = B("#FF7A1F"), Have = B("#E9C77B"), Gone = B("#FF5A4A"), Next = B("#FFFFFF"), Faint = B("#4A3D30"), Dark = B("#E614100E");
+    static Pen P(Brush b, double w) { Pen p = new Pen(b, w) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }; p.Freeze(); return p; }
+    static FormattedText F(string s, double size, Brush b) {
+#pragma warning disable 618
+        return new FormattedText(s, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal), size, b);
+#pragma warning restore 618
+    }
+    // Links inside one circle of passives are drawn along it, as in the game
+    void Link(DrawingContext d, Pen p, int a, int b) {
+        double[] m = tree.nodes[a], n = tree.nodes[b]; Point s = fit.To(tree.At(a)), e = fit.To(tree.At(b));
+        if (m[3] != n[3] || m[4] != n[4] || m[5] != n[5] || m[5] == 0) { d.DrawLine(p, s, e); return; }
+        double r = m[5] * fit.k, turn = (m[0] - m[3]) * (n[1] - m[4]) - (m[1] - m[4]) * (n[0] - m[3]);
+        StreamGeometry g = new StreamGeometry();
+        using (StreamGeometryContext c = g.Open()) { c.BeginFigure(s, false, false); c.ArcTo(e, new Size(r, r), 0, false, turn > 0 ? SweepDirection.Clockwise : SweepDirection.Counterclockwise, true, false); }
+        g.Freeze(); d.DrawGeometry(null, p, g);
+    }
+    protected override void OnRender(DrawingContext d) {
+        if (fit != null) { d.PushTransform(new TranslateTransform(-origin.X, -origin.Y)); Paint(d); d.Pop(); }
+        if (hint == "") return;
+        FormattedText t = F(hint, 17, B("#E9E0D2")); t.TextAlignment = TextAlignment.Center; t.MaxTextWidth = 620;
+        Rect box = new Rect(ActualWidth / 2 - 334, ActualHeight - t.Height - 130, 668, t.Height + 24);
+        d.DrawRectangle(Dark, P(B("#5A4630"), 1), box); d.DrawText(t, new Point(box.X + 24, box.Y + 12));
+    }
+    void Paint(DrawingContext d) {
+        HashSet<int> path = plan.path, next = new HashSet<int>(plan.next);
+        double w = map ? 2 : 3.5;
+        Pen faint = P(Faint, 1), have = P(Have, w), add = P(New, w + 0.5), gone = P(Gone, w);
+        if (map) for (int i = 0; i < tree.links.Length; i += 2) if (!path.Contains(tree.links[i]) || !path.Contains(tree.links[i + 1])) Link(d, faint, tree.links[i], tree.links[i + 1]);
+        for (int pass = 0; pass < 2; pass++) // the new part on top
+            for (int i = 0; i < tree.links.Length; i += 2) {
+                int a = tree.links[i], b = tree.links[i + 1];
+                if (!path.Contains(a) || !path.Contains(b)) continue;
+                bool f = !plan.have.Contains(a) || !plan.have.Contains(b);
+                if (f == (pass == 1)) Link(d, f ? add : have, a, b);
+            }
+        foreach (int i in path) {
+            bool f = !plan.have.Contains(i), big = tree.nodes[i][2] > 0; Point c = fit.To(tree.At(i));
+            double r = map ? (big ? 4.5 : 2.2) : Math.Max(big ? 9 : 5, (big ? 85 : 55) * fit.k);
+            // over the game only a ring, so the game's own picture stays visible
+            Brush b = next.Contains(i) ? Next : f ? New : Have; // white: the way to the next big one
+            d.DrawEllipse(map ? b : null, map ? null : P(b, f ? 3 : 1.5), c, r, r);
+        }
+        foreach (int i in plan.gone) { Point c = fit.To(tree.At(i)); double r = map ? 4 : Math.Max(6, 60 * fit.k); d.DrawLine(gone, c + new Vector(-r, -r), c + new Vector(r, r)); d.DrawLine(gone, c + new Vector(-r, r), c + new Vector(r, -r)); }
+        for (int n = 0; n < plan.big.Count; n++) {
+            Point c = fit.To(tree.At(plan.big[n])); FormattedText t = F((n + 1).ToString(), map ? 11 : 15, B("#FFFFFF"));
+            double r = map ? 8 : 11, off = map ? 9 : Math.Max(9, 85 * fit.k) + 6; Point m = c + new Vector(off * 0.8, -off * 0.8);
+            d.DrawEllipse(Dark, P(New, 1.5), m, r, r); d.DrawText(t, m - new Vector(t.Width / 2, t.Height / 2));
+        }
+    }
+    // The whole path of a stage in a picture this wide
+    public static TreeArt Map(Tree t, Plan s, double width, double maxHeight) {
+        IEnumerable<int> all = s.path;
+        double x0 = all.Min(i => t.nodes[i][0]) - 350, x1 = all.Max(i => t.nodes[i][0]) + 350, y0 = all.Min(i => t.nodes[i][1]) - 350, y1 = all.Max(i => t.nodes[i][1]) + 350;
+        double k = Math.Min(width / (x1 - x0), maxHeight / (y1 - y0));
+        return new TreeArt { tree = t, plan = s, map = true, Width = width, Height = (y1 - y0) * k, ClipToBounds = true, fit = new Fit { k = k, x = (width - (x1 - x0) * k) / 2 - x0 * k, y = -y0 * k } };
+    }
+}
+
 // ---------- settings ----------
 public class Settings {
     public double x = -1, y = -1, size = 1, opacity = 0.92; public string log = "", hero = ""; public int tab; public bool always, folded;
-    public string keyShow = "F6", keyTab = "F7", keyItem = "F8";
+    public string keyShow = "F6", keyTab = "F7", keyItem = "F8", keyTree = "F9"; public double treeScale;
     string file;
     public static Settings Load(string dir) {
         string f = Path.Combine(dir, "settings.json"); Settings s = null;
@@ -333,8 +444,9 @@ public class App {
     readonly Dictionary<string, ImageSource> icons = new Dictionary<string, ImageSource>();
     readonly List<Quote> copied = new List<Quote>();
     Quote lastItem; int shift; int autoStep = -1; bool hidden, settingsOpen, seenGame; volatile int logRun;
-    Window head, body, pop; StackPanel headPanel, bodyPanel, popPanel; Border headBox, bodyBox;
-    IntPtr hHead, hBody, hPop; readonly List<int> keysOn = new List<int>(); string keyError = "";
+    Window head, body, pop, path; TreeArt art; Point point1; int treeStep; // 0 off, 1 wants the first passive, 2 wants the second, 3 drawn
+    StackPanel headPanel, bodyPanel, popPanel; Border headBox, bodyBox;
+    IntPtr hHead, hBody, hPop, hPath; readonly List<int> keysOn = new List<int>(); string keyError = "";
     DispatcherTimer popTimer, clipTimer; Win.POINT popAt; DateTime popUntil, ownCopy; int clipTries;
     Dispatcher ui;
 
@@ -365,6 +477,8 @@ public class App {
             && set.y < SystemParameters.VirtualScreenTop + SystemParameters.VirtualScreenHeight - 40 && !(set.x == -1 && set.y == -1);
         head.Left = ok ? set.x : wa.Left + 16; head.Top = ok ? set.y : wa.Top + 90;
         hHead = Handle(head, false); hBody = Handle(body, true); hPop = Handle(pop, true);
+        art = new TreeArt { tree = guide.tree };
+        path = Make(null); path.Content = art; path.SizeToContent = SizeToContent.Manual; path.IsHitTestVisible = false; path.Title = "Infernal Army path"; hPath = Handle(path, true);
         HwndSource.FromHwnd(hHead).AddHook(Messages);
         Win.AddClipboardFormatListener(hHead);
         head.LocationChanged += delegate { PlaceBody(); };
@@ -407,16 +521,18 @@ public class App {
         if (show != head.IsVisible) {
             if (show) { head.Show(); ShowBody(); } else { head.Hide(); body.Hide(); pop.Hide(); }
         }
-        if (show && game) { Win.OnTop(hBody); Win.OnTop(hHead); }
+        bool tree = treeStep > 0 && show && game;
+        if (tree != path.IsVisible) { if (tree) path.Show(); else path.Hide(); }
+        if (show && game) { if (tree) Win.OnTop(hPath); Win.OnTop(hBody); Win.OnTop(hHead); }
     }
     void ShowBody() {
-        bool show = head.IsVisible && !set.folded && !settingsOpen;
+        bool show = head.IsVisible && !set.folded && !settingsOpen && treeStep == 0; // the path needs the room
         if (show) { body.Show(); PlaceBody(); } else body.Hide();
     }
     void Keys(bool on) {
         if (on == (keysOn.Count > 0)) return;
         if (!on) { foreach (int id in keysOn) Win.UnregisterHotKey(hHead, id); keysOn.Clear(); return; }
-        string[] k = { set.keyShow, set.keyTab, set.keyItem }; List<string> bad = new List<string>();
+        string[] k = { set.keyShow, set.keyTab, set.keyItem, set.keyTree }; List<string> bad = new List<string>();
         for (int i = 0; i < k.Length; i++) {
             Key key; keysOn.Add(i + 1);
             if (!Enum.TryParse(k[i], true, out key) || !Win.RegisterHotKey(hHead, i + 1, 0x4000, (uint)KeyInterop.VirtualKeyFromKey(key))) bad.Add(k[i]);
@@ -430,6 +546,7 @@ public class App {
             if ((int)w == 1) { hidden = !hidden; Watch(); }
             else if ((int)w == 2) { settingsOpen = false; set.folded = false; Tab((set.tab + 1) % Tabs.Length); }
             else if ((int)w == 3) OpenItem();
+            else if ((int)w == 4) TreeKey();
         } else if (msg == Win.WM_CLIPBOARDUPDATE) {
             // GGG: the clipboard may be read once per key press. This message comes once per copy, and it only counts
             // while the game is in front. The short wait joins the few messages one copy can cause.
@@ -448,6 +565,44 @@ public class App {
         if (!copied.Any(c => c.item.text == q.item.text)) copied.Add(q);
         ShowPop(q);
         if (set.tab == 5) Draw();
+    }
+    // ---------- your path over the game's passive tree ----------
+    // The overlay may not watch the screen, so you show it where the tree is: point at one passive (and the first time, or
+    // after a change of zoom, at a second one) and press the key. Only the mouse position is read.
+    void TreeKey() {
+        Win.POINT c; Win.GetCursorPos(out c);
+        Matrix m = HwndSource.FromHwnd(hPath).CompositionTarget.TransformFromDevice;
+        Point p = m.Transform(new Point(c.X, c.Y)); Tree t = guide.tree; Point a = t.At(t.anchors[0]), b = t.At(t.anchors[1]);
+        if (treeStep == 0) { hidden = false; Cover(p); treeStep = 1; }
+        else if (treeStep == 1) {
+            point1 = p; treeStep = 2;
+            if (set.treeScale > 0) { art.fit = Fit.One(a, p, set.treeScale); treeStep = 3; }
+        } else {
+            Fit f = Fit.Two(a, point1, b, p);
+            if (f != null && !(treeStep == 3 && Math.Abs(f.k / art.fit.k - 1) < 0.002)) { art.fit = f; set.treeScale = f.k; set.Save(); treeStep = 3; }
+            else if (treeStep == 3) { treeStep = 0; art.fit = null; }
+            else { treeStep = 1; TreeHint("Those two points don't match the tree. "); Watch(); ShowBody(); return; }
+        }
+        TreeHint(""); Watch(); Draw();
+    }
+    Plan PlanNow() {
+        LogState st = log; int stage = guide.steps[StepNow()].stage;
+        if (st == null) return Plan.Of(guide, stage, new HashSet<string>());
+        lock (st) return Plan.Of(guide, stage, st.Cur.taken);
+    }
+    void Cover(Point p) { // the screen the mouse is on
+        System.Windows.Forms.Screen s = System.Windows.Forms.Screen.FromPoint(System.Windows.Forms.Cursor.Position);
+        Matrix m = HwndSource.FromHwnd(hPath).CompositionTarget.TransformFromDevice;
+        Point a = m.Transform(new Point(s.Bounds.Left, s.Bounds.Top)), b = m.Transform(new Point(s.Bounds.Right, s.Bounds.Bottom));
+        path.Left = a.X; path.Top = a.Y; path.Width = b.X - a.X; path.Height = b.Y - a.Y;
+        art.origin = a;
+    }
+    void TreeHint(string first) {
+        string k = set.keyTree; string[] n = guide.tree.anchorNames;
+        art.hint = treeStep == 1 ? first + "Open the passive tree and zoom out until you see the whole Witch part. Point at " + n[0] + " (the first big passive above your start) and press " + k + "."
+            : treeStep == 2 ? "Now point at " + n[1] + " (at the very top) and press " + k + ". Don't move the tree in between."
+            : treeStep == 3 ? "White is the way to your next big passive. Keep the tree still. " + k + " removes the path. Off target? Point at " + n[1] + " and press " + k + "." : "";
+        art.plan = PlanNow(); art.tree = guide.tree; art.InvalidateVisual();
     }
     void ShowPop(Quote q) {
         popPanel.Children.Clear();
@@ -596,6 +751,7 @@ public class App {
         else if (!set.folded) {
             if (set.tab < 4) {
                 StackPanel nav = Across(
+                    Btn(treeStep > 0 ? "Remove path" : "Draw on tree (" + set.keyTree + ")", treeStep > 0, "Draws the path over the game's passive tree", delegate { if (treeStep > 0) { treeStep = 0; art.fit = null; TreeHint(""); Watch(); Draw(); } else TreeKey(); }),
                     Btn("\u25C0", false, "Step before", delegate { if (StepNow() > 0) shift--; Draw(); }),
                     Btn("\u25B6", false, "Next step", delegate { if (StepNow() < guide.steps.Length - 1) shift++; Draw(); }));
                 if (shift != 0) nav.Children.Add(Btn("Back to my step", true, null, delegate { shift = 0; Draw(); }));
@@ -613,11 +769,12 @@ public class App {
         switch (set.tab) {
             case 0: DrawStep(step, h); break;
             case 1: DrawGems(stage); break;
-            case 2: DrawTree(stage); break;
+            case 2: DrawTree(stage, step.stage, h); break;
             case 3: DrawGear(stage); break;
             case 4: DrawQuests(h); break;
             default: DrawPrices(); break;
         }
+        if (treeStep == 3) TreeHint("");
         ShowBody();
     }
     void PlaceBody() {
@@ -668,13 +825,17 @@ public class App {
         }
         Add(Row(10, s.note, Mute));
     }
-    void DrawTree(Stage s) {
-        Add(Row(0, s.points + " points in all", Gold, s.addSmall > 0 ? "  new: " + s.add.Length + " big ones and " + s.addSmall + " small" : "", Mute));
-        foreach (Passive p in s.add) Add(Row(6, p.n + "  ", Ember, p.s, Text));
-        if (s.rem.Length > 0) Add(Row(8, "Refund: ", Bad, string.Join(", ", s.rem), Text));
-        if (s.remSmall > 0) Add(Row(6, "Refund ", Bad, s.remSmall == 1 ? "1 small passive" : s.remSmall + " small passives", Text));
-        if (s.add.Length == 0 && s.rem.Length == 0) Add(Row(6, "Same tree as the stage before.", Text));
-        Add(Row(10, "The guide's passive tree shows the path.", Mute));
+    void DrawTree(Stage s, int n, Hero h) {
+        Plan p = Plan.Of(guide, n, h.taken); Tree t = guide.tree;
+        if (p.big.Count > 0) Title("Next: " + t.big[p.big[0].ToString()][0] + (p.next.Count == 1 ? ", 1 point" : ", " + p.next.Count + " points"), 0);
+        else Title(p.have.Count == p.path.Count ? "Nothing new on the tree at this stage" : (p.path.Count - p.have.Count) + " small passives left", 0);
+        TreeArt map = TreeArt.Map(t, p, W, 330); map.Margin = new Thickness(0, 8, 0, 6); Add(map);
+        Add(Row(0, "White ", Text, "is the way to go now, ", Mute, "orange ", Ember, "comes later, ", Mute, "gold ", Gold, p.known ? "you have (" + p.have.Count + " of " + p.path.Count + ")." : "you should have. The log doesn't list your passives.", Mute));
+        int i = 0;
+        foreach (int b in p.big.Take(8)) { string[] x = t.big[b.ToString()]; Add(Row(6, ++i + "  " + x[0] + "  ", Ember, x[1], Text)); }
+        if (p.big.Count > 8) Add(Row(6, (p.big.Count - 8) + " more big ones after that", Mute));
+        foreach (Passive a in s.asc) Add(Row(6, "Ascendancy: " + a.n + "  ", Ember, a.s, Text));
+        if (p.gone.Count > 0) Add(Row(8, p.gone.Count == 1 ? "1 passive to refund" : p.gone.Count + " passives to refund", Bad, ", crossed out in red: not on the guide's path from here on.", Mute));
     }
     void DrawGear(Stage s) {
         bool first = true;
@@ -737,7 +898,7 @@ public class App {
         row("Character: " + (set.hero == "" ? "automatic" : set.hero), Btn("Change", false, null, delegate { set.hero = names[(at + 1) % names.Count]; set.Save(); StartLog(); Draw(); }));
         row("Game log", Btn("Pick file", false, logFile, PickLog));
         headPanel.Children.Add(Row(2, string.IsNullOrEmpty(logFile) ? "Not found" : logFile, Mute));
-        headPanel.Children.Add(Row(10, set.keyShow, Gold, " show or hide   ", Mute, set.keyTab, Gold, " next tab   ", Mute, set.keyItem, Gold, " open the copied item in the guide", Mute));
+        headPanel.Children.Add(Row(10, set.keyShow, Gold, " show or hide   ", Mute, set.keyTab, Gold, " next tab   ", Mute, set.keyTree, Gold, " path on the passive tree   ", Mute, set.keyItem, Gold, " open the copied item in the guide", Mute));
         headPanel.Children.Add(Row(4, "Reads: the game's log file, and an item when you press Ctrl+C in the game. Sends no keys or clicks to the game. Loads prices and guide updates from your website.", Mute));
         headPanel.Children.Add(Row(4, "Not affiliated with or endorsed by Grinding Gear Games.", Mute));
     }

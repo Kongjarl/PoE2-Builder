@@ -356,7 +356,7 @@ main>section:not([hidden])~section:not([hidden]){padding-top:48px}
 <div class="card pad">
 <ol style="margin:0 0 14px;padding-left:20px">
 <li>In the game's graphics settings, pick <b>Windowed Fullscreen</b>.</li>
-<li>Download the overlay, right-click the file and pick <b>Run with PowerShell</b>. Run it again each time you play.</li>
+<li>Download the overlay, double-click the file. If Windows warns about an unknown publisher, pick <b>Run</b>. Start it again each time you play.</li>
 <li>Hover an item and press <b>Ctrl+C</b>: its price pops up. Rares get no automatic price, so press <b>F8</b> to open them in the price check.</li>
 </ol>
 <p><b>F6</b> shows or hides it, <b>F7</b> goes to the next tab. Drag it by its top line. Clicks on the text go through to the game.</p>
@@ -367,6 +367,14 @@ main>section:not([hidden])~section:not([hidden]){padding-top:48px}
 
 <section id="passives" data-view="build">
 <div class="sh"><h2>Passives</h2><span class="badge" id="pbadge"></span></div>
+<div class="card pad" id="planner" style="margin-bottom:16px"><h3>See it in the game</h3>
+<p>The game's own Build Planner can show this build: the passives to take on your tree, the gems when you cut one, and a note on each gear slot. It follows your level.</p>
+<ol style="margin:0 0 14px;padding-left:20px">
+<li>Put the build file in <b>Documents\My Games\Path of Exile 2\BuildPlanner</b>. Create that last folder if it isn't there.</li>
+<li>In the game, press <b>P</b> and click the blue Build Planner icon at the top left.</li>
+<li>Pick the build. If it isn't in the list, restart the game.</li>
+</ol>
+<p style="margin-bottom:0"><a id="plnGet" target="_blank" rel="noopener" style="font-weight:600">Download the build file</a></p></div>
 <div class="two">
 <div class="card pad"><h3 id="ptitle">New notables at this stage</h3><p class="mute" id="pcount" style="font-size:14px"></p><ul class="nl" id="plist"></ul></div>
 <div class="card pad"><h3>Ascendancy, in order</h3><ul class="nl" id="asc"></ul></div>
@@ -712,6 +720,7 @@ function ovRender(){const s=S[stage];
 const T=!!BUILD.tools;
 const VIEWS=[['now','My character',T],['build','Build',1],['gear','Gear & trade',T],['level','Levelling & quests',1],['maps','Maps & endgame',T],['filter','Loot filter',T],['about','About & import',1]].filter(v=>v[2]);
 /* sub pages: 't:x' is tab x of the tools frame, anything else is the id of a section */
+if(BUILD.planner)$('plnGet').href=BUILD.planner;else $('planner').style.display='none';
 if(BUILD.overlay)$('ovlGet').href=BUILD.overlay;else $('overlay').dataset.view='none';
 const SUB={gear:[['t:gear','My gear'],['t:checker','Check an item'],['t:price','Price check'],['t:crafting','Crafting'],['weights','Gear priorities'],['t:how','How it counts']],
  level:[['road','Roadmap'],['t:levelling','Checklist'],['quests','Side quests'],['overlay','In-game overlay']],maps:[['t:maps','Waystones'],['t:endgame','Endgame']],filter:[['t:filter','Loot filter']]};

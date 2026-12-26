@@ -31,7 +31,7 @@ search:"A polished build guide for a one-button Path of Exile 2 Witch Infernalis
 cls:"Witch",asc:"Infernalist",
 tags:["Path of Exile 2 · 1.0","Witch","Infernalist","Minions","One button","League starter"],
 lede:"Grenade-throwing Vaal Guard spectres, with Arsonists early and Raging Spirits throughout, do every bit of the killing. You walk, drop Flame Wall, and stay alive.",
-buttons:1,defaultStage:5,tools:"tools/",share:"ia",quests:"quests/",overlay:"https://kongjarl.github.io/PoE2-Builder/infernal-army/overlay/Infernal-Army-Overlay.ps1",
+buttons:1,defaultStage:5,tools:"tools/",share:"ia",quests:"quests/",overlay:"https://kongjarl.github.io/PoE2-Builder/infernal-army/overlay/Infernal-Army-Overlay.cmd",planner:"https://kongjarl.github.io/PoE2-Builder/infernal-army/planner/Infernal-Army.build",
 stages:[["Act 1","Act 1 start"],["Act 1 boss","Act 1 boss, 25 points"],["Acts 2-3","Acts 2 and 3, 50 points"],["Acts 4-6","Acts 4 to 6, 75 points"],["Early maps","Level 90, early mapping"],["Level 96","Level 96, endgame"],["Premium","Level 96, premium gear"]],
 treeBox:[4600,500,15400,12900],start:[12807,12392,"Witch start"],
 jewelHint:"Put a minion Sapphire here.",
