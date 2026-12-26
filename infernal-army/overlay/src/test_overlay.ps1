@@ -79,6 +79,17 @@ Check 'two points give the zoom' ('{0:0.###} {1:0.#} {2:0.#}' -f $f.k, $f.x, $f.
 Check 'two wrong points are refused' ($null -eq [IaOverlay.Fit]::Two($a, (New-Object Windows.Point(30, 15)), $b, (New-Object Windows.Point(200, 20)))) $true
 $h = New-State; [void]$h.Line((Area 46 'MapHideoutShoreline_Claimable')); Check 'claiming a hideout is not a map' $h.Cur.maps $false
 
+$w = New-State; [void]$w.Line((L ': T (Witch) is now level 9'))
+$one = [IaOverlay.Plan]::Of($g, 1, $w.Cur.taken); Check 'without passives in the log the stage before counts' "$($one.known) $($one.have.Count)" 'False 6'
+$ids = @($g.stages[0].path | ForEach-Object { $g.tree.ids[$_] })
+foreach ($x in $ids) { [void]$w.Line((L "Successfully allocated passive skill id: $x, name: X")) }
+[void]$w.Line((L '#Someone: ] Successfully unallocated passive')); [void]$w.Line((L "Successfully unallocated passive skill id: $($ids[0]), name: X"))
+$one = [IaOverlay.Plan]::Of($g, 1, $w.Cur.taken); Check 'passives from the log' "$($one.known) $($one.have.Count)" 'True 5'
+[void]$w.Line((L "Successfully allocated passive skill id: $($ids[0]), name: X"))
+$one = [IaOverlay.Plan]::Of($g, 1, $w.Cur.taken)
+Check 'the way starts next to what you have' (@($g.tree.links | ForEach-Object -Begin { $k = 0; $prev = 0; $hit = 0 } -Process { if ($k++ % 2) { if (($one.next[0] -eq $_ -and $one.have.Contains($prev)) -or ($one.next[0] -eq $prev -and $one.have.Contains($_))) { $hit++ } } else { $prev = $_ } } -End { $hit -gt 0 })) 'True'
+Check 'and ends at the first big one' ($one.next[$one.next.Count - 1] -eq $one.big[0]) $true
+
 # ---------- 2. the window ----------
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -TypeDefinition @'
@@ -163,8 +174,8 @@ try {
     $game.Add_Paint({ param($o, $e) foreach ($q in $tr.nodes) { $r = $(if ($q[2] -gt 0) { 4 } else { 2 }); $e.Graphics.FillEllipse([System.Drawing.Brushes]::Gray, [int]($q[0] * $script:k + $script:ox) - $r, [int]($q[1] * $script:k + $script:oy) - $r, 2 * $r, 2 * $r) } })
     $game.Refresh(); Wait 300
     # a passive that is new at this stage, and the ring's pixel 9 or 5 to its left
-    $st = $g.stages[$g.steps[[IaOverlay.Follow]::StepFor($g, (& { $z = New-State; [void]$z.Line((Area 80 'MapBluff')); [void]$z.Line((L ': T (Witch) is now level 97')); $z.Cur }))].stage]
-    $new = $st.big[0]
+    $plan = [IaOverlay.Plan]::Of($g, $g.steps[[IaOverlay.Follow]::StepFor($g, (& { $z = New-State; [void]$z.Line((Area 80 'MapBluff')); [void]$z.Line((L ': T (Witch) is now level 97')); $z.Cur }))].stage, (New-State).Cur.taken)
+    $new = $plan.big[$plan.big.Count - 1]
     function Ringed { $c = At $new; foreach ($d in 8, 9, 10) { $p = Pixel ($c[0] - $d) $c[1]; if ($p.R -gt 200 -and $p.G -lt 170 -and $p.B -lt 90) { return $true } }; $false }
     function Point-At($i) { $c = At $i; [void][T]::SetCursorPos($c[0], $c[1]); Wait 120 }
     Press 0x78; Shot 'p1-hint'

@@ -52,9 +52,9 @@ ANCHORS = ["Raw Destruction", "Lord of Horrors"]
 
 
 def tree_paths(stages):
-    """Adds each stage's path (node numbers) to the stages and returns the part of the tree around them.
-    The big passives new in a stage get a number in the order you reach them."""
+    """Adds each stage's path (node numbers) to the stages and returns the part of the tree around them."""
     t = json.load(open(os.path.join(IA, "tree.json"), encoding="utf-8"))
+    ids = json.load(open(os.path.join(HERE, "passive_ids.json"), encoding="utf-8"))
     n, near = t["n"], {}
     for a, b in zip(t["l"][::2], t["l"][1::2]):
         near.setdefault(a, set()).add(b)
@@ -66,26 +66,14 @@ def tree_paths(stages):
     y0, y1 = min(n[i][1] for i in used) - 700, max(n[i][1] for i in used) + 700
     keep = [i for i in range(len(n)) if x0 <= n[i][0] <= x1 and y0 <= n[i][1] <= y1 and near.get(i)]
     at = {i: k for k, i in enumerate(keep)}
-    before = set()
     for st, path in zip(stages, paths):
-        new, seen, order = path - before, set(before & path), []
-        front = sorted(seen) or [min(path, key=lambda i: -n[i][1])]  # the first step starts at the lowest node, by the class start
-        seen.update(front)
-        order += [i for i in front if i in new]
-        while front:
-            front = sorted({j for i in front for j in near[i] if j in path and j not in seen}, key=lambda i: -n[i][1])
-            seen.update(front)
-            order += [i for i in front if i in new]
-        big = [i for i in order if n[i][2]]
-        # names and texts from the tree: it has the Witch's own versions of the passives by the start (extra.js has the shared ones)
-        st["add"] = [{"n": t["name"][i], "s": t["sd"][i], "num": k + 1} for k, i in enumerate(big)] + [a for a in st["add"] if a["asc"]]
-        st["path"], st["fresh"], st["big"] = sorted(at[i] for i in path), sorted(at[i] for i in new), [at[i] for i in big]
-        st["gone"] = sorted(at[i] for i in before - path)
-        before = path
+        st["path"] = sorted(at[i] for i in path)
     links = [(at[a], at[b]) for a in keep for b in near[a] if a < b and b in at]
     names = {t["name"][i]: at[i] for i in keep if n[i][2] == 1}
     # x, y, kind (0 small, 1 notable, 2 keystone, 3 jewel), and the circle it sits on: centre x, y, radius
     return {"nodes": [[*n[i][:5], n[i][6]] for i in keep], "links": [x for l in links for x in l],
+            "ids": [ids[i] if i in used else "" for i in keep],
+            "big": {str(at[i]): [t["name"][i], t["sd"][i]] for i in sorted(used) if n[i][2]},
             "anchors": [names[a] for a in ANCHORS], "anchorNames": ANCHORS}
 
 
@@ -125,8 +113,8 @@ def guide():
             else:
                 gear.append(row)
         stages.append({"name": s["h"], "army": s["m"], "note": s["x"], "gems": gems, "gear": gear, "points": p["points"],
-                       "add": [{"n": a["n"], "s": a["s"], "num": 0, "asc": a["k"] == "A"} for a in p["add"]], "addSmall": p["addSmall"],
-                       "rem": [a["n"] for a in p["rem"]], "remSmall": p["remSmall"]})
+                       # the other passives come from the tree, which has the Witch's own versions of those by the start
+                       "asc": [{"n": a["n"], "s": a["s"]} for a in p["add"] if a["k"] == "A"]})
     tree = tree_paths(stages)
     icons = {n: icon(art["gem"][n], 40) for n in sorted(used) if n in art["gem"]}
     q = json.load(open(os.path.join(IA, "..", "quests", "quests.json"), encoding="utf-8"))["entries"]
