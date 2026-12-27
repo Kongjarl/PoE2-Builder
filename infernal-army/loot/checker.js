@@ -23,26 +23,44 @@
 
   function clean(line) {
     return line
-      .replace(/\s*\((implicit|rune|enchant|crafted|desecrated|fractured|augmented|unmet)\)\s*$/i, "")
+      .replace(/\s*\((implicit|rune|enchant|crafted|desecrated|fractured|augmented|vaal|unmet)\)\s*$/i, "")
       .replace(/(\d+(?:\.\d+)?)\((?:-?\d+(?:\.\d+)?)-(?:-?\d+(?:\.\d+)?)\)/g, "$1") // Ctrl+Alt+C ranges: +2(1-2)
       .replace(/(\d+(?:\.\d+)?)\(-?\d+(?:\.\d+)?\)/g, "$1")
       .trim();
   }
 
+  // Class of an item whose text lacks a class the game uses: trade site copies ("Ring", or no line at all).
+  // The base item decides; magic items have the base inside their one name line ("Fiery Ruby Ring of Ice").
+  function classOf(cls, name, base) {
+    if (CLASS_SLOT[cls]) return cls;
+    const B = typeof BASES !== "undefined" ? BASES : root.BASES || {};
+    const line = (base || name).replace(/^Superior /, "");
+    let b = B[line] ? line : "";
+    if (!b && !cls && !(base && base !== name)) for (const k of Object.keys(B)) if (k.length > b.length && ` ${line} `.includes(` ${k} `)) b = k;
+    return (b && BASE_CLASS[B[b][0]]) || BASE_CLASS[cls] || cls;
+  }
+
   // Parse clipboard text into {cls, rarity, name, base, ilvl, props, mods[], corrupted, slot}
   function parseItem(text) {
-    const lines = String(text || "").replace(/\r/g, "").split("\n").map((l) => l.trim());
-    const it = { cls: "", rarity: "", name: "", base: "", ilvl: 0, props: {}, mods: [], kinds: [], corrupted: false, unidentified: false };
+    text = String(text || "");
+    let corrupted = false;
+    if (!/^\s*Item Class:/im.test(text) && /^\s*Implicits:\s*\d/im.test(text)) { // Path of Building's item text
+      corrupted = /^\s*Corrupted\s*$/im.test(text);
+      text = pobToClipboard(text);
+    }
+    const lines = text.replace(/\r/g, "").split("\n").map((l) => l.trim());
+    const it = { cls: "", rarity: "", name: "", base: "", ilvl: 0, props: {}, mods: [], kinds: [], corrupted, unidentified: false };
     let i = 0;
     const head = [];
     for (; i < lines.length && !SEP.test(lines[i]); i++) if (lines[i]) head.push(lines[i]);
     for (const h of head) {
       let m;
-      if ((m = h.match(/^Item Class:\s*(.+)$/i))) it.cls = m[1];
+      if ((m = h.match(/^Item Class:\s*(.*)$/i))) it.cls = m[1];
       else if ((m = h.match(/^Rarity:\s*(.+)$/i))) it.rarity = m[1].toUpperCase();
       else if (!it.name) it.name = h;
       else if (!it.base) it.base = h;
     }
+    it.cls = classOf(it.cls, it.name, it.base);
     if (!it.base) it.base = it.name; // normal / magic items have one name line
     for (; i < lines.length; i++) {
       const raw = lines[i];
@@ -56,7 +74,7 @@
       }
       if (/^(Requires|Requirements|Level:|Str:|Dex:|Int:|Sockets:|Stack Size|Note:|Rarity|Item Class)/i.test(raw)) continue;
       if (/:\s/.test(raw) && !/^Grants Skill/i.test(raw) && !/^Bonded/i.test(raw)) continue; // other "Key: value" lines
-      const km = raw.match(/\((implicit|rune|enchant|crafted|desecrated|fractured|augmented)\)\s*$/i);
+      const km = raw.match(/\((implicit|rune|enchant|crafted|desecrated|fractured|augmented|vaal)\)\s*$/i);
       it.mods.push(clean(raw));
       it.kinds.push(km ? km[1].toLowerCase() : "explicit");
     }
@@ -65,7 +83,7 @@
   }
 
   function emptyStats() {
-    return { lvl: 0, arslvl: 0, spectrelvl: 0, inc: 0, as: 0, fire: 0, phys: 0, cold: 0, light: 0, crit: 0, critdmg: 0,
+    return { lvl: 0, arslvl: 0, spectrelvl: 0, inc: 0, as: 0, fire: 0, phys: 0, cold: 0, light: 0, crit: 0, critdmg: 0, cdr: 0,
       spirit: 0, resv: 0, life: 0, incLife: 0, es: 0, incES: 0,
       res: { Fire: 0, Cold: 0, Lightning: 0, Chaos: 0 }, Str: 0, Dex: 0, Int: 0, ms: 0, minionLife: 0, other: [] };
   }
@@ -93,6 +111,7 @@
       }
       else if ((m = line.match(/^(?:Allies in your Presence have|Minions have) (\d+)% increased Critical Hit Chance$/i))) s.crit += +m[1];
       else if ((m = line.match(/^(?:Allies in your Presence have|Minions have) \+?(\d+)% (?:increased )?Critical Damage Bonus$/i))) s.critdmg += +m[1];
+      else if ((m = line.match(/^(?:Minions|Allies in your Presence|You and Allies in your Presence) have (\d+)% increased Cooldown Recovery Rate$/i))) s.cdr += +m[1];
       else if ((m = line.match(/^\+(\d+) to Spirit$/i))) { if (sceptreSpirit == null) s.spirit += +m[1]; else localSpiritFlat += +m[1]; }
       else if ((m = line.match(/^(\d+)% increased Spirit$/i))) localSpiritInc += +m[1];
       else if ((m = line.match(/^(\d+)% increased Reservation Efficiency of Skills which create Undead Minions$/i))) s.resv += +m[1];
@@ -152,7 +171,7 @@
   function compare(nw, old, st, spare) {
     // spare: unused Spirit on your character (default: what the guide's character has left at this stage)
     const d = {};
-    for (const k of ["lvl", "arslvl", "spectrelvl", "inc", "as", "fire", "phys", "cold", "light", "crit", "critdmg", "spirit", "resv", "life", "incLife", "es", "incES", "Str", "Dex", "Int", "ms", "minionLife"]) d[k] = (nw[k] || 0) - (old[k] || 0);
+    for (const k of ["lvl", "arslvl", "spectrelvl", "inc", "as", "fire", "phys", "cold", "light", "crit", "critdmg", "cdr", "spirit", "resv", "life", "incLife", "es", "incES", "Str", "Dex", "Int", "ms", "minionLife"]) d[k] = (nw[k] || 0) - (old[k] || 0);
     d.res = {}; for (const e of ["Fire", "Cold", "Lightning", "Chaos"]) d.res[e] = nw.res[e] - old.res[e];
 
     const rm = resvModel(st);
@@ -169,7 +188,7 @@
 
     let lin = 0;
     for (const k of Object.keys(st.w)) lin += st.w[k] * d[k];
-    const mult = Math.pow(st.lvlMult, d.lvl) * Math.pow(st.arsLvlMult, st.unitLvl === "spectre" ? d.spectrelvl : d.arslvl) * Math.max(0, 1 + lin) * Math.max(0, (st.dps + ars * st.arsDps) / st.dps);
+    const mult = Math.pow(st.lvlMult, d.lvl) * Math.pow(st.arsLvlMult, st.unitLvl === "spectre" ? d.spectrelvl : d.arslvl) * Math.max(0, 1 + lin) * Math.max(0, 1 + (st.cdr || 0) * d.cdr) * Math.max(0, (st.dps + ars * st.arsDps) / st.dps);
     const dpsAfter = st.dps * mult;
 
     const life = st.lifePer * d.life + st.incLifePer * d.incLife + st.lifePerStr * d.Str;
@@ -331,6 +350,7 @@
       ["explicit.stat_2347036682", st.w.cold * P], ["explicit.stat_2854751904", st.w.light * P],
       ["explicit.stat_1250712710", st.w.crit * P], ["explicit.stat_491450213", st.w.crit * P],
       ["explicit.stat_3057012405", st.w.critdmg * P], ["explicit.stat_1854213750", st.w.critdmg * P],
+      ["explicit.stat_1691403182", (st.cdr || 0) * P], // Minions have #% increased Cooldown Recovery Rate
       ["explicit.stat_3981240776", spiritPt], ["explicit.stat_3984865854", spiritPt], ["explicit.stat_1416406066", spiritPt],
       ["pseudo.pseudo_total_life", st.lifePer * eh],
       // Resistances only as a tie-breaker: 1000 points = +100% damage, so 1% resistance = 0.05% damage.
@@ -348,7 +368,7 @@
     const g = (id) => W[id] || 0;
     let v = s.lvl * g("explicit.stat_2162097452") + s.inc * g("explicit.stat_1798257884") + s.as * g("explicit.stat_1998951374")
       + s.fire * g("explicit.stat_849987426") + s.phys * g("explicit.stat_1574590649") + s.cold * g("explicit.stat_2347036682") + s.light * g("explicit.stat_2854751904")
-      + s.crit * g("explicit.stat_1250712710") + s.critdmg * g("explicit.stat_3057012405")
+      + s.crit * g("explicit.stat_1250712710") + s.critdmg * g("explicit.stat_3057012405") + s.cdr * g("explicit.stat_1691403182")
       + (slot === "Weapon 1" ? Math.max(0, s.spirit - 100) : s.spirit) * g("explicit.stat_3981240776")
       + s.life * g("pseudo.pseudo_total_life") + s.ms * g("explicit.stat_2250533757")
       + (s.res.Fire + s.res.Cold + s.res.Lightning + s.res.Chaos) * RESW;

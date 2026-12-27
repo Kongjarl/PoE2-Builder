@@ -72,6 +72,8 @@ TESTS = {
     "light": ("Allies in your Presence deal 10 to 20 added Attack Lightning Damage", 15),
     "crit": ("Allies in your Presence have 20% increased Critical Hit Chance", 20),
     "critdmg": ("Allies in your Presence have 20% increased Critical Damage Bonus", 20),
+    # 25% because PoB rounds cooldowns to server ticks: a small step would over- or undershoot
+    "cdr": ("Minions have 25% increased Cooldown Recovery Rate", 25),
     "life": ("+10 to maximum Life", 10),
     "es": ("+10 to maximum Energy Shield", 10),
     "incES": ("10% increased maximum Energy Shield", 10),
@@ -110,6 +112,8 @@ def stage(i, xml=None):
                  "ReqStr": round(b.get("ReqStr", 0)), "ReqInt": round(b.get("ReqInt", 0)), "ReqDex": round(b.get("ReqDex", 0))},
         # DPS fraction per 1 unit of each stat
         "w": {k: d(k, "FullDPS") / dps / TESTS[k][1] for k in ("inc", "as", "fire", "phys", "cold", "light", "crit", "critdmg")},
+        # minion cooldown recovery, kept out of "w" because it multiplies the damage mods (more grenades, not bigger ones)
+        "cdr": d("cdr", "FullDPS") / dps / TESTS["cdr"][1],
         "lifePer": d("life", "Life") / 10, "esPer": d("es", "EnergyShield") / 10,
         "incESPer": d("incES", "EnergyShield") / 10, "incLifePer": d("incLife", "Life") / 10,
         "lifePerStr": d("str", "Life") / 10, "spiritPer": d("spirit", "Spirit") / 10,
