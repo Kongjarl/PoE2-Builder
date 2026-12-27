@@ -241,7 +241,7 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 
 <div class="hero" id="checker"><div class="wrap">
   <h1>Is this item an upgrade?</h1>
-  <p class="lede">In game, hover the item and press <b>Ctrl+C</b>. Come back here and press <b>Ctrl+V</b>. The verdict uses Path of Building numbers for the stage you are at.</p>
+  <p class="lede">In game, hover the item and press <b>Ctrl+C</b>. Come back here and press <b>Ctrl+V</b>. Items from the trade site work too, with the browser add-on <a href="https://addons.mozilla.org/firefox/addon/poe2-trade-item-exporter/" target="_blank" rel="noopener">PoE2 Trade Item Exporter</a> (<a href="https://chromewebstore.google.com/detail/poe2-trade-item-exporter/kilkeofnehhbhnkdmjbdhhcjgiimojfc" target="_blank" rel="noopener">Chrome</a>). The verdict uses Path of Building numbers for the stage you are at.</p>
   <div class="grid">
     <div class="card">
       <label class="l" for="build">Build</label>
@@ -717,7 +717,7 @@ if (navigator.clipboard && navigator.clipboard.readText && onPages) {
   $("auto").checked = !!st.auto;
   $("auto").onchange = () => { st.auto = $("auto").checked; save(); if (st.auto) pull(); };
   const pull = async () => {
-    try { const t = await navigator.clipboard.readText(); if (t && /Item Class:/i.test(t) && t !== st.text) { st.text = t; $("paste").value = t; save(); render(); } }
+    try { const t = await navigator.clipboard.readText(); if (t && /Item Class:|Rarity:/i.test(t) && t !== st.text) { st.text = t; $("paste").value = t; save(); render(); } }
     catch (e) { $("auto").checked = false; st.auto = false; save(); }
   };
   window.addEventListener("focus", () => { if (st.auto) pull(); });
