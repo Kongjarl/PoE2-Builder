@@ -1,7 +1,7 @@
 """Prepare your own character's PoB code for the tools ("My character").
 Run: python3 -I prepare_mine.py CODE_FILE OUT_XML LEVEL  (then: python3 -I make_data.py --mine OUT_XML GUIDE_STAGE_INDEX LEVEL)
 An imported character has no quest reward nodes, no bound Spectre and no counted groups. This adds the guide's
-stage 04 quest rewards (Acts 1 to 4), binds the grenade Vaal Guard, and tries every Vaal Guard / Arsonist split
+quest rewards (LEVEL 65+: the whole campaign, below that Acts 1 to 4; never a Kalguuran boon, which is a choice), binds the grenade Vaal Guard, and tries every Vaal Guard / Arsonist split
 that fits the Spirit, keeping the one with the most damage. Keep real codes out of the repo.
 """
 import base64,re,sys,zlib,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -10,10 +10,13 @@ c=open(sys.argv[1]).read().strip() if __name__=='__main__' else ''
 x=zlib.decompress(base64.urlsafe_b64decode(c+'='*(-len(c)%4))).decode() if c else ''
 st4=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','pob','stage04.xml')).read()
 vg=re.search(r'<Gem [^>]*nameSpec="Spectre: Vaal Guard"[^>]*/>',st4).group(0)
-x=re.sub(r'<Gem [^>]*nameSpec="Summon Spectre"[^>]*/>',vg,x)
+def bind(m):  # keep the character's own Spectre gem level and quality
+    own=dict(re.findall(r'(\w+)="([^"]*)"',m.group(0)))
+    return re.sub(r' (level|quality)="[^"]*"',lambda k:' %s="%s"'%(k.group(1),own.get(k.group(1),'0')),vg)
+x=re.sub(r'<Gem [^>]*nameSpec="Summon Spectre"[^>]*/>',bind,x)
 x=re.sub(r'(<Build [^>]*>)',r'\1<Spectre id="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" />',x,count=1)
-# quests: acts 1-3 done, act 4 + interludes not
 QN=['9654','14354','17386','34570','46213','49123','49308']  # same quest rewards as the guide's stage 04 (Acts 1-4)
+if __name__=='__main__' and int(sys.argv[3])>=65: QN+=['55625','48343']  # interludes, as in the guide's stage 05
 x=re.sub(r'(<Spec [^>]*nodes=")([^"]*)"', lambda m: m.group(1)+m.group(2)+','+','.join(QN)+'"', x, count=1)
 def grp(x,first,count,incl=True,enabled=None):
     def f(m):
@@ -33,7 +36,7 @@ def build(v,a,ew=False):  # no Arsonists = group off, because PoB counts an empt
 if __name__=="__main__":
     base=run(build(1,1)); print({k:round(base[k]) for k in ("FullDPS","Life","EnergyShield","Mana","Spirit","SpiritUnreserved","TotalEHP")}, {k:base[k] for k in base if 'Resist' in k or k in('Str','Int','Dex')})
     best=None
-    for v in range(1,10):
+    for v in range(1,22):
         for a in range(0,6):
             r=run(build(v,a))
             if r["SpiritUnreserved"]<0: break
