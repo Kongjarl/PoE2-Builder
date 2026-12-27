@@ -27,11 +27,6 @@ const ENDGAME = {
     "Doryani sells Waystones about one tier below your best cleared map.",
     "Each Waystone mod adds loot but costs a portal. Six mods leaves one life, so run few mods until resistances are capped.",
   ],
-  atlas: [
-    ["1 to 30 points", "Waystone drop chance, tier progression and Map Boss Waystone nodes."],
-    ["31 to 55 points", "Item Rarity, Rare Monster density, and your Atlas Master's row."],
-    ["56 to 75 points", "Harder optional nodes, the six fail-on-death maps once your defences are capped, and a full Arbiter of Divinity."],
-  ],
   pinnacles: [
     ["Arbiter of Ash", "The Burning Monolith", "Ancient + Weathered Crisis Fragment (Fortress)"],
     ["Arbiter of Divinity", "Origin Tower", "Origin Core (Origin Spark + Origin Cradle)"],

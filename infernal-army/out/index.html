@@ -723,7 +723,7 @@ const VIEWS=[['now','My character',T],['build','Build',1],['gear','Gear & trade'
 if(BUILD.planner)$('plnGet').href=BUILD.planner;else $('planner').style.display='none';
 if(BUILD.overlay)$('ovlGet').href=BUILD.overlay;else $('overlay').dataset.view='none';
 const SUB={gear:[['t:gear','My gear'],['t:checker','Check an item'],['t:price','Price check'],['t:crafting','Crafting'],['weights','Gear priorities'],['t:how','How it counts']],
- level:[['road','Roadmap'],['t:levelling','Checklist'],['quests','Side quests'],['overlay','In-game overlay']],maps:[['t:maps','Waystones'],['t:endgame','Endgame']],filter:[['t:filter','Loot filter']]};
+ level:[['road','Roadmap'],['t:levelling','Checklist'],['quests','Side quests'],['overlay','In-game overlay']],maps:[['t:maps','Waystones'],['t:atlas','Atlas tree'],['t:endgame','Endgame']],filter:[['t:filter','Loot filter']]};
 for(const v in SUB)SUB[v]=SUB[v].filter(([k])=>k.startsWith('t:')?T:document.getElementById(k)&&$(k).dataset.view!='none');
 const TAB2V={play:'now'};for(const v in SUB)for(const[k]of SUB[v])if(k.startsWith('t:'))TAB2V[k.slice(2)]=v;
 const subTab={};let view='';const VKEY=SKEY+':view';

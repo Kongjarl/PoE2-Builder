@@ -161,6 +161,38 @@ ol{padding-left:20px;margin:0}ol li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 50px;color:var(--dim);font-size:14px}
 footer p{color:var(--dim)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* atlas tree */
+.at{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin:14px 0 22px}
+@media(max-width:900px){.at{grid-template-columns:minmax(0,1fr)}}
+.atv{position:relative;border:1px solid var(--line2);border-radius:var(--r);background:#07090b;overflow:hidden}
+.atsc{overflow:auto;max-height:760px;overscroll-behavior:contain}
+.atm{position:relative;margin:0 auto;container-type:inline-size}
+.atm svg{position:absolute;inset:0;width:100%;height:100%}
+.atm path{fill:none;stroke:#4d4a44;stroke-width:9}.atm path.on{stroke:#e6bf74;stroke-width:12}
+.atm.abyss{background:url(art/atlas/abyss.webp) center/62% no-repeat}
+.atn{all:unset;position:absolute;transform:translate(-50%,-50%);cursor:pointer;border-radius:50%;aspect-ratio:1}
+.atn i{position:absolute;border-radius:50%;background:url(art/atlas/icons.webp);inset:17%}
+.atn u{position:absolute;inset:0;background:url(art/atlas/frames.webp) 0 0/300% 300%}
+.atn.choice i{inset:20%}.atn.small i{inset:24%}
+.atn b{position:absolute;z-index:2;left:50%;bottom:-16%;transform:translateX(-50%);font:700 clamp(9px,1.7cqw,14px)/1 Inter,sans-serif;padding:2px 4px;border-radius:5px;background:#0c0a09;color:var(--ink);border:1px solid #4a3f35}
+.atn:not(.on):not(.next) i{filter:saturate(.55) brightness(.8)}
+.atn.on b{background:#3a2d14;color:var(--gold);border-color:#7a6230}
+.atn.next b{background:var(--ember);color:#1a0904;border-color:var(--ember)}
+.atn.next::before{content:"";position:absolute;inset:-14%;border-radius:50%;box-shadow:0 0 0 2px var(--ember),0 0 18px var(--ember)}
+.atn.sel::after{content:"";position:absolute;inset:-5%;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.atn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.atbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}.atz{min-height:40px;font-size:14px;flex:none}
+.atside{display:grid;gap:12px}
+.atside .eff{margin:8px 0;padding-left:18px;color:#a9b6ff;font-size:15px}
+.atpick{padding:8px 12px;border-radius:9px;background:rgba(230,191,116,.1);border:1px solid #5a4a2a;font-size:15px;margin:8px 0}
+.atl{display:grid;gap:4px;margin:8px 0 0}
+.atr{display:grid;grid-template-columns:44px 34px minmax(0,1fr);align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:10px}
+.atr.next{border-color:var(--ember)}.atr.on{opacity:.55}
+.atr label{display:grid;place-items:center;min-height:44px;cursor:pointer}.atr input{width:20px;height:20px;accent-color:var(--ember)}
+.atr>span{font-weight:700;color:var(--gold);text-align:center}
+.atr button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px;font-size:15px;width:100%}
+.atr button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
+.atr small{display:block;color:var(--mute);font-size:14px}.atr em{font-style:normal;color:var(--gold)}
 /* inside the build guide's frame: the guide has its own header, stage selector and footer */
 .embed .top,.embed footer,.embed #stages,.embed #stageL,.embed #tabs,.embed #charSum,.embed #nextBuy{display:none!important}
 .fitbtn{margin-left:auto;margin-right:8px}
@@ -333,6 +365,13 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
   <div id="endBody"></div>
 </section>
 
+<section id="atlas">
+  <div class="sh"><h2>Atlas tree for Abyss farming</h2><span class="mute">Patch 1.0.1, point by point</span></div>
+  <p>Two trees with separate points. Follow the numbers: they take the safe, useful nodes first for your Vaal Guards. Spent points can't be taken back, but you can fill both trees in the end, and you can change the pick on a choice node at any time.</p>
+  <div class="seg" role="group" aria-label="Tree" id="atSeg"></div>
+  <div id="atBody"></div>
+</section>
+
 <section id="filter">
   <div class="sh"><h2>Loot filter</h2><span class="mute">Built on NeverSink's filter 1.0.3b</span></div>
   <div class="fl">
@@ -389,6 +428,7 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 <script src="builds.js"></script>
 <script src="stats.js"></script>
 <script src="endgame.js"></script>
+<script src="atlas.js"></script>
 <script src="mine.js"></script>
 <script src="checker.js"></script>
 <script src="prices.js"></script>
@@ -437,7 +477,7 @@ window.addEventListener("storage", (e) => { if (e.key !== KEY || !e.newValue) re
 window.setToolsStage = (i) => { if (st.stage !== i && STAGES[i]) { st.stage = i; save(); render(); } };
 window.toolsPaste = (t) => { if (PriceList.split(t).length > 1) { showTab("price"); addBulk(t); return; } if (st.tab === "price") { setPrice(t); return; } if (/Item Class:\s*Waystones?/i.test(t)) { st.ws = t; $("wsPaste").value = t; save(); showTab("maps"); renderWaystone(); return; } st.text = t; $("paste").value = t; save(); showTab("checker"); render(); };
 /* ---------- tabs: one tool at a time ---------- */
-const TABS = [["play", "Play"], ["gear", "My gear"], ["checker", "Check an item"], ["price", "Price check"], ["levelling", "What's next"], ["crafting", "Crafting"], ["maps", "Waystones"], ["endgame", "Endgame"], ["filter", "Loot filter"], ["how", "How it counts"]];
+const TABS = [["play", "Play"], ["gear", "My gear"], ["checker", "Check an item"], ["price", "Price check"], ["levelling", "What's next"], ["crafting", "Crafting"], ["maps", "Waystones"], ["atlas", "Atlas tree"], ["endgame", "Endgame"], ["filter", "Loot filter"], ["how", "How it counts"]];
 document.documentElement.classList.add("tabbed");
 $("tabs").innerHTML = TABS.map(([id, t]) => `<button role="tab" data-tab="${id}" aria-controls="${id}">${t}</button>`).join("");
 $("tabs").setAttribute("role", "tablist");
@@ -447,6 +487,7 @@ function showTab(id, scroll) {
   if (!playOnly) st.tab = id;
   for (const [t] of TABS) { const el = $(t); if (el) el.hidden = t !== id; }
   $("tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id));
+  if (id === "atlas") requestAnimationFrame(() => atCentre()); // the tree has no size while its tab is hidden
   if (scroll && !(frameId === "toolsFrame")) $("tabs").scrollIntoView({ block: "start", behavior: "smooth" });
   if (frameId === "toolsFrame" && !quietTab) try { parent.guideToolsTab && parent.guideToolsTab(id); } catch (e) {}
 }
@@ -1097,7 +1138,7 @@ function openSell(it, btn) { wireExt(btn, () => C.sellUrl(it, { league: st.leagu
 /* ---------- sync between devices ---------- */
 const SYNC = "PTS1.";
 async function packSync() {
-  const data = JSON.stringify({ gear: st.gear, gearB: st.gearB, done: st.done, league: st.league, maxPrice: st.maxPrice, build: st.build, stage: st.stage });
+  const data = JSON.stringify({ gear: st.gear, gearB: st.gearB, done: st.done, atlas: st.atlas, league: st.league, maxPrice: st.maxPrice, build: st.build, stage: st.stage });
   const buf = await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer();
   let bin = ""; new Uint8Array(buf).forEach((b) => (bin += String.fromCharCode(b)));
   return SYNC + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -1120,11 +1161,11 @@ $("pobImport").onclick = async () => {
   try {
     if ($("pobCode").value.trim().startsWith(SYNC)) {
       const d = await unpackSync($("pobCode").value);
-      for (const k of ["gear", "gearB", "done"]) if (d[k]) st[k] = Object.assign(st[k] || {}, d[k]);
+      for (const k of ["gear", "gearB", "done", "atlas"]) if (d[k]) st[k] = Object.assign(st[k] || {}, d[k]);
       for (const k of ["league", "maxPrice", "build", "stage"]) if (d[k] != null) st[k] = d[k];
       if (st.build !== "ia" && !BUILDS[st.build]) st.build = "ia";
       $("build").value = st.build; $("league").value = st.league || ""; $("maxPrice").value = st.maxPrice || "";
-      save(); render(); renderEnd();
+      save(); render(); renderEnd(); renderAtlas();
       const n = Object.keys(st.gear).length + Object.values(st.gearB).reduce((a, g) => a + Object.keys(g).length, 0);
       $("pobMsg").textContent = `Loaded ${n} saved items, your checklists and trade settings.`;
       $("pobCode").value = "";
@@ -1153,15 +1194,93 @@ function renderEnd() {
         <h3>For this build</h3><ul class="steps">${E.build.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <h3 style="margin-top:18px">Waystone tiers</h3>${table(["Tier", "Area level", "Craft with"], E.tiers)}
         <h3 style="margin-top:18px">Keeping Waystones</h3><ul class="steps">${E.sustain.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <h3 style="margin-top:18px">Atlas tree order</h3>${table(["Points", "Take"], E.atlas)}
-        <p class="mute" style="font-size:14px;margin-top:6px">The 1.0 guides give the order by kind of node, not exact node names yet.</p>
+        <h3 style="margin-top:18px">Atlas tree</h3><p>The exact order, point by point, is on its own page.</p><button data-goatlas>Open the Abyss atlas tree</button>
       </div>
     </div>
     <h3 style="margin-top:22px">Pinnacle bosses</h3>${table(["Boss", "Where", "Key"], E.pinnacles)}
     <h3 style="margin-top:22px">Maps that fail for good if you die</h3><p>${E.failmaps.map(esc).join(", ")}. Go in with capped resistances and a plain Waystone.</p>
     <p class="mute" style="font-size:14px">Sources: ${E.sources.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}.</p>`;
+  $("endBody").querySelector("[data-goatlas]").onclick = () => { showTab("atlas", true); save(); };
   $("endBody").querySelectorAll("input[data-e]").forEach((c) => (c.onchange = () => { const k = "e" + c.dataset.e; if (c.checked) st.done[k] = 1; else delete st.done[k]; save(); renderEnd(); }));
 }
+
+/* ---------- atlas tree ---------- */
+const AT_HELP = {
+  abyss: { points: "Finish one Abyss in a map to start the quest. The Well of Souls then shows on your Atlas, with lines of Abyss maps (Fissures) running out from it. Each of those maps gives 1 point. The Vessel of Kulemak gives 3 per kill, and a Lightless Book of Knowledge gives 2." },
+  core: { points: "Only Fortress maps with an icon, quest objectives and Arbiter kills (3 each) give these points. Plain maps give none." },
+};
+const AT_SETUP = [
+  ["Tablets now", "Up to three Abyss Tablets per map. Good modifiers: an additional Abyss, 2 to 3 additional Rare Monsters, Pits twice as likely to have Rewards. Skip \u201cincreased Effectiveness for each closed Pit\u201d until maps feel easy."],
+  ["Tablets at tier 15", "Two Abyss and one Delirium. Drop the Delirium one if the fog kills you."],
+  ["Atlas Master while you climb", "Hilda with Mighty Prey: 25% chance for a Powerful Map Boss, which means more Waystones."],
+  ["Atlas Master at tier 15", "Jado with Unexpected Missions (needs corrupted Waystones), Unforeseen Threats, Partial Translations (0 to 40% stronger Tablets) and Untold Histories."],
+  ["Staying alive", "Close Pits from a distance and let the Guards clear first. A Rare with Amanamu\u2019s Void can\u2019t be hurt from outside its cloud, so walk away to pull it out. If you die in the Abyssal Depths you can\u2019t go back in."],
+];
+const AT_SRC = [["Game tree data 1.0.1 (RePoE)", "https://repoe-fork.github.io/poe2/passive_skill_trees/"], ["poe2db: Abyss", "https://poe2db.tw/us/Abyss"], ["rankedboost: Abyss tree", "https://rankedboost.com/path-of-exile-2/farming/abyss/"], ["conquestcapped: Abyss farming", "https://conquestcapped.com/guides/path-of-exile-2/abyss-farming/"], ["mobalytics: Abyss", "https://mobalytics.gg/poe-2/guides/abyss"]];
+const atS = () => { const a = st.atlas || (st.atlas = {}); a.tree = a.tree === "core" ? "core" : "abyss"; a.on = a.on || {}; a.g = a.g || {}; return a; };
+const atGate = (g) => { const G = atS().g; return !g || !!G[g] || (g === 4 && (G[2] || G[3])); };
+const atAdj = {};
+for (const k of ["core", "abyss"]) { const m = (atAdj[k] = {}); for (const [a, b] of ATLAS[k].links) { (m[a] = m[a] || []).push(b); (m[b] = m[b] || []).push(a); } }
+/* the next point: first in the order that is not taken, unlocked and touching something you have */
+function atNext(k) {
+  const T = ATLAS[k], on = atS().on, has = (h) => h === T.root || on[h];
+  return T.phases.flatMap((p) => p[2]).find((h) => !on[h] && atGate(T.nodes[h].g) && atAdj[k][h].some(has));
+}
+let atSel = null, atZoom = false, atDrawn = null;
+function renderAtlas() {
+  const S = atS(), k = S.tree, T = ATLAS[k], order = T.phases.flatMap((p) => p[2]), num = {}, next = atNext(k);
+  order.forEach((h, i) => (num[h] = i + 1));
+  if (!T.nodes[atSel]) atSel = null;
+  const sel = atSel || next || order[0], has = (h) => +h === T.root || S.on[h];
+  const old = document.querySelector(".atsc"), sc = old ? [old.scrollLeft, old.scrollTop] : null;
+  $("atSeg").innerHTML = [["abyss", "Abyss tree"], ["core", "Core tree"]].map(([id, t]) => `<button data-t="${id}" aria-pressed="${id === k}">${t} · ${ATLAS[id].phases.flatMap((p) => p[2]).filter((h) => S.on[h]).length}/${ATLAS[id].phases.flatMap((p) => p[2]).length}</button>`).join("");
+  const N = Object.entries(T.nodes), xs = N.map(([, n]) => n.x), ys = N.map(([, n]) => n.y), pad = 130;
+  const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) + pad - x0, h0 = Math.max(...ys) + pad - y0;
+  const size = { small: 84, notable: 138, choice: 160, free: 120, root: 150 }, row = { small: 0, notable: 1, choice: 2, free: 1, root: 1 }, R = [0, 82, 162, 335, 493, 662, 846, 251, 1080, 1332];
+  const lines = T.links.map(([a, b, s]) => { const p = T.nodes[a], q = T.nodes[b], r = R[Math.abs(s)], d = Math.hypot(p.x - q.x, p.y - q.y); return `<path class="${has(a) && has(b) ? "on" : ""}" d="M${p.x} ${p.y}${r && d <= 2 * r ? `A${r} ${r} 0 0 ${s > 0 ? 1 : 0} ` : "L"}${q.x} ${q.y}"/>`; }).join("");
+  const rows = Math.ceil(ATLAS.icons / ATLAS.cols);
+  const dots = N.map(([h, n]) => {
+    const on = has(h), nx = +h === next, c = on ? 2 : nx ? 1 : 0;
+    const ic = n.i == null ? "" : `<i style="background-size:${ATLAS.cols * 100}% ${rows * 100}%;background-position:${(n.i % ATLAS.cols) / (ATLAS.cols - 1) * 100}% ${Math.floor(n.i / ATLAS.cols) / (rows - 1) * 100}%"></i>`;
+    return `<button class="atn ${n.k}${on ? " on" : ""}${nx ? " next" : ""}${+h === +sel ? " sel" : ""}" data-n="${h}" title="${esc(n.n || "Start")}" aria-label="${esc((num[h] ? "Point " + num[h] + ": " : "") + (n.n || "Start"))}" style="left:${(n.x - x0) / w * 100}%;top:${(n.y - y0) / h0 * 100}%;width:${size[n.k] * (k === "core" ? 1.55 : 1) / w * 100}%">${ic}<u style="background-position:${c * 50}% ${row[n.k] * 50}%"></u>${num[h] ? `<b>${num[h]}</b>` : ""}</button>`;
+  }).join("");
+  const s = T.nodes[sel], locked = !atGate(s.g);
+  const card = `<div class="card" aria-live="polite"><div class="mute" style="font-size:14px">${+sel === next ? "Your next point" : num[sel] ? "Point " + num[sel] : s.k === "free" ? "Free node" : ""}${num[sel] && +sel === next ? " · number " + num[sel] : ""}</div>
+    <h3 style="font-size:21px;margin:2px 0 4px">${esc(s.n || "Start")}</h3>
+    ${s.w ? `<p style="margin:6px 0">${esc(s.w)}</p>` : ""}
+    <ul class="eff">${s.s.map((l) => `<li>${esc(l.replace(/^- /, ""))}</li>`).join("")}</ul>
+    ${s.o ? `<div class="atpick"><b>Pick: ${esc(s.o[s.p])}</b></div><p class="mute" style="font-size:14px;margin:0 0 8px">Other options: ${s.o.filter((o, i) => i !== s.p).map(esc).join("; ")}</p>` : ""}
+    ${s.g ? `<p style="font-size:14px;color:${locked ? "var(--mixed)" : "var(--good)"}">${locked ? "Opens with: " : "Open: "}${esc(ATLAS.gates[s.g])}</p>` : ""}
+    ${s.req ? `<p class="mute" style="font-size:14px">${esc(s.req)} Costs no point.</p>` : ""}
+    ${num[sel] ? `<button class="${S.on[sel] ? "" : "pri"}" data-take="${sel}">${S.on[sel] ? "Undo" : "I took this point"}</button>` : ""}</div>`;
+  const gates = [...new Set(order.map((h) => T.nodes[h].g).filter((g) => g && g !== 4))].sort((a, b) => a - b);
+  const gateBox = `<div class="card"><h3>What have you done?</h3><p class="mute" style="font-size:14px;margin:0">Some nodes stay locked until then. Tick these and the next point follows.</p>${gates.map((g) => `<label class="chk"><input type="checkbox" data-g="${g}" ${S.g[g] ? "checked" : ""}>${esc(ATLAS.gates[g])}</label>`).join("")}</div>`;
+  const line = (h) => { const n = T.nodes[h]; return `<div class="atr${S.on[h] ? " on" : ""}${h === next ? " next" : ""}"><label><input type="checkbox" data-c="${h}" ${S.on[h] ? "checked" : ""} aria-label="Taken: ${esc(n.n)}"></label><span>${num[h]}</span><button data-n="${h}"><b>${esc(n.n)}</b>${n.o ? ` <em>${esc(n.o[n.p])}</em>` : ""}${n.w ? `<small>${esc(n.w)}</small>` : `<small>${esc(n.s[0])}</small>`}</button></div>`; };
+  const list = T.phases.map(([t, when, ids]) => { const left = ids.filter((h) => !S.on[h]).length; const late = t === "Fill the rest"; return `<details class="more" data-ph="${esc(t)}" ${(S.open || {})[k + t] ?? !late ? "open" : ""}><summary>${esc(t)}<span class="mute" style="font-weight:500;margin-left:10px">${left ? `${ids.length} points` : "done"}</span></summary><p class="mute" style="margin:0">${esc(when)}</p><div class="atl">${ids.map(line).join("")}</div></details>`; }).join("");
+  $("atBody").innerHTML = `<div class="at"><div class="atv"><div class="atbar"><span>Tap a node to read it. Orange is your next point.</span><button class="atz" data-z>${atZoom ? "Zoom out" : "Zoom in"}</button></div><div class="atsc"><div class="atm ${k}" style="width:${atZoom ? 220 : 100}%;max-width:${atZoom ? "none" : k === "core" ? "560px" : Math.round(740 * w / h0) + "px"};aspect-ratio:${w}/${h0}"><svg viewBox="${x0} ${y0} ${w} ${h0}" aria-hidden="true">${lines}</svg>${dots}</div></div></div>
+    <div class="atside">${card}${gateBox}<div class="card"><h3>Where the points come from</h3><p style="margin:0">${esc(AT_HELP[k].points)}</p></div></div></div>
+    <h3>The order</h3>${list}
+    <h3 style="margin-top:28px">Tablets, Masters and staying alive</h3><div class="maps">${AT_SETUP.map(([a, b]) => `<div class="stat" style="display:block"><b>${esc(a)}</b><div class="mute" style="font-weight:400;white-space:normal">${esc(b)}</div></div>`).join("")}</div>
+    <p class="mute" style="font-size:14px;margin-top:14px">Node texts, links and unlocks are game data. The order and picks are my choice for this build, based on these guides, and are not tested in game. The guides disagree on the faction: some pick Amanamu for Omens, others Ulaman. Sources: ${AT_SRC.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}.</p>`;
+  const v = document.querySelector(".atsc"); if (sc && atDrawn === k) { v.scrollLeft = sc[0]; v.scrollTop = sc[1]; } else atCentre();
+  atDrawn = v.clientHeight ? k : null;
+}
+function atCentre() { const v = document.querySelector(".atsc"), m = document.querySelector(".atn.sel"); if (v && m) { v.scrollLeft = m.offsetLeft - v.clientWidth / 2; v.scrollTop = m.offsetTop - v.clientHeight / 2; } }
+$("atSeg").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; atS().tree = b.dataset.t; atSel = null; save(); renderAtlas(); });
+$("atBody").addEventListener("click", (e) => {
+  const S = atS(), n = e.target.closest("[data-n]"), t = e.target.closest("[data-take]");
+  if (n) { atSel = +n.dataset.n; renderAtlas(); if (n.closest(".atr")) document.querySelector(".atv").scrollIntoView({ block: "nearest" }); }
+  else if (t) { const h = t.dataset.take; if (S.on[h]) delete S.on[h]; else { S.on[h] = 1; atSel = null; } save(); renderAtlas(); }
+  else if (e.target.closest("[data-z]")) { atZoom = !atZoom; renderAtlas(); atCentre(); }
+});
+$("atBody").addEventListener("change", (e) => {
+  const S = atS(), c = e.target.dataset;
+  if (c.g) { if (e.target.checked) S.g[c.g] = 1; else delete S.g[c.g]; }
+  else if (c.c) { if (e.target.checked) S.on[c.c] = 1; else delete S.on[c.c]; }
+  else return;
+  atSel = null; save(); renderAtlas();
+});
+$("atBody").addEventListener("toggle", (e) => { const p = e.target.dataset && e.target.dataset.ph; if (!p) return; const S = atS(); (S.open = S.open || {})[S.tree + p] = e.target.open; save(); }, true);
 
 /* ---------- levelling checklist ---------- */
 $("lvlStages").innerHTML = STAGES.map((s, i) => `<button data-i="${i}">${String(i + 1).padStart(2, "0")}</button>`).join("");
@@ -1364,6 +1483,7 @@ $("labels").innerHTML = LAB.map(([t, s, d]) => `<div class="lab"><span style="${
 
 renderCraft();
 renderEnd();
+renderAtlas();
 render();
 }
 </script>
