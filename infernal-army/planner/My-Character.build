@@ -1,0 +1,1161 @@
+{
+ "name": "Infernal Army - my character",
+ "author": "Infernal Army guide",
+ "link": "https://kongjarl.github.io/PoE2-Builder/infernal-army/out/",
+ "description": "Level 75 character of 27 December. Next upgrades in order (step 1 to 12) and what to aim for in corruption.",
+ "ascendancy": "Witch1",
+ "passives": [
+  {
+   "id": "minion_offence41",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield11",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation7_",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence49",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence3",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spell_criticals2__",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "witch_sorceress_notable2",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield35",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence25",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "cold34",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield43",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "attributes3",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "sentinels5",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spells18",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence17",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence42",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence9",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation6",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield37",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "sorcerer_start2",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence18",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence18",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation10",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence84",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "attributes78",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spells55",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence13",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield10_",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence40",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence20",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "attributes53",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence47",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation5",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spells15",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "elemental14",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence5",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation1",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "cold2",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence41__",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield38",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence6",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "jewel_slot2006",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Step 11: replace Pandemonium Scar}, +3% damage\nSapphire\nMinion damage\nMinion critical damage\nMinion attack and cast speed"
+  },
+  {
+   "id": "intelligence48",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield42__",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation14",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence38",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "attributes14",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence14",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence10_",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence35_",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "sentinels1",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "attributes33",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spells53",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence35",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence7",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence39",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence17",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence11",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence86",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "spells57",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence9",
+   "level_interval": [
+    1,
+    95
+   ],
+   "additional_text": "<red>{Refund this at level 96}"
+  },
+  {
+   "id": "spell_criticals1",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence19",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "attributes83",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence2",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence37",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence20",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation2___",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield12",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "attributes13",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "sentinels4",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence51",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "witch_sorceress_notable1",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "auras8",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation4",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence33",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "auras19",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence21_",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence15",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence31",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence16",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence71",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence83",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "auras6",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence15",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "elemental15",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_defence21",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence12_",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "energy_shield16",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_offence26",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "minion_reservation8",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "sentinels2",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "intelligence39",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 3: 2 points you should have free}\nChoose <b>{Intelligence}. Pays for Idol of Thruldana in the sceptre"
+  },
+  {
+   "id": "intelligence40",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 3: 2 points you should have free}\nChoose <b>{Intelligence}. Pays for Idol of Thruldana in the sceptre"
+  },
+  {
+   "id": "ignite11",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 5: Firestarter, +7% damage}\nPay with 4 refunds: <red>{Hallowed} and the small node before it, and the 2 <red>{Minion Attack and Cast Speed} at the end of their branch"
+  },
+  {
+   "id": "ignite9",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 5: Firestarter, +7% damage}\nPay with 4 refunds: <red>{Hallowed} and the small node before it, and the 2 <red>{Minion Attack and Cast Speed} at the end of their branch"
+  },
+  {
+   "id": "ignite7_",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 5: Firestarter, +7% damage}\nPay with 4 refunds: <red>{Hallowed} and the small node before it, and the 2 <red>{Minion Attack and Cast Speed} at the end of their branch"
+  },
+  {
+   "id": "ignite10",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 5: Firestarter, +7% damage}\nPay with 4 refunds: <red>{Hallowed} and the small node before it, and the 2 <red>{Minion Attack and Cast Speed} at the end of their branch"
+  },
+  {
+   "id": "sentinels10",
+   "level_interval": [
+    76,
+    100
+   ],
+   "additional_text": "+4% damage for 1 point"
+  },
+  {
+   "id": "intelligence33_",
+   "level_interval": [
+    77,
+    100
+   ],
+   "additional_text": "To Deadly Swarm: +7% damage with the 2 before it"
+  },
+  {
+   "id": "minion_offence1",
+   "level_interval": [
+    78,
+    100
+   ],
+   "additional_text": "To Deadly Swarm: +7% damage with the 2 before it"
+  },
+  {
+   "id": "minion_offence13",
+   "level_interval": [
+    79,
+    100
+   ],
+   "additional_text": "To Deadly Swarm: +7% damage with the 2 before it"
+  },
+  {
+   "id": "minion_offence4",
+   "level_interval": [
+    80,
+    100
+   ],
+   "additional_text": "To Deadly Swarm: +7% damage with the 2 before it"
+  },
+  {
+   "id": "minion_offence30_",
+   "level_interval": [
+    81,
+    100
+   ],
+   "additional_text": "Grip of Evil: +3% damage"
+  },
+  {
+   "id": "minion_offence33_",
+   "level_interval": [
+    82,
+    100
+   ],
+   "additional_text": "Grip of Evil: +3% damage"
+  },
+  {
+   "id": "sentinels3",
+   "level_interval": [
+    83,
+    100
+   ],
+   "additional_text": "Holy Protector: +2% damage and tankier minions"
+  },
+  {
+   "id": "sentinels11",
+   "level_interval": [
+    84,
+    100
+   ],
+   "additional_text": "Holy Protector: +2% damage and tankier minions"
+  },
+  {
+   "id": "attributes62",
+   "level_interval": [
+    85,
+    100
+   ],
+   "additional_text": "Minion damage and life: +4% damage for all 5"
+  },
+  {
+   "id": "minion_reservation11",
+   "level_interval": [
+    86,
+    100
+   ],
+   "additional_text": "Minion damage and life: +4% damage for all 5"
+  },
+  {
+   "id": "minion_reservation12",
+   "level_interval": [
+    87,
+    100
+   ],
+   "additional_text": "Minion damage and life: +4% damage for all 5"
+  },
+  {
+   "id": "minion_reservation13_",
+   "level_interval": [
+    88,
+    100
+   ],
+   "additional_text": "Minion damage and life: +4% damage for all 5"
+  },
+  {
+   "id": "minion_reservation15_",
+   "level_interval": [
+    89,
+    100
+   ],
+   "additional_text": "Minion damage and life: +4% damage for all 5"
+  },
+  {
+   "id": "jewel_slot2009",
+   "level_interval": [
+    90,
+    100
+   ],
+   "additional_text": "<gold>{Jewel}\nMinion damage\nMinion attack and cast speed\nEnergy shield %"
+  },
+  {
+   "id": "attributes63",
+   "level_interval": [
+    91,
+    100
+   ],
+   "additional_text": "Eldritch Will: more life and energy shield"
+  },
+  {
+   "id": "stun_threshold_from_energy_shield17",
+   "level_interval": [
+    92,
+    100
+   ],
+   "additional_text": "Eldritch Will: more life and energy shield"
+  },
+  {
+   "id": "stun_threshold_from_energy_shield15",
+   "level_interval": [
+    93,
+    100
+   ],
+   "additional_text": "Eldritch Will: more life and energy shield"
+  },
+  {
+   "id": "stun_threshold_from_energy_shield22",
+   "level_interval": [
+    94,
+    100
+   ],
+   "additional_text": "Eldritch Will: more life and energy shield"
+  },
+  {
+   "id": "energy_shield_recovery32_",
+   "level_interval": [
+    95,
+    100
+   ],
+   "additional_text": "Dependable Ward: energy shield recharges sooner, +8% chaos resistance"
+  },
+  {
+   "id": "energy_shield_recovery33",
+   "level_interval": [
+    96,
+    100
+   ],
+   "additional_text": "Dependable Ward: energy shield recharges sooner, +8% chaos resistance"
+  },
+  {
+   "id": "energy_shield_recovery18",
+   "level_interval": [
+    96,
+    100
+   ],
+   "additional_text": "Dependable Ward: energy shield recharges sooner, +8% chaos resistance"
+  },
+  {
+   "id": "AscendancyWitch1Small10",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "AscendancyWitch1Notable10",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "AscendancyWitch1Small7",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "AscendancyWitch1Notable7",
+   "level_interval": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "AscendancyWitch1Small4",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 1: 3rd trial (points 5 and 6)}\nNo extra Guards yet, but it opens the way to Beidat's Will"
+  },
+  {
+   "id": "AscendancyWitch1Notable4",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 1: 3rd trial (points 5 and 6)}\nNo extra Guards yet, but it opens the way to Beidat's Will"
+  },
+  {
+   "id": "AscendancyWitch1Small3",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 1: 4th trial (points 7 and 8)}\n+30% damage: Spirit for 17 Vaal Guards instead of 13.\n<red>{Reserves 33% of your life}, about 12% less effective life"
+  },
+  {
+   "id": "AscendancyWitch1Notable3",
+   "level_interval": [
+    75,
+    100
+   ],
+   "additional_text": "<gold>{Step 1: 4th trial (points 7 and 8)}\n+30% damage: Spirit for 17 Vaal Guards instead of 13.\n<red>{Reserves 33% of your life}, about 12% less effective life"
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemBindSpectre",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Step 2: level 17 and 20% quality, +46% damage}\nBind the <b>{Vaal Guard} that throws grenades.\n<gold>{Step 4: Perfect Jeweller's Orb, then Heavy Projectiles II}, +15% damage\nLevel 18 at character level 78 (137 Intelligence), 19 at 84 (147), 20 at 90. About +10% each.\n<red>{Corrupt spares only}: +1 level is 1 in 8, -1 level just as likely",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gem/SupportGemMuster",
+    "Metadata/Items/Gems/SupportGemDecelerationTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "From Flame Wall. Swap Last Gasp for <b>{Feeding Frenzy II}",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemPersistenceTwo",
+    "Metadata/Items/Gems/SupportGemFireInfusion",
+    "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+    "Metadata/Items/Gem/SupportGemMuster"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemElementalWeakness",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "Socket it in <b>{Demon Magus} instead of Comet, with Heightened Curse if there is room. Then the curse needs no button. +17% damage while it is on",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemHeightenedCurse"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFlameWall",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "Your only button",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemFortress",
+    "Metadata/Items/Gems/SupportGemArcaneTempoTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "Healer",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+    "Metadata/Items/Gems/SupportGemArcaneTempoTwo"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "Free, from the sceptre",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMartialTempo",
+    "Metadata/Items/Gems/SupportGemMeatShield",
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gem/SupportGemMuster"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "Free tank",
+   "support_skills": [
+    "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+    "Metadata/Items/Gem/SupportGemLastGasp",
+    "Metadata/Items/Gems/SupportGemElementalArmy",
+    "Metadata/Items/Gem/SupportGemEnormity"
+   ]
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFrostBomb",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "In <b>{Demon Magus}"
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemLivingBombPlayer",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "In <b>{Demon Magus}"
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemFirestorm",
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "In <b>{Demon Magus}"
+  }
+ ],
+ "inventory_slots": [
+  {
+   "inventory_id": "Weapon1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Step 3: Idol of Thruldana}, +12% damage\nReplaces the Intelligence rune. Take the 2 Intelligence passives first\n<gold>{Step 9: new Rattling Sceptre}, +19% damage\n+4 to Level of all Minion Skills\n55%+ increased Spirit\nAllies deal 100%+ increased Damage\nPut an Idol of Thruldana in it too\n<red>{Corrupted, worth buying}: 15-25% Spirit or 20-30% ally damage, +4 to 5%"
+  },
+  {
+   "inventory_id": "Ring2",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Step 6: replace Ghoul Twirl}, +27% damage\nMinions have 21-29% increased Cooldown Recovery Rate\nMinion damage\n60+ Life\nCold and Lightning Resistance\n<grey>{Don't corrupt}"
+  },
+  {
+   "inventory_id": "Ring1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<green>{Keep}. Rune Circle\n<grey>{Don't corrupt}"
+  },
+  {
+   "inventory_id": "Belt1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Step 7: replace Damnation Tether}, +20% damage\n+2 to Level of all Minion Skills (+1 is about +10%)\n150 Life: less costs you a Vaal Guard\n30%+ Cold and Lightning Resistance\n<grey>{Don't corrupt}"
+  },
+  {
+   "inventory_id": "Amulet1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Step 8: replace Foe Braid}, +9% damage\nSolar Amulet\n+3 to Level of all Minion Skills\n48+ Spirit\nLife\n20%+ Lightning Resistance\n<red>{Corrupted, worth buying}: +1 to Level of all Skills, +11%"
+  },
+  {
+   "inventory_id": "Helm1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Step 10: Idol of Ralakesh}, +5% damage\nReplaces the life rune. About 8 div, so take it late\n<red>{Corrupted, worth buying}: +1 Minion Skill level (+11%), or 20-30 Spirit (+4%)"
+  },
+  {
+   "inventory_id": "BodyArmour1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<gold>{Step 12: replace Damnation Suit}, +5% damage and 19% tankier\n57+ Spirit\n450+ Energy Shield\nCold Resistance\n<grey>{Don't corrupt}"
+  },
+  {
+   "inventory_id": "Boots1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "unique_name": "Bones of Ullr",
+   "additional_text": "<green>{Keep}. Buy a 28%+ pair if cheap\n<red>{Corrupt spare 28-30% pairs}, not the ones you wear. Goal: above 30% (max 36%). 34% fits one more Vaal Guard"
+  },
+  {
+   "inventory_id": "Offhand1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "unique_name": "Prism Guardian",
+   "additional_text": "<green>{Keep}. Prism Guardian\n<grey>{Don't corrupt}"
+  },
+  {
+   "inventory_id": "Gloves1",
+   "slot_x": 0,
+   "slot_y": 0,
+   "level_interval": [
+    1,
+    100
+   ],
+   "additional_text": "<green>{Keep}. Loath Fist\n<grey>{Don't corrupt}"
+  }
+ ]
+}
