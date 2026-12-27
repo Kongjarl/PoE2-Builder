@@ -42,7 +42,7 @@ const ENDGAME = {
   build: [
     "Stage 05 (level 90, early mapping) gear is enough for Tier 1 to 10. Move to stage 06 before Tier 11+ and the Arbiters.",
     "Fire, cold and lightning resistance at 75% before Tier 11. Chaos as high as you can before the fail-on-death maps.",
-    "Check every Waystone against Map mods above. Enemy fire resistance and less curse effect cost the most damage.",
+    "Paste every Waystone in Check before you run it. Enemy fire resistance and less curse effect cost the most damage.",
   ],
   sources: [
     ["outputlag.com 1.0 endgame guide", "https://outputlag.com/guides/path-of-exile-2-1-0-endgame-atlas-guide-waystones/"],

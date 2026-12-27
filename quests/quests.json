@@ -962,8 +962,8 @@
    "name": "3rd and 4th Ascendancy",
    "zone": "Trial of the Sekhemas or Trial of Chaos",
    "icon": "djinn barya",
-   "get": "A Barya (Sekhemas) or an Inscribed Ultimatum (Chaos) of the right area level. Check for the green text on the key.",
-   "use": "Floor 3 at area level 60+ (10 trials) for points 5-6. Floor 4 at area level 75+ for points 7-8.",
+   "get": "Points 5 and 6: a Djinn Barya of level 60+ (Sekhemas) or an Inscribed Ultimatum of level 65+ (Chaos). Points 7 and 8: a Djinn Barya of level 75+ or an Inscribed Ultimatum of level 65+. They drop in maps, or buy them on trade.",
+   "use": "Points 5 and 6: Sekhemas with 3 floors, or Chaos with 10 rounds. Points 7 and 8: Sekhemas with 4 floors, ending with Zarokh, the Temporal, or Chaos with 10 rounds and then the Trialmaster. His door needs the Cowardly, Deadly and Victorious Fate fragments.",
    "reward": "Ascendancy points 5-8.",
    "perm": [
     "asc:4"

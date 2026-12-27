@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fontin+Sans&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0a09;--s1:#141110;--s2:#1b1714;--s3:#231d19;--line:#2c241f;--line2:#3a3029;--ink:#efe7dc;--mute:#a8998c;--dim:#76695e;--ember:#ff6b2c;--gold:#e6bf74;--good:#7fd67a;--bad:#ff5a6e;--mixed:#f0b44c;--r:14px;--magic:#8888ff;--rare:#ffff77;--unique:#af6025}
+:root{color-scheme:dark;--bg:#0c0a09;--s1:#141110;--s2:#1b1714;--s3:#231d19;--line:#2c241f;--line2:#3a3029;--ink:#efe7dc;--mute:#a8998c;--dim:#978a7e;--ember:#ff6b2c;--gold:#e6bf74;--good:#7fd67a;--bad:#ff5a6e;--mixed:#f0b44c;--r:14px;--magic:#8888ff;--rare:#ffff77;--unique:#af6025}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -38,7 +38,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-label.l{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+label.l{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:0 0 6px}
 .stages{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
 .stages button{min-height:40px;padding:0 11px;font-size:14px;color:var(--mute);background:var(--s2)}
 .stages button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#1a0904}
@@ -57,7 +57,7 @@ textarea::placeholder{color:var(--dim)}
 .verdict b{font-size:clamp(22px,2.6vw,28px);line-height:1.1;display:block}
 .verdict .nums{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
 .verdict .big{text-align:right;font-size:clamp(26px,3.4vw,38px);font-weight:700;white-space:nowrap}
-.verdict .big small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.verdict .big small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
 .great{border-color:#3d7a3a;background:linear-gradient(90deg,rgba(127,214,122,.16),transparent)}.great b,.great .big{color:var(--good)}
 .good{border-color:#35603a;background:linear-gradient(90deg,rgba(127,214,122,.09),transparent)}.good b{color:var(--good)}
 .mixed{border-color:#6e5426;background:linear-gradient(90deg,rgba(240,180,76,.12),transparent)}.mixed b{color:var(--mixed)}
@@ -82,7 +82,7 @@ textarea::placeholder{color:var(--dim)}
 .tip .m{color:#8888ff}.tip .m.x{color:#6d6d6d;font-style:italic}.tip .pr{color:#c8c8c8}
 .r-RARE .nm{color:var(--rare)}.r-MAGIC .nm{color:var(--magic)}.r-UNIQUE .nm{color:var(--unique)}.r-NORMAL .nm{color:#c8c8c8}
 .empty{display:grid;place-items:center;text-align:center;min-height:300px;color:var(--mute);border:1px dashed var(--line2);border-radius:var(--r);padding:20px}
-.ex{font-size:13px;color:var(--dim);margin:-6px 0 0}
+.ex{font-size:14px;color:var(--dim);margin:-6px 0 0}
 section{padding:44px 0 8px}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
 /* my gear */
@@ -102,16 +102,16 @@ section{padding:44px 0 8px}
 #blHelp a.pri{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid #ff8a4f}
 .bl{display:grid;gap:6px;margin:0 0 16px}
 .blr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(92px,auto) auto;gap:4px 12px;align-items:center;padding:8px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px}
-.blr b{display:block;font-size:15px;overflow-wrap:anywhere}.blr small{display:block;font-size:13px;color:var(--mute)}
+.blr b{display:block;font-size:15px;overflow-wrap:anywhere}.blr small{display:block;font-size:14px;color:var(--mute)}
 .blr .v{text-align:right;font-weight:700;white-space:nowrap;color:var(--gold)}.blr .v small{font-weight:500}
 .blr .q{width:64px!important;min-height:36px!important;text-align:center;padding:0 4px!important}
-.blr .a{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.blr .a button{min-height:36px;padding:0 10px;font-size:13px}
+.blr .a{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.blr .a button{min-height:36px;padding:0 10px;font-size:14px}
 .blt{display:flex;gap:8px 28px;flex-wrap:wrap;align-items:baseline;margin:0 0 12px}.blt b{font-size:26px;line-height:1.1}
 .r-unique{color:#d2743a}.r-rare{color:#f0e27a}.r-magic{color:#9db4ff}.r-currency{color:#cbb891}
 @media(max-width:560px){.blr{grid-template-columns:minmax(0,1fr) auto auto}.blr .a{grid-column:1/-1}}
 .sbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin:6px 0 14px}
 @media(max-width:640px){.sbs{grid-template-columns:minmax(0,1fr)}}
-.sbs-h{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a7a68;margin:0 0 6px}
+.sbs-h{font:600 14px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a7a68;margin:0 0 6px}
 .up-nums.sm{margin:0 0 2px}.up-nums.sm div{font-size:20px}
 .dsw{margin:0 0 12px}
 .cell[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(230,191,116,.35)}
@@ -120,11 +120,11 @@ section{padding:44px 0 8px}
 .up-card{margin-top:12px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:var(--s2)}
 .up-card h4{margin:0 0 4px;font-size:16px}
 .up-nums{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
-.up-nums div{font-size:26px;font-weight:700;line-height:1.1}.up-nums small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
-.up-mods{font-size:13px;color:var(--mute);margin:6px 0 0;padding-left:18px}
+.up-nums div{font-size:26px;font-weight:700;line-height:1.1}.up-nums small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+.up-mods{font-size:14px;color:var(--mute);margin:6px 0 0;padding-left:18px}
 .slot img{width:40px;height:40px;object-fit:contain;flex:none}
-.slot b{display:block;font-size:14px}.slot span{font-size:13px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.slot button{margin-left:auto;min-height:36px;padding:0 10px;font-size:13px}
+.slot b{display:block;font-size:14px}.slot span{font-size:14px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot button{margin-left:auto;min-height:36px;padding:0 10px;font-size:14px}
 /* filters */
 .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .fl .card a.pri{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid #ff8a4f}
@@ -140,21 +140,21 @@ ol{padding-left:20px;margin:0}ol li{margin-bottom:6px}
 .chkl input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ember)}
 .chkl label.done{opacity:.55}.chkl label.done b{text-decoration:line-through}
 .chkl small{display:block;color:var(--mute);font-size:14px}
-.kind{font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;background:var(--s3);color:var(--gold);vertical-align:1px}
+.kind{font-size:14px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;background:var(--s3);color:var(--gold);vertical-align:1px}
 .gems{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:18px}
 .gem{padding:12px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
 .gem b{display:block}.gem span{font-size:14px;color:var(--mute)}
 .gem ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .tiers{width:100%;border-collapse:collapse;font-size:15px}
 .tiers th,.tiers td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-.tiers th{color:var(--mute);font-weight:600;font-size:13px}
+.tiers th{color:var(--mute);font-weight:600;font-size:14px}
 .tiers td:nth-child(2),.tiers td:nth-child(3){white-space:nowrap}
 .steps{counter-reset:s;display:grid;gap:8px;padding:0;margin:0 0 18px;list-style:none}
 .steps li{counter-increment:s;display:flex;gap:12px;padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px}
 .steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ember);color:#1a0904;font-weight:700;display:grid;place-items:center;font-size:14px}
 .maps{display:grid;gap:6px}
 .mm{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start;padding:10px 12px;background:var(--s1);border:1px solid var(--line);border-radius:10px}
-.mm .t{font-weight:700;font-size:13px;padding:2px 8px;border-radius:999px;text-align:center}
+.mm .t{font-weight:700;font-size:14px;padding:2px 8px;border-radius:999px;text-align:center}
 .mm.skip .t{background:rgba(255,90,110,.15);color:var(--bad)}.mm.care .t{background:rgba(240,180,76,.15);color:var(--mixed)}.mm.ok .t{background:rgba(127,214,122,.12);color:var(--good)}
 .mm span:last-child{color:var(--mute);font-size:14px}
 @media(max-width:700px){.mm{grid-template-columns:80px minmax(0,1fr)}.mm span:last-child{grid-column:2}}
@@ -194,35 +194,41 @@ footer p{color:var(--dim)}
 .atr button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:8px}
 .atr small{display:block;color:var(--mute);font-size:14px}.atr em{font-style:normal;color:var(--gold)}
 /* inside the build guide's frame: the guide has its own header, stage selector and footer */
-.embed .top,.embed footer,.embed #stages,.embed #stageL,.embed #tabs,.embed #charSum,.embed #nextBuy{display:none!important}
+.embed .top,.embed #lvlStages,.embed footer,.embed #stages,.embed #stageL,.embed #tabs,.embed #charSum,.embed #nextBuy{display:none!important}
 .fitbtn{margin-left:auto;margin-right:8px}
-@media(max-width:560px){#play .sumg{grid-template-columns:repeat(2,1fr)}.fitbtn{margin-left:0}}
+@media(max-width:560px){.fitbtn{margin-left:0}}
 .embed body{background:transparent}.embed:not(.playonly) .wrap{max-width:none}.embed:not(.playonly) main.wrap{padding-top:8px}.embed .hero{background:none;border:0}.embed .hero .wrap,.embed .wrap{padding-left:0;padding-right:0}
-.embed .hero .wrap{padding-top:4px}
-button.sm{padding:6px 12px;font-size:13px;min-height:0}
+button.sm{padding:6px 12px;font-size:14px;min-height:0}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
 .tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;font-size:14px}
 .tabs button[aria-selected=true]{background:var(--gold,#e6bf74);color:#1a1208;border-color:transparent;font-weight:700}
 .tabbed section{padding-top:18px}
 .tabbed .hero .wrap{padding-top:18px}
+.embed section,.embed .hero .wrap{padding-top:0}.embed:not(.x) main.wrap{padding-top:0}
 details.more{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:0 16px}
 details.more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
 details.more[open]{padding-bottom:16px}
 #gearDetail{scroll-margin-top:84px}
-.sumg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sumg>div{background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.sumg small{color:var(--mute,#9a9088);font-size:12px}.sumg b{font-size:20px}.sumg span{font-size:12px}
+.sumg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sumg>div{background:rgba(255,255,255,.04);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.sumg small{color:var(--mute,#9a9088);font-size:14px}.sumg b{font-size:20px}.sumg span{font-size:14px}
 @media(max-width:600px){.sumg{grid-template-columns:repeat(2,1fr)}}
-.rsl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.rs{font-size:13px;padding:3px 8px;border-radius:12px;background:rgba(255,255,255,.05)}.rs.low{background:rgba(220,60,40,.25);color:#ffb0a0}
-#play .sumg{grid-template-columns:repeat(4,1fr);gap:6px}#play .sumg>div{padding:6px 8px}#play .sumg b{font-size:17px}#play .sumg span{display:none}#play .rsl{margin-top:6px}
-#play .nb li{flex-wrap:nowrap;gap:8px}#play .nb-n{min-width:0;font-size:13px}#play .nb-n small{display:none}#play .card>p.mute{display:none}#play h3{font-size:16px}
-#playPaste{min-height:0;height:64px}
-html.playonly header.top,html.playonly #tabs,html.playonly #checker,html.playonly footer,html.playonly #play>p.mute{display:none!important}
-html.playonly main.wrap{padding-top:0;padding-bottom:0}html.playonly body{background:transparent}
-html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute{display:none}html.playonly [data-sel]{pointer-events:none}
-.sumhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.srcsw{display:flex;gap:4px}.srcsw button{min-height:30px;font-size:12px;padding:0 10px}.srcsw button[aria-pressed="true"]{border-color:var(--ember);color:var(--ink)}
-.warns{margin:8px 0 0;padding-left:18px;font-size:13px;color:#ffb0a0}
+.rsl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.rs{font-size:14px;padding:3px 8px;border-radius:12px;background:rgba(255,255,255,.05)}.rs.low{background:rgba(220,60,40,.25);color:#ffb0a0}
+.sumhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.srcsw{display:flex;gap:4px}.srcsw button{min-height:30px;font-size:14px;padding:0 10px}.srcsw button[aria-pressed="true"]{border-color:var(--ember);color:var(--ink)}
+.warns{margin:8px 0 0;padding-left:18px;font-size:14px;color:#ffb0a0}
 .nb{margin:0;padding-left:22px;display:grid;gap:8px}.nb li{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nb-n{flex:1;min-width:180px;font-size:14px}
 .det-head{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+/* Now */
+.sumline{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;background:var(--s1);border-radius:12px;padding:10px 16px}.sumline b{display:block;font-size:20px;line-height:1.2}.sumline span{font-size:14px;color:var(--mute)}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a c" "b c";grid-template-rows:auto 1fr;gap:0 32px;align-items:start}.now h3,.h3{margin:20px 0 10px;font-size:18px}
+@media(max-width:860px){.now{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "c" "b"}}
+.one{background:#33170b;border-radius:14px;padding:16px}.one>b{display:block;font-size:20px;line-height:1.25;margin:2px 0}.one ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:#e3d5c8}.one li{margin:4px 0}
+.gain{color:var(--good);font-weight:600;white-space:nowrap}
+.li{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;font-weight:600;min-height:52px}.li:hover{background:var(--s1)}
+.li img{width:36px;height:36px;object-fit:contain;flex:none}.li>span:not(.gain,.pill){flex:1}.li small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.li.done>span:not(.gain){opacity:.6;text-decoration:line-through}
+.plan{background:#33170b;border-radius:12px;padding:14px;margin:0 0 14px}.plan dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 12px;margin:0}.plan dt{color:#c9b3a2}.plan dd{margin:0}.plan dd small{display:block;font-size:14px;color:#d9c6b8}
+.cor{display:grid;gap:0;max-width:860px}.cor .li{cursor:pointer}.pill{font-size:14px;font-weight:600;white-space:nowrap}.pill.buy{color:var(--good)}.pill.spare{color:var(--mixed)}.pill.no{color:var(--mute)}
+@media(max-width:560px){.wear .dollc{padding:12px}}
 </style>
 </head>
 <body>
@@ -231,6 +237,7 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
   <a id="guideLink" href="https://kongjarl.github.io/PoE2-Builder/infernal-army/out/">Build guide</a>
   <a href="#checker">Item checker</a>
   <a href="#gear">My gear</a>
+  <a href="#trials">Trials</a>
   <a href="#levelling">Levelling</a>
   <a href="#crafting">Crafting</a>
   <a href="#maps">Map mods</a>
@@ -240,71 +247,67 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 <nav class="tabs" id="tabs" aria-label="Tools"></nav>
 
 <div class="hero" id="checker"><div class="wrap">
-  <h1>Is this item an upgrade?</h1>
-  <p class="lede">In game, hover the item and press <b>Ctrl+C</b>. Come back here and press <b>Ctrl+V</b>. Items from the trade site work too, with the browser add-on <a href="https://addons.mozilla.org/firefox/addon/poe2-trade-item-exporter/" target="_blank" rel="noopener">PoE2 Trade Item Exporter</a> (<a href="https://chromewebstore.google.com/detail/poe2-trade-item-exporter/kilkeofnehhbhnkdmjbdhhcjgiimojfc" target="_blank" rel="noopener">Chrome</a>). The verdict uses Path of Building numbers for the stage you are at.</p>
+  <div class="sh"><h2>Check anything</h2><button id="clear">Clear</button></div>
   <div class="grid">
-    <div class="card">
+    <div>
+      <label class="l" for="paste">In the game, hover an item and press Ctrl+C. Then paste it here.</label>
+      <textarea id="paste" spellcheck="false" style="min-height:150px" placeholder="An item, a waystone or a whole stash tab"></textarea>
+      <div class="row"><button id="example">Try an example</button><label class="chk" id="autoWrap" hidden><input type="checkbox" id="auto"> Read my clipboard when I come back here</label></div>
+    </div>
+    <div>
+      <div id="result" aria-live="polite"></div>
+      <div id="wsOut" aria-live="polite"></div>
+      <details class="more" id="pcBox" hidden><summary>What is it worth?</summary><div id="pcOut"></div></details>
+    </div>
+  </div>
+  <div id="blBox"><div class="sh" style="margin-top:26px"><h2>Your price list</h2><button id="blClear" hidden>Clear list</button></div><div id="blOut" aria-live="polite"></div></div>
+  <details class="more" id="ckSet"><summary>Compare settings</summary>
       <label class="l" for="build">Build</label>
       <select id="build" class="inp" style="margin-bottom:14px"></select>
       <label class="l" id="stageL">Your stage in the guide</label>
       <div class="stages" id="stages" role="group" aria-labelledby="stageL"></div>
       <div class="stagename" id="stageName"></div>
-      <label class="l" for="paste">Item text</label>
-      <textarea id="paste" spellcheck="false" placeholder="Paste an item here (Ctrl+V). You can also press Ctrl+V anywhere on this page."></textarea>
       <div class="row">
         <span class="l" style="margin:0">Compare with</span>
         <div class="seg" role="group" aria-label="Compare with">
           <button id="cmpMine" aria-pressed="true">What I wear</button>
           <button id="cmpGuide" aria-pressed="false">Guide item</button>
         </div>
-        <button id="clear">Clear</button>
       </div>
       <div id="spareWrap" style="margin-top:12px">
         <label class="l" for="spare">Unused Spirit on your character</label>
         <input id="spare" class="inp" inputmode="numeric" autocomplete="off" style="max-width:200px">
-        <p class="mute" style="font-size:13px;margin:4px 0 0" id="spareNote"></p>
+        <p class="mute" style="font-size:14px;margin:4px 0 0" id="spareNote"></p>
       </div>
-      <label class="chk" id="autoWrap" hidden><input type="checkbox" id="auto"> Check my clipboard when I come back to this tab</label>
-      <p class="mute" style="font-size:14px;margin:8px 0 0">"What I wear" uses the items you saved under My gear, and the guide item for slots you have not saved.</p>
-    </div>
-    <div id="result" aria-live="polite"></div>
-  </div>
-</div></div>
-
-<main class="wrap">
-<section id="play">
-  <p class="mute" style="font-size:13px;margin:0 0 10px">Everything you need while playing on one screen. Change the stage at the top of the guide.</p>
-  <div class="card" id="playSum" style="margin-bottom:12px"></div>
-  <div class="card" id="playBuy" style="margin-bottom:12px"></div>
-  <div class="card">
-    <h3 style="margin:0 0 6px">Quick check</h3>
-    <p class="mute" style="font-size:13px;margin:0 0 8px">Paste an item or a waystone (Ctrl+C in game): Keep, Sell or Trash, and a price search for anything worth selling.</p>
-    <textarea id="playPaste" rows="3" placeholder="Paste an item or a waystone" style="width:100%"></textarea>
-    <div id="playOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="price" hidden>
-  <div class="sh"><h2>Price check</h2><button id="pcClear">Clear</button></div>
-  <p class="mute" style="font-size:14px;margin-top:0">Copy any item in game (Ctrl+C), then paste it here (Ctrl+V, or long-press on the phone). Gear, uniques, currency, gems, waystones: anything. You get its price or a trade search for items like it. Paste many items at once for a priced list.</p>
-  <textarea id="pcPaste" spellcheck="false" placeholder="Paste one item, or a whole tab from the overlay (Ctrl+V)" style="min-height:120px"></textarea>
-  <div id="pcOut" style="margin-top:14px"></div>
-  <div class="sh" style="margin-top:26px"><h2>Full tab</h2><button id="blClear" hidden>Clear list</button></div>
-  <div id="blOut" aria-live="polite"></div>
-  <details class="card" id="blHelp" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">How to price a full tab (Windows)</summary>
+      <p class="mute" style="font-size:14px;margin:12px 0 0">Items from the trade site work too, with the browser add-on <a href="https://addons.mozilla.org/firefox/addon/poe2-trade-item-exporter/" target="_blank" rel="noopener">PoE2 Trade Item Exporter</a> (<a href="https://chromewebstore.google.com/detail/poe2-trade-item-exporter/kilkeofnehhbhnkdmjbdhhcjgiimojfc" target="_blank" rel="noopener">Chrome</a>).</p>
+  </details>
+  <details class="more" id="blHelp"><summary>How to price a full tab (Windows)</summary>
     <ol style="margin:12px 0">
       <li>Download the in-game overlay, double-click the file. If Windows warns about an unknown publisher, pick <b>Run</b>. Play in Windowed Fullscreen.</li>
       <li>Open your stash tab, hover each item and press <b>Ctrl+C</b>. Its price pops up in the game, and the overlay's Prices tab lists it. For a stack, copy it once: the amount is read too.</li>
       <li>For trade searches on the rares, press <b>Copy all for the guide</b> in that tab, come back here and press <b>Ctrl+V</b>.</li>
     </ol>
-    <p class="mute" style="font-size:14px">The overlay replaces the old Collect Items helper. It reads an item only when you copy it, and sends no keys or clicks to the game.</p>
+    <p class="mute" style="font-size:14px">The overlay reads an item only when you copy it, and sends no keys or clicks to the game.</p>
     <div class="row"><a class="pri" id="dlHelper" href="https://kongjarl.github.io/PoE2-Builder/infernal-army/overlay/Infernal-Army-Overlay.cmd" target="_blank" rel="noopener">Download the overlay</a></div>
   </details>
+</div></div>
+
+<div class="wrap" id="otherBuild" hidden></div>
+<main class="wrap">
+<section id="play"><div id="nowBody"></div><div class="card" id="playBuy" style="margin-top:16px"></div></section>
+
+<section id="corrupt">
+  <div class="sh"><h2>What to corrupt</h2></div>
+  <div id="corBody"></div>
+</section>
+
+<section id="trials">
+  <div class="sh"><h2>Ascendancy trials</h2><span class="mute" id="trProg"></span></div>
+  <div id="trBody"></div>
 </section>
 
 <section id="gear">
-  <div class="sh"><h2>My gear</h2><button id="clearGear">Forget all</button></div>
-  <p class="mute" style="font-size:14px;margin-top:0">Tap a slot to see the item, its next upgrade and trade searches for it. Solid slots are your own items (saved or from your Path of Building code); dashed slots show the guide's item.</p>
+  <div class="sh"><h2>My gear</h2></div>
   <div class="card" id="charSum" style="margin-bottom:16px"></div>
   <div class="card" id="nextBuy" style="margin-bottom:16px"></div>
   <div class="wear"><div class="dollc" id="doll"></div><div id="gearDetail"></div></div>
@@ -316,7 +319,8 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
       <label class="l" for="pobCode">Path of Building code, or a sync code from your other device</label>
       <textarea id="pobCode" spellcheck="false" style="min-height:90px" placeholder="Paste a Path of Building code or a sync code"></textarea>
       <div class="row"><button class="pri" id="pobImport">Import</button><span id="pobMsg" class="mute" style="font-size:14px"></span></div>
-      <p class="mute" style="font-size:14px;margin-top:8px">Or paste one item at a time with Ctrl+V and press <b>Save as what I wear</b>.</p>
+      <p class="mute" style="font-size:14px;margin-top:8px">Or paste one item at a time in <b>Check</b> and press <b>I wear this now</b>.</p>
+      <button id="clearGear">Forget the gear I saved</button>
       <h3 style="margin-top:18px">Phone and PC</h3>
       <p class="mute" style="font-size:14px">Each device keeps its own copy. To move everything (gear for every build, ticked checklists, trade settings), make a sync code here and paste it into the box above on the other device.</p>
       <div class="row" style="margin-top:0"><button id="syncMake">Make sync code</button><span id="syncMsg" class="mute" style="font-size:14px"></span></div>
@@ -334,8 +338,8 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 </section>
 
 <section id="levelling">
-  <div class="sh"><h2>What's next</h2><span class="mute" id="lvlProg"></span></div>
-  <p>Everything to do at each stage of the guide, from Path of Building's 1.0 passive tree. Tick things off as you go. The stage buttons at the top switch this list too.</p>
+  <div class="sh"><h2>Levelling</h2><span class="mute" id="lvlProg"></span></div>
+  <p>Tick things off as you go. The stage buttons switch the list.</p>
   <div class="stages" id="lvlStages" role="group" aria-label="Stage"></div>
   <div id="lvlBody"></div>
 </section>
@@ -348,14 +352,9 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 </section>
 
 <section id="maps">
-  <div class="sh"><h2>Waystone mods</h2><span class="mute">PoE2 1.0 mod list, damage from Path of Building at stage 06</span></div>
-  <p>Hover a waystone and read its mods. Skip the red ones or swap the map, take care on the yellow ones. Most of your damage is elemental from the Vaal Guards' grenades, and Elemental Weakness from the Demon Magus is a big part of it.</p>
-  <div class="card" style="margin-bottom:14px">
-    <h3 style="margin:0 0 6px">Check a waystone</h3>
-    <p class="mute" style="font-size:13px;margin:0 0 8px">Hover the waystone in game, press Ctrl+C, then paste here (or Ctrl+V anywhere on this page).</p>
-    <textarea id="wsPaste" rows="4" placeholder="Item Class: Waystones&#10;Rarity: Rare&#10;..." style="width:100%"></textarea>
-    <div id="wsOut" aria-live="polite"></div>
-  </div>
+  <div class="sh"><h2>Waystone mods</h2></div>
+  <p>Skip the red ones or swap the map. Take care on the yellow ones. Damage is from Path of Building at stage 06.</p>
+  <div class="row" style="margin:0 0 16px"><button class="pri" id="wsGo">Check one of my waystones</button></div>
   <div id="mapList" class="maps"></div>
 </section>
 
@@ -430,6 +429,7 @@ html.playonly #play .sumg span{display:block}html.playonly #play .sumg span.mute
 <script src="endgame.js"></script>
 <script src="atlas.js"></script>
 <script src="mine.js"></script>
+<script src="plan.js"></script>
 <script src="checker.js"></script>
 <script src="prices.js"></script>
 <script src="pricelist.js"></script>
@@ -450,6 +450,9 @@ const BLD = () => BUILDS[st.build];
 // stage when it exists and "My character" is picked. Guide items still come from STAGES.
 const MINE_ = typeof MINE !== "undefined" ? Object.assign(MINE, { isMine: true }) : null;
 if (st.useMine === undefined) st.useMine = !!MINE_;
+const newMine = MINE_ && st.fitFor !== MINE_.dps;
+if (newMine) { st.fitFor = MINE_.dps; st.stage = MINE_.guideStage; save(); }
+window.toolsFitStage = newMine ? MINE_.guideStage : null;
 const curStage = () => (isIA() && st.useMine && MINE_ ? MINE_ : STAGES[st.stage] || STAGES[0]);
 const gearOf = () => (isIA() ? st.gear : (st.gearB[st.build] = st.gearB[st.build] || {}));
 // slot for an item class on a generic build
@@ -467,32 +470,32 @@ function slotFor(it) {
 const onPages = /github\.io$/.test(location.hostname);
 // shown inside the build guide (one page for everything); the guide drives the stage
 const frameId = (() => { try { return (window.frameElement && window.frameElement.id) || ""; } catch (e) { return ""; } })();
-const embedded = frameId === "toolsFrame" || frameId === "ovPlayFrame";
-// the guide's Overview shows only the Play tab in its own frame
-const playOnly = frameId === "ovPlayFrame" || /[?&]play=1/.test(location.search);
-if (embedded) document.documentElement.classList.add("embed");
-if (playOnly) document.documentElement.classList.add("playonly");
-// two frames of this page can be open (full guide and Overview): take the other's saves
-window.addEventListener("storage", (e) => { if (e.key !== KEY || !e.newValue) return; try { const tab = st.tab; Object.assign(st, JSON.parse(e.newValue)); if (playOnly) st.tab = tab; render(); } catch (err) {} });
+const embedded = frameId === "toolsFrame";
+if (embedded) { document.documentElement.classList.add("embed"); if (MINE_) st.useMine = true; } // the guide shows its own numbers on the Build page
+// scroll to something after its page is shown and the guide has resized this frame
+const jump = (el) => setTimeout(() => el.scrollIntoView({ block: "start" }), 130);
+const tellStage = () => { if (embedded) try { parent.guideSetStage && parent.guideSetStage(st.stage); } catch (e) {} };
+// the page can be open twice: take the other's saves
+window.addEventListener("storage", (e) => { if (e.key !== KEY || !e.newValue) return; try { const tab = st.tab; Object.assign(st, JSON.parse(e.newValue)); st.tab = tab; render(); renderAtlas(); renderEnd(); renderTrials(); renderBulk(); tellStage(); } catch (err) {} });
 window.setToolsStage = (i) => { if (st.stage !== i && STAGES[i]) { st.stage = i; save(); render(); } };
-window.toolsPaste = (t) => { if (PriceList.split(t).length > 1) { showTab("price"); addBulk(t); return; } if (st.tab === "price") { setPrice(t); return; } if (/Item Class:\s*Waystones?/i.test(t)) { st.ws = t; $("wsPaste").value = t; save(); showTab("maps"); renderWaystone(); return; } st.text = t; $("paste").value = t; save(); showTab("checker"); render(); };
+window.toolsPaste = (t) => { showTab("checker"); checkAny(t); };
 /* ---------- tabs: one tool at a time ---------- */
-const TABS = [["play", "Play"], ["gear", "My gear"], ["checker", "Check an item"], ["price", "Price check"], ["levelling", "What's next"], ["crafting", "Crafting"], ["maps", "Waystones"], ["atlas", "Atlas tree"], ["endgame", "Endgame"], ["filter", "Loot filter"], ["how", "How it counts"]];
+const TABS = [["play", "Now"], ["gear", "My gear"], ["corrupt", "Corruption"], ["crafting", "Crafting"], ["checker", "Check"], ["atlas", "Atlas tree"], ["trials", "Trials"], ["endgame", "Endgame"], ["maps", "Waystone mods"], ["levelling", "Levelling"], ["filter", "Loot filter"], ["how", "How it counts"]];
+let quietTab = false;
 document.documentElement.classList.add("tabbed");
 $("tabs").innerHTML = TABS.map(([id, t]) => `<button role="tab" data-tab="${id}" aria-controls="${id}">${t}</button>`).join("");
 $("tabs").setAttribute("role", "tablist");
 function showTab(id, scroll) {
-  if (playOnly) id = "play";
+  if (id === "price") id = "checker"; // older links
   if (!TABS.some(([t]) => t === id)) id = "gear";
-  if (!playOnly) st.tab = id;
+  st.tab = id;
   for (const [t] of TABS) { const el = $(t); if (el) el.hidden = t !== id; }
   $("tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === id));
-  if (id === "atlas") requestAnimationFrame(() => atCentre()); // the tree has no size while its tab is hidden
+  if (id === "atlas" && !quietTab) requestAnimationFrame(() => atCentre()); // the tree has no size while its tab is hidden
   if (scroll && !(frameId === "toolsFrame")) $("tabs").scrollIntoView({ block: "start", behavior: "smooth" });
   if (frameId === "toolsFrame" && !quietTab) try { parent.guideToolsTab && parent.guideToolsTab(id); } catch (e) {}
 }
-let quietTab = false;
-window.toolsSetTab = (id) => { quietTab = true; showTab(id); quietTab = false; save(); };
+window.toolsSetTab = (id) => { quietTab = true; showTab(id); quietTab = false; save(); if (id === "atlas") requestAnimationFrame(() => renderAtlas()); };
 // The guide's Equipment section asks for a trade search of its recommended item (one per slot and stage).
 // Uniques: by name. Rares: items at least 90% as good as the guide's item, cheapest first. Else null.
 window.toolsGuideTradeUrl = async (slot, stageIdx, name, rar, base) => {
@@ -555,7 +558,8 @@ Item Level: 81
 /* build picker */
 $("build").innerHTML = `<option value="ia">Infernal Army (guide stages)</option>` + Object.entries(BUILDS).map(([k, b]) => `<option value="${k}">${esc(b.name)}</option>`).join("");
 $("build").value = st.build;
-$("build").onchange = () => { st.build = $("build").value; save(); render(); };
+const setBuild = (b) => { st.build = b; $("build").value = b; save(); render(); };
+$("build").onchange = () => setBuild($("build").value);
 
 /* stage buttons */
 $("stages").innerHTML = STAGES.map((s, i) => `<button data-i="${i}" title="${esc(s.name)}">${String(i + 1).padStart(2, "0")}</button>`).join("");
@@ -564,25 +568,29 @@ $("stages").addEventListener("click", (e) => { const b = e.target.closest("butto
 function setMode(m) { st.mode = m; save(); render(); }
 $("cmpMine").onclick = () => setMode("mine");
 $("cmpGuide").onclick = () => setMode("guide");
-$("clear").onclick = () => { st.text = ""; $("paste").value = ""; save(); render(); $("paste").focus(); };
-$("paste").addEventListener("input", () => { st.text = $("paste").value; save(); render(); });
+// One box for everything: a list of items goes to the price list, a waystone gets the waystone verdict,
+// anything else gets "is it an upgrade" and a price.
+let shownText = null;
+function checkAny(t) {
+  if (PriceList.split(t).length > 1) { addBulk(t); t = ""; }
+  st.text = t; st.pcOff = {}; st.pcMin = {};
+  $("paste").value = t; save(); render();
+  if (st.bulk && st.bulk.length && !t) $("blBox").scrollIntoView({ block: "start" });
+}
+$("clear").onclick = () => { checkAny(""); $("paste").focus(); };
+$("example").onclick = () => checkAny(EXAMPLE);
+$("paste").addEventListener("input", () => checkAny($("paste").value));
 document.addEventListener("paste", (e) => {
-  if (e.target === $("paste") || e.target === $("wsPaste") || e.target === $("pcPaste")) return;
+  if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
   const t = e.clipboardData && e.clipboardData.getData("text");
-  if (t && PriceList.split(t).length > 1) { e.preventDefault(); window.toolsPaste(t); return; }
-  if (t && st.tab === "price" && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); setPrice(t); return; }
-  if (t && /Item Class:\s*Waystones?/i.test(t)) { e.preventDefault(); window.toolsPaste(t); return; }
-  if (t && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); st.text = t; $("paste").value = t; save(); render(); }
+  if (t && /Item Class:|Rarity:/i.test(t)) { e.preventDefault(); window.toolsPaste(t); }
 });
 /* ---------- price check: any pasted item -> a trade search for items like it ---------- */
 // Live listings cannot load inside this page (the trade site allows no requests from other pages), so
 // besides the saved poe.ninja price (pricelist.js) the result is a search: same name for uniques and stackables, the same mods (each one can be switched
 // off or set lower) for rares and magic items. Cheapest Instant Buyout listings first.
 const STACK = /Currency|Gems|Fragment|Omen|Splinter|Catalyst|Essence|Rune|Soul Core|Talisman|Idol|Relic|Tablet|Expedition|Breach|Ritual|Delirium|Abyss|Map Fragments|Distilled|Liquid|Socketable|Waystones?/i;
-function setPrice(t) { if (PriceList.split(t).length > 1) { addBulk(t); t = ""; } st.pc = t; st.pcOff = {}; st.pcMin = {}; $("pcPaste").value = t; save(); renderPrice(); }
-$("pcPaste").addEventListener("input", () => setPrice($("pcPaste").value));
-$("pcClear").onclick = () => { setPrice(""); $("pcPaste").focus(); };
-function priceQuery(it, text = st.pc || "", o = st) { // o: which mods are off, minimums, options
+function priceQuery(it, text = st.text || "", o = st) { // o: which mods are off, minimums, options
   const local = /Shields|Foci|Bucklers|Helmets|Body Armours|Gloves|Boots|Maces|Bows|Crossbows|Quarterstaves|Staves|Wands|Sceptres|Spears|Swords|Axes|Daggers|Claws|Flails|Talismans/.test(it.cls);
   const filters = { type_filters: { filters: {} } };
   const cat = C.CLASS_CAT[it.cls]; if (cat) filters.type_filters.filters.category = { option: cat };
@@ -619,12 +627,11 @@ function priceQuery(it, text = st.pc || "", o = st) { // o: which mods are off, 
 }
 function renderPrice() {
   const out = $("pcOut"); if (!out) return;
-  if ($("pcPaste").value !== (st.pc || "")) $("pcPaste").value = st.pc || "";
-  if (!st.pc || !/Rarity:/i.test(st.pc)) { out.innerHTML = st.pc ? `<div class="note">That does not look like a copied item. In game, hover the item and press Ctrl+C.</div>` : ""; return; }
-  let it; try { it = C.parseItem(st.pc); } catch (e) { out.innerHTML = `<div class="note">Could not read that item.</div>`; return; }
+  if (!st.text || !/Rarity:/i.test(st.text)) { out.innerHTML = ""; return; }
+  let it; try { it = C.parseItem(st.text); } catch (e) { out.innerHTML = `<div class="note">Could not read that item.</div>`; return; }
   if (it.unidentified) { out.innerHTML = `<div class="note">Identify it first: the mods decide what it is worth.</div>`; return; }
   const P = priceQuery(it);
-  const head = `<h3 style="margin:0 0 2px">${esc(it.name || it.base)}</h3><p class="mute" style="font-size:13px;margin:0 0 12px">${esc([it.name !== it.base ? it.base : "", it.cls, it.ilvl ? "item level " + it.ilvl : ""].filter(Boolean).join(" · "))}</p>`;
+  const head = `<h3 style="margin:0 0 2px">${esc(it.name || it.base)}</h3><p class="mute" style="font-size:14px;margin:0 0 12px">${esc([it.name !== it.base ? it.base : "", it.cls, it.ilvl ? "item level " + it.ilvl : ""].filter(Boolean).join(" · "))}</p>`;
   let body = "";
   if (P.kind === "unique") body = `<p style="margin:0 0 12px">Searches every <b>${esc(it.name)}</b>. Rolls change the price: compare the mods of the cheapest ones with yours.</p>`;
   else if (P.kind === "stack") body = `<p style="margin:0 0 12px">Searches <b>${esc(it.base)}</b>${P.lvl ? ` at gem level ${P.lvl}+` : ""}${P.tier ? ` at tier ${P.tier}` : ""}. ${/CURRENCY/i.test(it.rarity) ? " The in-game Currency Exchange shows the going rate too." : ""}</p>`;
@@ -637,11 +644,11 @@ function renderPrice() {
       ${P.n > 2 ? `<label><input type="checkbox" id="pcAll" ${st.pcAll ? "checked" : ""}> Must have every ticked mod</label>` : ""}
     </div>`;
   }
-  const L = PriceList.look(it, st.pc, prices());
-  const known = L.kind === "search" ? "" : `<p style="margin:0 0 12px;font-size:22px;font-weight:700;color:var(--gold)">${worth(L)}<small style="display:block;font-size:13px;font-weight:500;color:var(--mute)">${esc([L.qty > 1 ? L.qty + " at " + PriceList.money(L.each, prices()) + " each" : "", L.note, priceAge()].filter(Boolean).join(" · "))}</small></p>`;
-  out.innerHTML = `<div class="card">${head}${known}${body}<div class="row"><button class="pri" id="pcGo">Search prices \u2197</button><button id="pcAdd">Add to the list</button></div>
-    <p class="mute" style="font-size:13px;margin:10px 0 0">Opens the official trade site, Instant Buyout only, cheapest first, league ${esc(st.league || "Standard")}.</p></div>`;
-  $("pcAdd").onclick = () => { addBulk(st.pc); $("pcAdd").textContent = "In the list"; };
+  const L = PriceList.look(it, st.text, prices());
+  const known = L.kind === "search" ? "" : `<p style="margin:0 0 12px;font-size:22px;font-weight:700;color:var(--gold)">${worth(L)}<small style="display:block;font-size:14px;font-weight:500;color:var(--mute)">${esc([L.qty > 1 ? L.qty + " at " + PriceList.money(L.each, prices()) + " each" : "", L.note, priceAge()].filter(Boolean).join(" · "))}</small></p>`;
+  out.innerHTML = `<div>${head}${known}${body}<div class="row"><button class="pri" id="pcGo">Search prices \u2197</button><button id="pcAdd">Add to the list</button></div>
+    <p class="mute" style="font-size:14px;margin:10px 0 0">Opens the official trade site, Instant Buyout only, cheapest first, league ${esc(st.league || "Standard")}.</p></div>`;
+  $("pcAdd").onclick = () => { addBulk(st.text); $("pcAdd").textContent = "In the list"; };
   wireExt($("pcGo"), () => C.packTrade(P.q, st.league || "Standard"), "Search prices");
   out.querySelectorAll("[data-pck]").forEach((b) => (b.onchange = () => { st.pcOff = st.pcOff || {}; st.pcOff[b.dataset.pck] = !b.checked; save(); renderPrice(); }));
   out.querySelectorAll("[data-pcm]").forEach((b) => (b.onchange = () => { st.pcMin = st.pcMin || {}; st.pcMin[b.dataset.pcm] = b.value; save(); renderPrice(); }));
@@ -666,8 +673,8 @@ function addBulk(text) {
 }
 function renderBulk() {
   const B = st.bulk || [], out = $("blOut"), P = prices();
-  $("blClear").hidden = !B.length; $("blHelp").open = !B.length;
-  if (!B.length) { out.innerHTML = `<p class="mute" style="font-size:14px;margin:0">Nothing in the list yet. Paste several items at once in the box above.</p>`; return; }
+  $("blClear").hidden = $("blBox").hidden = !B.length;
+  if (!B.length) { out.innerHTML = ""; return; }
   const rows = B.map((x, i) => { const it = C.parseItem(x.t); return { x, i, it, L: PriceList.look(it, x.t, P) }; });
   const top = (r) => (r.L.kind === "price" ? r.L.each * r.L.qty : r.L.lo) * r.x.n;
   const priced = rows.filter((r) => r.L.kind !== "search").sort((a, b) => top(b) - top(a));
@@ -683,12 +690,12 @@ function renderBulk() {
   };
   const total = priced.filter((r) => r.L.kind === "price").reduce((a, r) => a + top(r), 0);
   const old = P && Date.now() - Date.parse(P.at) > 864e5;
-  out.innerHTML = (P ? `<div class="blt"><div><b>${PriceList.money(total, P)}</b> <span class="mute">for the ${priced.filter((r) => r.L.kind === "price").length} items with a price</span></div><span class="mute" style="font-size:13px">${priceAge()} · 1 div = ${Math.round(P.div.ex)} ex</span></div>${old ? `<div class="note" style="margin:0 0 12px">These prices are from ${esc(P.at.slice(0, 10))}.${onPages ? "" : " The website version of this page loads new ones every hour."}</div>` : ""}`
+  out.innerHTML = (P ? `<div class="blt"><div><b>${PriceList.money(total, P)}</b> <span class="mute">for the ${priced.filter((r) => r.L.kind === "price").length} items with a price</span></div><span class="mute" style="font-size:14px">${priceAge()} · 1 div = ${Math.round(P.div.ex)} ex</span></div>${old ? `<div class="note" style="margin:0 0 12px">These prices are from ${esc(P.at.slice(0, 10))}.${onPages ? "" : " The website version of this page loads new ones every hour."}</div>` : ""}`
     : `<div class="note" style="margin:0 0 12px">No saved prices for ${esc(st.league || "Standard")}${PR ? `, only for ${esc(PR.league)}` : ""}. Use the search buttons, or change the league under My gear.</div>`)
     + (priced.length ? `<div class="bl">${priced.map(row).join("")}</div>` : "")
     + (open.length ? `<h3>Look these up (${open.length})</h3><p class="mute" style="font-size:14px;margin:0 0 10px">No price list covers these. The search finds items with about the same mods, cheapest first.</p><div class="bl">${open.map(row).join("")}</div>` : "");
   out.querySelectorAll("[data-bs]").forEach((b) => { const r = rows[+b.dataset.bs]; wireExt(b, () => C.packTrade(PL_Q(r), st.league || "Standard"), "Search"); });
-  out.querySelectorAll("[data-be]").forEach((b) => (b.onclick = () => { setPrice(B[+b.dataset.be].t); $("price").scrollIntoView({ block: "start", behavior: "smooth" }); }));
+  out.querySelectorAll("[data-be]").forEach((b) => (b.onclick = () => { checkAny(B[+b.dataset.be].t); $("pcBox").open = true; $("checker").scrollIntoView({ block: "start", behavior: "smooth" }); }));
   out.querySelectorAll("[data-bx]").forEach((b) => (b.onclick = () => { B.splice(+b.dataset.bx, 1); save(); renderBulk(); }));
   out.querySelectorAll("[data-bn]").forEach((b) => (b.onchange = () => { B[+b.dataset.bn].n = Math.max(1, Math.round(+b.value) || 1); save(); renderBulk(); }));
 }
@@ -699,15 +706,13 @@ $("league").addEventListener("change", () => { renderPrice(); renderBulk(); });
 if (onPages) fetch("https://raw.githubusercontent.com/Kongjarl/PoE2-Builder/prices/prices.json").then((r) => (r.ok ? r.json() : null))
   .then((d) => { if (d && d.items && (!PR || d.at > PR.at)) { PR = d; renderPrice(); renderBulk(); } }).catch(() => {});
 renderBulk();
-renderPrice();
 // The in-game overlay opens this page with a copied item in the address (#item=base64url of the text, never sent anywhere)
 function fromOverlay() {
   const m = /^#item=([\w-]+)$/.exec(location.hash); if (!m) return;
-  history.replaceState(null, "", location.pathname + location.search + "#price");
+  history.replaceState(null, "", location.pathname + location.search + "#checker");
   let t = ""; try { t = new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))); } catch (e) { return; }
-  if (/Item Class:|Rarity:/i.test(t)) { showTab("price"); setPrice(t); }
+  if (/Item Class:|Rarity:/i.test(t)) { showTab("checker"); checkAny(t); }
 }
-fromOverlay();
 window.addEventListener("hashchange", fromOverlay);
 $("clearGear").onclick = () => { if (isIA()) st.gear = {}; else st.gearB[st.build] = {}; save(); render(); };
 
@@ -716,8 +721,9 @@ if (navigator.clipboard && navigator.clipboard.readText && onPages) {
   $("autoWrap").hidden = false;
   $("auto").checked = !!st.auto;
   $("auto").onchange = () => { st.auto = $("auto").checked; save(); if (st.auto) pull(); };
+  let last = st.text; // read each copied text once, so Clear stays cleared
   const pull = async () => {
-    try { const t = await navigator.clipboard.readText(); if (t && /Item Class:|Rarity:/i.test(t) && t !== st.text) { st.text = t; $("paste").value = t; save(); render(); } }
+    try { const t = await navigator.clipboard.readText(); if (t && /Item Class:|Rarity:/i.test(t) && t !== last && t !== st.text) { last = t; window.toolsPaste(t); } }
     catch (e) { $("auto").checked = false; st.auto = false; save(); }
   };
   window.addEventListener("focus", () => { if (st.auto) pull(); });
@@ -774,13 +780,24 @@ function render() {
   if ($("paste").value !== st.text) $("paste").value = st.text;
   showSpare(stage);
   renderGear(stage);
+  renderNow(stage);
+  const ob = $("otherBuild"); ob.hidden = isIA();
+  if (!isIA()) { ob.innerHTML = `<div class="note" style="margin:0 0 16px">You are looking at <b>${esc(BLD().name)}</b>, not your own character. <button class="sm">Back to Infernal Army</button></div>`; ob.querySelector("button").onclick = () => setBuild("ia"); }
   renderLevel();
-
-  const example = !st.text.trim();
-  const text = example ? EXAMPLE : st.text;
+  renderCheck(stage, B);
+}
+function renderCheck(stage, B) {
+  const text = st.text, R = $("result"), box = $("pcBox"), fresh = text !== shownText;
+  shownText = text;
+  $("example").hidden = !!text.trim();
+  renderWaystone(); renderPrice();
+  box.hidden = !$("pcOut").innerHTML;
+  const openPrice = (on) => { if (fresh) box.open = on; };
+  R.innerHTML = "";
+  if (!text.trim()) return;
+  if (isWaystone(text)) { openPrice(false); return; }
   const it = C.parseItem(text);
-  const R = $("result");
-  if (!it.cls && !it.mods.length) { R.innerHTML = `<div class="empty">That does not look like item text. In game, hover an item and press Ctrl+C, then paste here.</div>`; return; }
+  if (!it.cls && !it.mods.length) { R.innerHTML = `<div class="empty">That does not look like item text. In the game, hover an item and press Ctrl+C, then paste here.</div>`; return; }
   const stats = C.statsOfParsed(it);
   it.slot = slotFor(it);
   if (!isIA() && it.slot && !(it.slot === "Ring" ? B.slots["Ring 1"] : B.slots[it.slot])) it.slot = null;
@@ -795,9 +812,9 @@ function render() {
 
   if (!it.slot) {
     const why = /Flasks|Charms/.test(it.cls) ? (isIA() ? "Flasks and charms are not scored. Use a life flask and a mana flask with charge regeneration, plus Thawing, Staunching and Grounding charms." : "Flasks and charms are not scored.") : "The build does not use this item type. Check what it is worth, then sell it or salvage it.";
-    R.innerHTML = `<div class="res">${example ? '<p class="ex">Example item, paste your own</p>' : ""}<div class="verdict same"><div><b>Not for this build</b><div class="vs">${esc(it.cls || "Unknown item class")}</div></div></div><div class="note">${why}</div>${body}${tooltip(it, stats)}
-      ${example ? "" : `<div class="row"><button data-sell="1">What is it worth?</button></div>`}</div>`;
-    R.querySelectorAll("[data-sell]").forEach((b) => openSell(it, b));
+    const keep = KEEP_CLS.test(it.cls);
+    openPrice(true);
+    R.innerHTML = `<div class="res"><div class="verdict ${keep || (uniq && isIA()) ? "great" : "same"}"><div><b>${keep ? "Keep it" : uniq && isIA() ? "Keep: build item" : "Not for this build"}</b><div class="vs">${esc(it.name || it.base || it.cls)}</div></div></div>${keep ? "" : `<div class="note">${why}</div>`}${body}</div>`;
     return;
   }
   const cands = currentFor(it.slot, stage);
@@ -810,7 +827,8 @@ function render() {
   const { c, r } = best;
   const shown = isIA() ? stats : Object.assign({}, stats, { other: r.other || [] });
   const ehpTxt = Math.abs(r.ehpPct) >= 0.05 ? `<div class="stat"><span>Effective HP</span><span class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%</span></div>` : "";
-  const sellNote = r.tone === "bad" || r.tone === "same" ? `<div class="note">Not an upgrade. Check what it is worth before you sell or salvage it.</div>` : "";
+  const sellNote = r.tone === "bad" || r.tone === "same" ? `<div class="note">Not an upgrade. ${/RARE|UNIQUE/.test(it.rarity) ? "Check the price below before you sell it." : "Salvage it or sell it to a vendor."}</div>` : "";
+  openPrice(!!sellNote);
   const anoint = c.mods.find((m) => /^Allocates /.test(m));
   if (anoint && !it.mods.some((m) => /^Allocates /.test(m))) r.warn.push(`The old amulet has an anoint (${anoint}). Anoint this one the same way, or you lose that passive.`);
   if (it.slot === "Jewel" && !c.empty && isIA()) {
@@ -822,19 +840,19 @@ function render() {
   const unitName = (stage.unit || (stage.units || "Arsonists").replace(/s$/, ""));
   if (isIA() && r.ars === 0 && r.spiritDelta >= 0.5) {
     const short = Math.ceil(r.unitCost - (r.spare + r.spiritDelta));
-    body += `<div class="note">+${Math.round(r.spiritDelta)} Spirit is not enough for another ${esc(unitName)}: with ${Math.round(r.spare)} unused Spirit you are ${short} short (one costs ${Math.round(r.unitCost)}). Have more? Type your unused Spirit in the box under "Compare with".</div>`;
+    body += `<div class="note">+${Math.round(r.spiritDelta)} Spirit is not enough for another ${esc(unitName)}: with ${Math.round(r.spare)} unused Spirit you are ${short} short (one costs ${Math.round(r.unitCost)}). Have more? Type your unused Spirit under Compare settings.</div>`;
   }
   const arsTxt = r.ars ? `<div class="stat"><span>${esc(stage.units || "Arsonists")}</span><span class="${cls(r.ars)}">${fmt(r.ars)}</span></div>` : "";
   const spiritTxt = Math.abs(r.spiritDelta) >= 0.5 ? `<div class="stat"><span>Spirit</span><span class="${cls(r.spiritDelta)}">${fmt(r.spiritDelta)}</span></div>` : "";
   const msTxt = r.d.ms ? `<div class="stat"><span>Movement speed</span><span class="${cls(r.d.ms)}">${fmt(r.d.ms)}%</span></div>` : "";
   const saveBtns = it.slot === "Ring"
-    ? `<button data-save="Ring 1">Save as my left ring</button><button data-save="Ring 2">Save as my right ring</button>`
-    : it.slot === "Jewel" ? "" : `<button data-save="${it.slot}">Save as what I wear</button>`;
+    ? `<button class="pri" data-save="Ring 1">I wear this now (left)</button><button class="pri" data-save="Ring 2">I wear this now (right)</button>`
+    : it.slot === "Jewel" ? "" : `<button class="pri" data-save="${it.slot}">I wear this now</button>`;
   R.innerHTML = `<div class="res">
-    ${example ? '<p class="ex">Example item, paste your own</p>' : ""}
     <div class="verdict ${r.tone}"><div><b>${esc(r.verdict)}</b><div class="vs">vs ${esc(c.label)}</div></div>
       <div class="nums"><div class="big ${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage · ${kfmt(isIA() ? stage.dps : B.dps)} → ${kfmt(r.dpsAfter)}</small></div><div class="big ${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%<small>effective HP</small></div></div></div>
-    ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}${body}${example ? "" : sellNote}
+    ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}${body}${sellNote}
+    <div class="row" style="margin:0">${saveBtns}<button data-trade="${it.slot === "Ring" ? c.slot : it.slot}">Find upgrades on trade</button></div>
     <div class="two">
       <div class="stats">
         <div class="stat"><span>Life</span><span class="${cls(r.life)}">${fmt(r.life)}</span></div>
@@ -843,10 +861,8 @@ function render() {
       </div>
       ${tooltip(it, shown)}
     </div>
-    <div class="row">${example ? "" : saveBtns}<button data-trade="${it.slot === "Ring" ? c.slot : it.slot}">Find upgrades on trade</button>${example ? "" : `<button data-sell="1">What is it worth?</button>`}</div>
-  </div>`;
-  R.querySelectorAll("[data-save]").forEach((b) => (b.onclick = () => { gearOf()[b.dataset.save] = text; save(); render(); }));
-  R.querySelectorAll("[data-sell]").forEach((b) => openSell(it, b));
+    </div>`;
+  R.querySelectorAll("[data-save]").forEach((b) => (b.onclick = () => { gearOf()[b.dataset.save] = text; save(); render(); $("result").insertAdjacentHTML("afterbegin", `<div class="note" style="margin-bottom:12px">Saved as your ${esc(sn(b.dataset.save).toLowerCase())}. New items are compared with it from now on.</div>`); }));
   R.querySelectorAll("[data-trade]").forEach((b) => openTrade(b.dataset.trade, b));
 }
 
@@ -861,7 +877,8 @@ function renderGear(stage) {
   $("doll").innerHTML = sw + `<div class="inv">${slots.map((s) => {
     const gr = showGuide ? guideRaw(s) : null;
     const it = showGuide ? (gr ? asItem(gr) : { name: "", base: "Empty", rarity: "NORMAL", props: {}, mods: [], kinds: [] }) : wornItem(s), up = showGuide ? null : upgradeFor(s);
-    const pct = up && up.r.dpsPct >= 0.5 ? `<span class="pct up">+${up.r.dpsPct.toFixed(0)}%</span>` : "";
+    const ps = !showGuide && slotSteps(s)[0];
+    const pct = ps ? `<span class="pct up">+${ps[0].gain}%</span>` : planOn() && !G[s] ? "" : up && up.r.dpsPct >= 0.5 ? `<span class="pct up">+${up.r.dpsPct.toFixed(0)}%</span>` : "";
     const icon = isIA() ? `<img src="art/${ICON[s]}.png" alt="">` : `<span class="cn">${esc(sn(s))}</span>`;
     return `<button class="cell ${esc((it.rarity || "").toUpperCase())}${showGuide || G[s] || fromPob(s) ? "" : " guide"}" style="grid-area:${AREA[s]}" data-s="${s}" aria-pressed="${s === st.sel}" aria-label="${esc(sn(s))}: ${esc(it.name || it.base || "")}" title="${esc(it.name || "")}">${icon}${pct}</button>`;
   }).join("")}</div>`;
@@ -870,7 +887,6 @@ function renderGear(stage) {
   renderDetail(stage);
   renderSummary(stage);
   renderNextBuy(stage);
-  renderSummary(stage, "playSum");
   renderNextBuy(stage, "playBuy", 3);
 }
 
@@ -915,7 +931,7 @@ function renderSummary(stage, id = "charSum") {
     : n ? `Your ${n} saved item${n === 1 ? "" : "s"} counted against the guide's items, with the guide's tree and gems.` : "Save your gear (import your PoB code in My gear) to see your own numbers here.";
   const sw = MINE_ ? `<div class="srcsw" role="group" aria-label="Count from"><button data-src="mine" aria-pressed="${own}">My character</button><button data-src="guide" aria-pressed="${!own}">Guide stage</button></div>` : "";
   box.innerHTML = `<div class="sumhead"><h3 style="margin:0 0 4px">${title}</h3>${fit}${sw}</div>
-    <p class="mute" style="font-size:13px;margin:0 0 10px">${sub}${own && stage.note ? " " + esc(stage.note) : ""}</p>
+    <p class="mute" style="font-size:14px;margin:0 0 10px">${sub}${own && stage.note ? " " + esc(stage.note) : ""}</p>
     <div class="sumg">
       <div><small>Damage</small><b>${big(dps)}</b>${vs(dps, G0.dps, "dps")}</div>
       <div><small>Life + ES</small><b>${big(life + es)}</b>${vs(life + es, G0.life + G0.es)}</div>
@@ -1001,7 +1017,7 @@ function upgradeFor(s) {
 // guide's item for your stage if nothing is saved), ranked by damage plus a third of the effective HP gain.
 function renderNextBuy(stage, id = "nextBuy", max = 5) {
   const box = $(id); if (!box) return;
-  if (!isIA()) { box.hidden = true; return; }
+  if (!isIA() || planOn()) { box.hidden = true; return; } // the plan on Now is more exact
   box.hidden = false;
   const rows = [];
   for (const s of ["Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt"]) {
@@ -1019,10 +1035,10 @@ function renderNextBuy(stage, id = "nextBuy", max = 5) {
   }
   rows.sort((a, b) => b.score - a.score);
   const top = rows.slice(0, max);
-  box.innerHTML = `<h3 style="margin:0 0 4px">Buy this next</h3><p class="mute" style="font-size:13px;margin:0 0 10px">Biggest gains first, from ${Object.keys(gearOf()).length ? "your saved gear" : stage.isMine ? "your Path of Building gear" : "the guide's gear at this stage"} to the guide's next better item. Spirit counts as ${esc(stage.units || "minions")}.</p>` +
+  box.innerHTML = `<h3 style="margin:0 0 4px">Buy this next</h3><p class="mute" style="font-size:14px;margin:0 0 10px">Biggest gains first, from ${Object.keys(gearOf()).length ? "your saved gear" : stage.isMine ? "your Path of Building gear" : "the guide's gear at this stage"} to the guide's next better item. Spirit counts as ${esc(stage.units || "minions")}.</p>` +
     (top.length ? `<ol class="nb">${top.map((x) => `<li><button class="sm" data-sel="${x.s}">${esc(sn(x.s))}</button><span class="nb-n"><b class="${cls(x.r.dpsPct)}">${fmt(x.r.dpsPct, 1)}%</b> damage · <span class="${cls(x.r.ehpPct)}">${fmt(x.r.ehpPct, 1)}%</span> EHP${x.r.ars ? ` · ${fmt(x.r.ars)} ${esc(Math.abs(x.r.ars) === 1 ? stage.unit : stage.units)}` : ""}<small class="mute"> stage ${String(x.i + 1).padStart(2, "0")} item${x.r.warn.length ? " · check resistances" : ""}</small></span><button class="sm" data-nbtrade="${x.s}">Search ↗</button></li>`).join("")}</ol>`
       : `<p style="margin:0">Nothing in the guide beats your gear from this stage on. Use the trade buttons on each slot for better rares.</p>`);
-  box.querySelectorAll("[data-sel]").forEach((b) => (b.onclick = () => { st.sel = b.dataset.sel; save(); showTab("gear"); renderGear(stage); $("gearDetail").scrollIntoView({ block: "start", behavior: "smooth" }); }));
+  box.querySelectorAll("[data-sel]").forEach((b) => (b.onclick = () => { openSlot(b.dataset.sel); }));
   box.querySelectorAll("[data-nbtrade]").forEach((b) => { const x = top.find((y) => y.s === b.dataset.nbtrade);
     // same search as the guide's item card: uniques by name, rares at least 90% as good as that item
     wireExt(b, () => window.toolsGuideTradeUrl(x.s, x.i, x.g.name, x.g.rar, x.g.base).then((url) => (url ? { url } : null)), "Open the search again"); });
@@ -1035,9 +1051,8 @@ function sideBySide(s, it, mine, top) {
   const g = guideRaw(s), tagS = "stage " + String(st.stage + 1).padStart(2, "0");
   let diff = "";
   if (g && mine) { const cur = wornStats(s); if (cur) { const r = C.compare(C.statsOfGuide(g), cur, curStage(), spareFor(curStage()));
-    diff = `<div class="up-nums sm"><div class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage</small></div><div class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%<small>effective HP</small></div>${r.ars ? `<div class="${cls(r.ars)}">${fmt(r.ars)}<small>${esc(curStage().units || "minions")}</small></div>` : ""}</div><p class="mute" style="font-size:12.5px;margin:0 0 8px">if you swap to the guide's item</p>`; } }
-  return `<div class="sbs">
-    <div><div class="sbs-h">You wear</div>${it.base === "Empty" && !it.name ? `<p class="mute">Nothing.</p>` : mine ? tooltip(it, { other: [] }) : `<p class="mute" style="font-size:13.5px">Nothing saved. Import your PoB code under the gear or paste the item in Check an item.</p>`}</div>
+    diff = `<div class="up-nums sm"><div class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage</small></div><div class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%<small>effective HP</small></div>${r.ars ? `<div class="${cls(r.ars)}">${fmt(r.ars)}<small>${esc(curStage().units || "minions")}</small></div>` : ""}</div><p class="mute" style="font-size:14px;margin:0 0 8px">if you swap to the guide's item</p>`; } }
+  return `<div>
     <div><div class="sbs-h">The guide uses at ${tagS}</div>${g ? diff + tooltip(asItem(g), { other: [] }) + `<div style="margin-top:8px"><button data-gtrade>Search for this item \u2197</button></div>` : `<p class="mute">The guide has no item here at ${tagS}.</p>`}</div>
   </div>`;
 }
@@ -1046,22 +1061,27 @@ function renderDetail(stage) {
   it.slot = isIA() ? s : null;
   const like = up && up.stats && isIA();
   // Slot name and the trade searches first, so a search is one tap away.
-  let h = `<h3 style="margin:0 0 4px">${esc(sn(s))}</h3><p class="mute" style="font-size:13px;margin:0 0 10px">${saved ? "Your saved item" : pob ? "From your Path of Building character" : `Nothing saved, showing the ${isIA() ? "guide's" : "build's"} item`}</p>`;
-  if (isIA()) h += sideBySide(s, it, mine, true);
+  let h = `<h3 style="margin:0 0 4px">${esc(sn(s))}</h3><p class="mute" style="font-size:14px;margin:0 0 10px">${saved ? "Your saved item" : pob ? "From your Path of Building character" : `Nothing saved, showing the ${isIA() ? "guide's" : "build's"} item`}</p>`;
+  if (isIA()) h += planCard(s);
   h += `<div class="det-head">${like ? `<button class="pri" data-like="${s}">Find items like the upgrade</button>` : ""}<button${like ? "" : ' class="pri"'} data-trade="${s}">${like ? "Any upgrade over mine" : "Find upgrades on trade"}</button>${saved ? `<button data-forget="${s}">Forget</button>` : ""}</div>`;
-  h += `<p class="mute" style="font-size:13px;margin:-4px 0 12px">Instant Buyout, cheapest first. ${like ? "\u201cLike the upgrade\u201d = at least 90% as good as the guide's next better item. \u201cAny upgrade\u201d = at least 3% better than yours." : "Lists items at least 3% better than yours."} Every search keeps your item's energy shield and the resistances you need from it.</p>`;
-  if (!mine && !isIA()) h += `<div class="up-card"><p style="margin:0">Save your own ${esc(sn(s).toLowerCase())} (paste it in <b>Check an item</b> and press <b>Save as what I wear</b>, or import your PoB code under the gear) to see your next upgrade.</p></div>`;
+  h += `<p class="mute" style="font-size:14px;margin:-4px 0 12px">Instant Buyout, cheapest first. ${like ? "\u201cLike the upgrade\u201d = at least 90% as good as the guide's next better item. \u201cAny upgrade\u201d = at least 3% better than yours." : "Lists items at least 3% better than yours."} Every search keeps your item's energy shield and the resistances you need from it.</p>`;
+  if (isIA() && mine) h += `<div style="margin:0 0 14px"><div class="sbs-h">You wear</div>${tooltip(it, { other: [] })}</div>`;
+  if (planOn() && !saved) {}
+  else if (!mine && !isIA()) h += `<div class="up-card"><p style="margin:0">Save your own ${esc(sn(s).toLowerCase())} (paste it in <b>Check</b> and press <b>I wear this now</b>, or import your PoB code under the gear) to see your next upgrade.</p></div>`;
   else if (!mine) {}
   else if (up && isIA() && up.idx === st.stage) {}
+  else if (up && planOn() && up.r.dpsPct < 0.5) {}
   else if (up) {
     const r = up.r;
-    h += `<div class="up-card"><h4>Next upgrade: ${esc(/^Dia /.test(up.it.name) ? "a rare " + sn(s).toLowerCase() : up.it.name)}</h4><span class="mute" style="font-size:13px">${esc(up.label)} · ${esc(up.it.base)}</span>
+    h += `<div class="up-card"><h4>Next upgrade: ${esc(/^Dia /.test(up.it.name) ? "a rare " + sn(s).toLowerCase() : up.it.name)}</h4><span class="mute" style="font-size:14px">${esc(up.label)} · ${esc(up.it.base)}</span>
       <div class="up-nums"><div class="${cls(r.dpsPct)}">${fmt(r.dpsPct, 1)}%<small>damage</small></div><div class="${cls(r.ehpPct)}">${fmt(r.ehpPct, 1)}%<small>effective HP</small></div>${r.ars ? `<div class="${cls(r.ars)}">${fmt(r.ars)}<small>${esc(stage.units || "minions")}</small></div>` : ""}</div>
       ${r.warn.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}
       <ul class="up-mods">${up.it.mods.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></div>`;
   } else h += `<div class="up-card"><p style="margin:0">Your ${esc(sn(s).toLowerCase())} already beats ${isIA() ? "every guide item for this slot from this stage on" : "the build's item"}. Use the search for better rares.</p></div>`;
   if (!isIA()) h += `<div style="margin-top:12px">${tooltip(it, { other: [] })}</div>`;
+  else h += `<details class="more" style="margin-top:14px"><summary>Compare with the guide's item</summary>${sideBySide(s, it, mine, true)}</details>`;
   $("gearDetail").innerHTML = h;
+  $("gearDetail").querySelectorAll("[data-craft]").forEach((b) => (b.onclick = () => { st.craft = b.dataset.craft; renderCraft(); showTab("crafting", true); save(); }));
   $("gearDetail").querySelectorAll("[data-gtrade]").forEach((b) => { const g = guideRaw(s); if (g) wireExt(b, () => window.toolsGuideTradeUrl(s, st.stage, g.name, g.rar, g.base).then((url) => (url ? { url } : null)), "Search"); });
   $("gearDetail").querySelectorAll("[data-trade]").forEach((b) => openTrade(b.dataset.trade, b));
   $("gearDetail").querySelectorAll("[data-like]").forEach((b) => openTrade(b.dataset.like, b, up.stats));
@@ -1165,7 +1185,7 @@ $("pobImport").onclick = async () => {
       for (const k of ["league", "maxPrice", "build", "stage"]) if (d[k] != null) st[k] = d[k];
       if (st.build !== "ia" && !BUILDS[st.build]) st.build = "ia";
       $("build").value = st.build; $("league").value = st.league || ""; $("maxPrice").value = st.maxPrice || "";
-      save(); render(); renderEnd(); renderAtlas();
+      save(); renderEnd(); renderAtlas(); renderTrials(); render(); tellStage();
       const n = Object.keys(st.gear).length + Object.values(st.gearB).reduce((a, g) => a + Object.keys(g).length, 0);
       $("pobMsg").textContent = `Loaded ${n} saved items, your checklists and trade settings.`;
       $("pobCode").value = "";
@@ -1180,27 +1200,140 @@ $("pobImport").onclick = async () => {
   } catch (e) { $("pobMsg").textContent = e.message || "Could not read that code."; }
 };
 
+/* ---------- your plan: Now, corruption and trials ---------- */
+const PLAN_ = typeof MYPLAN !== "undefined" && MINE_ && Math.round(MINE_.dps) === MYPLAN.dps ? MYPLAN : null;
+const planOn = () => !!(PLAN_ && isIA() && st.useMine);
+const pKey = (i) => "p" + PLAN_.key + "-" + i;
+// the first two trials are done on a character past the campaign
+const trialDone = (i) => { const v = st.done["t" + (i + 1)]; return v === undefined ? i < 2 && !!PLAN_ : !!v; };
+const stepDone = (i) => !!st.done[pKey(i)] || (!!PLAN_.steps[i].trial && trialDone(2) && trialDone(3));
+function setStep(i, on) {
+  if (on) st.done[pKey(i)] = 1; else delete st.done[pKey(i)];
+  if (PLAN_.steps[i].trial) st.done.t3 = st.done.t4 = on ? 1 : 0;
+  save(); renderTrials(); render();
+}
+const openSteps = () => PLAN_.steps.map((s, i) => [s, i]).filter(([, i]) => !stepDone(i));
+const slotSteps = (slot) => (planOn() ? openSteps().filter(([s]) => s.slot === slot) : []);
+const CRAFT_OF = { "Weapon 1": "Rattling Sceptre", Amulet: "Amulet", Helmet: "Helmet", "Body Armour": "Body Armour" };
+function openSlot(s) {
+  st.sel = s; st.dollSrc = "mine"; save(); showTab("gear"); renderGear(curStage());
+  if (innerWidth < 860) jump($("gearDetail"));
+}
+function planCard(s) {
+  const steps = slotSteps(s), P = planOn(), c = (typeof MYPLAN !== "undefined" ? MYPLAN.corrupt : {})[s], rows = [];
+  if (P && steps.length && gearOf()[s]) rows.push(["Note", "You saved a newer item here. These steps were made for your old one."]);
+  if (P) rows.push(["Next", steps.length ? steps.map(([x, i]) => `<b>Step ${i + 1}: ${esc(x.t)}</b> <span class="gain">+${x.gain}% damage</span>${x.how.map((l) => `<small>${esc(l)}</small>`).join("")}`).join("<br>") : esc(PLAN_.keep[s] || "Nothing planned. Your item is fine for now.")]);
+  if (c) rows.push(["Corrupt", `<b>${esc(c[1])}</b><small>${esc(c[2])}</small>`]);
+  if (CRAFT_OF[s]) rows.push(["Craft", `<button class="sm" style="min-height:40px" data-craft="${esc(CRAFT_OF[s])}">Show me how to craft one</button>`]);
+  return rows.length ? `<div class="plan"><dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div>` : "";
+}
+let nowAll = false, nowOpen = null;
+function renderNow(stage) {
+  const big = (v) => (v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : v >= 1e4 ? Math.round(v / 1e3) + "k" : Math.round(v).toLocaleString("en"));
+  let h = `<div class="sumline"><div><span>Level</span><b>${stage.level || "Stage " + (st.stage + 1)}</b></div><div><span>Damage</span><b>${big(stage.dps)}</b></div><div><span>Life + ES</span><b>${big(stage.life + stage.es)}</b></div><div><span>${stage.unit === "Vaal Guard" ? "Guards" : esc(stage.units || "Army")}</span><b>${stage.unitCount}</b></div></div>`;
+  const icon = (s) => (s.slot ? `<img src="art/${ICON[s.slot]}.png" alt="">` : "");
+  const li = (attr, t, s, right = "", img = "", c = "") => `<button class="li${c}" ${attr}>${img}<span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ""}</span>${right}</button>`;
+  let left = "", right = "";
+  if (planOn()) {
+    const L = openSteps(), D = PLAN_.steps.map((s, i) => [s, i]).filter(([, i]) => stepDone(i));
+    const at = L.findIndex(([, i]) => i === nowOpen), k = at < 0 ? 0 : at, f = L[k], rest = L.filter((x, i) => i !== k);
+    left = `<h3>${k ? "The step you picked" : "Do this next"}</h3>` + (f ? `<div class="one"><span class="gain">+${f[0].gain}% damage</span><b>${esc(f[0].t)}</b>${esc(f[0].s)}
+      <ul>${f[0].how.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="row"><button class="pri" data-done="${f[1]}">Done</button>${f[0].trial ? `<button data-tab="trials">Where are the trials?</button>` : f[0].slot ? `<button data-slot="${f[0].slot}">Show the slot</button>` : ""}</div></div>` : `<div class="one"><b>All ${PLAN_.steps.length} steps are done</b>Send Claude a new Path of Building code to get the next ones.</div>`);
+    right = (rest.length ? `<h3>After that</h3>${rest.slice(0, nowAll ? 99 : 4).map(([s, i]) => li(`data-step="${i}"`, s.t, s.s, `<span class="gain">+${s.gain}%</span>`, icon(s))).join("")}` : "")
+      + (nowAll && D.length ? `<h3>Done</h3>${D.map(([s, i]) => li(`data-undo="${i}" title="Tap to undo"`, s.t, "Tap to undo", "", "", " done")).join("")}` : "")
+      + (rest.length > 4 || D.length ? `<div class="row"><button data-all>${nowAll ? "Show fewer" : `Show all ${PLAN_.steps.length} steps`}</button></div>` : "");
+  }
+  const at = ["abyss", "core"].map((k) => { const n = atNext(k), T = ATLAS[k]; return n ? li(`data-atlas="${k}"`, T.nodes[n].n, `Next point on the ${k === "abyss" ? "Abyss" : "core"} tree`) : ""; }).join("");
+  const tr = TRIALS.findIndex((x, i) => !trialDone(i));
+  const maps = `<h3>In your maps</h3>${at}${tr >= 0 ? li('data-tab="trials"', TRIALS[tr].t, "Next trial") : ""}`;
+  $("nowBody").innerHTML = h + `<div class="now"><div style="grid-area:a">${left}</div><div style="grid-area:c">${right}</div><div style="grid-area:b">${maps}</div></div>` + (planOn() ? `<p class="mute" style="font-size:14px;margin-top:18px">Damage and steps are from your ${esc(PLAN_.date)} code. Each gain comes on top of the steps before it.${Object.keys(st.gear).length ? " Items you saved later are not counted here." : ""}</p>` : "");
+}
+$("nowBody").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.done) { nowOpen = null; setStep(+d.done, true); }
+  else if (d.undo) setStep(+d.undo, false);
+  else if (d.step) { nowOpen = +d.step; renderNow(curStage()); $("nowBody").scrollIntoView({ block: "start" }); }
+  else if ("all" in d) { nowAll = !nowAll; renderNow(curStage()); }
+  else if (d.slot) openSlot(d.slot);
+  else if (d.atlas) openAtlas(d.atlas);
+  else if (d.tab) { showTab(d.tab, true); save(); }
+  if (!b.isConnected && st.tab === "play") { const f = $("nowBody").querySelector("button"); if (f) f.focus({ preventScroll: true }); } // the list was drawn again
+});
+document.addEventListener("keydown", (e) => { // the guide's search, also from in here
+  if (e.key === "/" && embedded && parent.guideSearch && !e.target.closest("input,textarea,select")) { e.preventDefault(); parent.guideSearch(); }
+});
+function openAtlas(k, node) { atS().tree = k; atSel = node || null; save(); showTab("atlas", true); renderAtlas(); }
+function renderCorrupt() {
+  const C0 = MYPLAN.corrupt, word = { buy: "Buy", spare: "Spares only", no: "No" };
+  const rows = Object.entries(C0).sort((a, b) => ["buy", "spare", "no"].indexOf(a[1][0]) - ["buy", "spare", "no"].indexOf(b[1][0]));
+  $("corBody").innerHTML = `<p>A Vaal Orb can ruin an item, and nothing undoes it. Buying a finished corrupted piece is safer than corrupting what you wear.</p>
+    <div class="cor">${rows.map(([s, c]) => `<button class="li" data-slot="${s}"><img src="art/${ICON[s]}.png" alt=""><span>${esc(sn(s))}: ${esc(c[1].toLowerCase())}<small>${esc(c[2])}</small></span><span class="pill ${c[0]}">${word[c[0]]}</span></button>`).join("")}</div>
+    <h3 class="h3">What a Vaal Orb does to gear</h3>
+    <p>Four results, about 25% each: nothing, an extra corrupted mod, a socket, or 1 to 3 mods rerolled. On uniques the reroll moves each number to between 78% and 122% of what it was.</p>
+    <h3 class="h3">What it does to gems</h3><p>+1 level is about 1 in 8, and -1 level is just as likely. The same goes for one support socket more or less. Only corrupt spare gems.</p>
+    <p class="mute" style="font-size:14px">The game's makers don't publish these odds. They come from community guides. The gains are from Path of Building on your ${esc(MYPLAN.date)} character.</p>`;
+  $("corBody").querySelectorAll("[data-slot]").forEach((b) => (b.onclick = () => openSlot(b.dataset.slot)));
+}
+function renderTrials() {
+  $("trProg").textContent = `${TRIALS.filter((x, i) => trialDone(i)).length * 2} of 8 points`;
+  $("trBody").innerHTML = `<div class="two"><div class="chkl">${TRIALS.map((x, i) => `<label class="${trialDone(i) ? "done" : ""}"><input type="checkbox" data-t="${i}" ${trialDone(i) ? "checked" : ""}><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small>${(x.ways || []).map((w) => `<small>• ${esc(w)}</small>`).join("")}</span></label>`).join("")}</div>
+    <div>${PLAN_ ? `<div class="one" style="margin-bottom:16px"><span class="gain">+${PLAN_.steps[0].gain}% damage</span><b>Why it matters to you</b><ul>${PLAN_.steps[0].how.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}<h3>Good to know</h3><ul style="padding-left:18px;margin:0">${TRIAL_TIPS.map((l) => `<li style="margin:6px 0">${esc(l)}</li>`).join("")}</ul></div></div>
+    <p class="mute" style="font-size:14px">Sources: ${TRIAL_SRC.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(", ")}.</p>`;
+  $("trBody").querySelectorAll("[data-t]").forEach((c) => (c.onchange = () => {
+    st.done["t" + (+c.dataset.t + 1)] = c.checked ? 1 : 0;
+    if (PLAN_ && !c.checked && +c.dataset.t > 1) delete st.done[pKey(0)];
+    save(); renderTrials(); renderNow(curStage()); renderGear(curStage());
+    $("trBody").querySelector(`[data-t="${c.dataset.t}"]`).focus({ preventScroll: true });
+  }));
+}
+/* what the guide's search can find in here, and how to open it */
+window.toolsSearch = () => [
+  ...SLOTS.map((s) => ({ t: sn(s), s: "Upgrade, corruption and trade search", k: "gear upgrade corrupt vaal buy better trade " + s, act: ["slot", s] })),
+  ...(PLAN_ ? PLAN_.steps.map((x, i) => ({ t: x.t, s: `Step ${i + 1} of your plan${stepDone(i) ? ", done" : ""}`, k: x.s + " " + x.how.join(" "), act: ["step", i] })) : []),
+  ...TRIALS.map((x) => ({ t: x.t, s: "Trials", k: "ascendancy sekhemas chaos ultimatum barya " + x.s + " " + (x.ways || []).join(" "), act: ["tab", "trials"] })),
+  ...ENDGAME.steps.map((x) => ({ t: x.t, s: "Endgame step", k: x.s, act: ["tab", "endgame"] })),
+  ...ENDGAME.pinnacles.map((x) => ({ t: x[0], s: "Pinnacle boss: " + x[1], k: x[2] + " boss key", act: ["tab", "endgame"] })),
+  ...["abyss", "core"].flatMap((k) => ATLAS[k].phases.flatMap((p) => p[2]).filter((h) => ATLAS[k].nodes[h].k !== "small").map((h) => ({ t: ATLAS[k].nodes[h].n, s: `Atlas, ${k === "abyss" ? "Abyss" : "core"} tree`, k: ATLAS[k].nodes[h].s.join(" "), act: ["atlas", k, h] }))),
+  ...MAPMODS.map((x) => ({ t: x[1], s: "Waystone mod: " + { skip: "skip", care: "careful", ok: "fine" }[x[0]], k: "map", act: ["tab", "maps"] })),
+  ...Object.keys(CRAFT).map((c) => ({ t: "Craft: " + c, s: "Crafting", k: "craft make orb omen", act: ["craft", c] })),
+  { t: "Import my character", s: "My gear, at the bottom", k: "path of building pob code import new gear", act: ["import"] },
+  { t: "Sync phone and PC", s: "My gear, at the bottom", k: "sync code move device", act: ["import"] },
+  { t: "Trade league and max price", s: "My gear, at the bottom", k: "settings", act: ["import"] },
+];
+window.toolsDo = ([a, b, c]) => {
+  if (a === "slot") openSlot(b);
+  else if (a === "step") { if (!isIA()) setBuild("ia"); if (stepDone(b)) { nowAll = true; setTimeout(() => { const u = document.querySelector(`[data-undo="${b}"]`); if (u) u.scrollIntoView({ block: "center" }); }, 130); } nowOpen = b; renderNow(curStage()); showTab("play"); }
+  else if (a === "atlas") openAtlas(b, c);
+  else if (a === "craft") { st.craft = b; renderCraft(); showTab("crafting"); }
+  else if (a === "import") { showTab("gear"); $("gearSetup").open = true; jump($("gearSetup")); }
+  else showTab(b);
+  save();
+};
+
 /* ---------- endgame ---------- */
+let endAll = false;
 function renderEnd() {
   const E = ENDGAME;
-  const steps = E.steps.map((x, j) => `<label class="${st.done["e" + j] ? "done" : ""}"><input type="checkbox" data-e="${j}" ${st.done["e" + j] ? "checked" : ""}><span><b>${j + 1}. ${esc(x.t)}</b><small>${esc(x.s)}</small>${x.warn ? `<small style="color:var(--mixed)">${esc(x.warn)}</small>` : ""}</span></label>`).join("");
+  const endNext = E.steps.findIndex((x, j) => !st.done["e" + j]);
+  const show = (j) => endAll || (j >= endNext && j < endNext + 4 && endNext >= 0);
+  const steps = E.steps.map((x, j) => !show(j) ? "" : `<label class="${st.done["e" + j] ? "done" : ""}"><input type="checkbox" data-e="${j}" ${st.done["e" + j] ? "checked" : ""}><span><b>${j + 1}. ${esc(x.t)}</b><small>${esc(x.s)}</small>${x.warn ? `<small style="color:var(--mixed)">${esc(x.warn)}</small>` : ""}</span></label>`).join("");
   const done = E.steps.filter((x, j) => st.done["e" + j]).length;
   $("endProg").textContent = `${done} of ${E.steps.length} done`;
   const table = (head, rows) => `<div style="overflow-x:auto"><table class="tiers"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   $("endBody").innerHTML = `
     <div class="two">
-      <div><h3>Steps</h3><div class="chkl">${steps}</div></div>
+      <div><h3>${endAll ? "Steps" : "Next steps"}</h3><div class="chkl">${steps}</div><button data-endall style="margin-bottom:18px">${endAll ? "Show only what is next" : `Show all ${E.steps.length} steps`}</button></div>
       <div>
         <h3>For this build</h3><ul class="steps">${E.build.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <h3 style="margin-top:18px">Waystone tiers</h3>${table(["Tier", "Area level", "Craft with"], E.tiers)}
-        <h3 style="margin-top:18px">Keeping Waystones</h3><ul class="steps">${E.sustain.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <h3 style="margin-top:18px">Atlas tree</h3><p>The exact order, point by point, is on its own page.</p><button data-goatlas>Open the Abyss atlas tree</button>
+        <details class="more"><summary>Waystone tiers</summary>${table(["Tier", "Area level", "Craft with"], E.tiers)}</details>
+        <details class="more"><summary>How to keep getting Waystones</summary><ul class="steps">${E.sustain.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
+        <details class="more"><summary>Pinnacle bosses and their keys</summary>${table(["Boss", "Where", "Key"], E.pinnacles)}</details>
+        <details class="more"><summary>Maps that fail for good if you die</summary><p>${E.failmaps.map(esc).join(", ")}. Go in with capped resistances and a plain Waystone.</p></details>
       </div>
     </div>
-    <h3 style="margin-top:22px">Pinnacle bosses</h3>${table(["Boss", "Where", "Key"], E.pinnacles)}
-    <h3 style="margin-top:22px">Maps that fail for good if you die</h3><p>${E.failmaps.map(esc).join(", ")}. Go in with capped resistances and a plain Waystone.</p>
     <p class="mute" style="font-size:14px">Sources: ${E.sources.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}.</p>`;
-  $("endBody").querySelector("[data-goatlas]").onclick = () => { showTab("atlas", true); save(); };
+  $("endBody").querySelector("[data-endall]").onclick = () => { endAll = !endAll; renderEnd(); };
   $("endBody").querySelectorAll("input[data-e]").forEach((c) => (c.onchange = () => { const k = "e" + c.dataset.e; if (c.checked) st.done[k] = 1; else delete st.done[k]; save(); renderEnd(); }));
 }
 
@@ -1226,6 +1359,7 @@ function atNext(k) {
   const T = ATLAS[k], on = atS().on, has = (h) => h === T.root || on[h];
   return T.phases.flatMap((p) => p[2]).find((h) => !on[h] && atGate(T.nodes[h].g) && atAdj[k][h].some(has));
 }
+const atOpen = {}; // parts of the order opened or closed by hand
 let atSel = null, atZoom = false, atDrawn = null;
 function renderAtlas() {
   const S = atS(), k = S.tree, T = ATLAS[k], order = T.phases.flatMap((p) => p[2]), num = {}, next = atNext(k);
@@ -1256,7 +1390,7 @@ function renderAtlas() {
   const gates = [...new Set(order.map((h) => T.nodes[h].g).filter((g) => g && g !== 4))].sort((a, b) => a - b);
   const gateBox = `<div class="card"><h3>What have you done?</h3><p class="mute" style="font-size:14px;margin:0">Some nodes stay locked until then. Tick these and the next point follows.</p>${gates.map((g) => `<label class="chk"><input type="checkbox" data-g="${g}" ${S.g[g] ? "checked" : ""}>${esc(ATLAS.gates[g])}</label>`).join("")}</div>`;
   const line = (h) => { const n = T.nodes[h]; return `<div class="atr${S.on[h] ? " on" : ""}${h === next ? " next" : ""}"><label><input type="checkbox" data-c="${h}" ${S.on[h] ? "checked" : ""} aria-label="Taken: ${esc(n.n)}"></label><span>${num[h]}</span><button data-n="${h}"><b>${esc(n.n)}</b>${n.o ? ` <em>${esc(n.o[n.p])}</em>` : ""}${n.w ? `<small>${esc(n.w)}</small>` : `<small>${esc(n.s[0])}</small>`}</button></div>`; };
-  const list = T.phases.map(([t, when, ids]) => { const left = ids.filter((h) => !S.on[h]).length; const late = t === "Fill the rest"; return `<details class="more" data-ph="${esc(t)}" ${(S.open || {})[k + t] ?? !late ? "open" : ""}><summary>${esc(t)}<span class="mute" style="font-weight:500;margin-left:10px">${left ? `${ids.length} points` : "done"}</span></summary><p class="mute" style="margin:0">${esc(when)}</p><div class="atl">${ids.map(line).join("")}</div></details>`; }).join("");
+  const list = T.phases.map(([t, when, ids]) => { const left = ids.filter((h) => !S.on[h]).length; return `<details class="more" data-ph="${esc(t)}" ${atOpen[k + t] ?? ids.includes(next) ? "open" : ""}><summary>${esc(t)}<span class="mute" style="font-weight:500;margin-left:10px">${left ? `${ids.length} points` : "done"}</span></summary><p class="mute" style="margin:0">${esc(when)}</p><div class="atl">${ids.map(line).join("")}</div></details>`; }).join("");
   $("atBody").innerHTML = `<div class="at"><div class="atv"><div class="atbar"><span>Tap a node to read it. Orange is your next point.</span><button class="atz" data-z>${atZoom ? "Zoom out" : "Zoom in"}</button></div><div class="atsc"><div class="atm ${k}" style="width:${atZoom ? 220 : 100}%;max-width:${atZoom ? "none" : k === "core" ? "560px" : Math.round(740 * w / h0) + "px"};aspect-ratio:${w}/${h0}"><svg viewBox="${x0} ${y0} ${w} ${h0}" aria-hidden="true">${lines}</svg>${dots}</div></div></div>
     <div class="atside">${card}${gateBox}<div class="card"><h3>Where the points come from</h3><p style="margin:0">${esc(AT_HELP[k].points)}</p></div></div></div>
     <h3>The order</h3>${list}
@@ -1270,7 +1404,7 @@ $("atSeg").addEventListener("click", (e) => { const b = e.target.closest("[data-
 $("atBody").addEventListener("click", (e) => {
   const S = atS(), n = e.target.closest("[data-n]"), t = e.target.closest("[data-take]");
   if (n) { atSel = +n.dataset.n; renderAtlas(); if (n.closest(".atr")) document.querySelector(".atv").scrollIntoView({ block: "nearest" }); }
-  else if (t) { const h = t.dataset.take; if (S.on[h]) delete S.on[h]; else { S.on[h] = 1; atSel = null; } save(); renderAtlas(); }
+  else if (t) { const h = t.dataset.take; if (S.on[h]) delete S.on[h]; else { S.on[h] = 1; atSel = null; } save(); renderAtlas(); renderNow(curStage()); }
   else if (e.target.closest("[data-z]")) { atZoom = !atZoom; renderAtlas(); atCentre(); }
 });
 $("atBody").addEventListener("change", (e) => {
@@ -1278,9 +1412,9 @@ $("atBody").addEventListener("change", (e) => {
   if (c.g) { if (e.target.checked) S.g[c.g] = 1; else delete S.g[c.g]; }
   else if (c.c) { if (e.target.checked) S.on[c.c] = 1; else delete S.on[c.c]; }
   else return;
-  atSel = null; save(); renderAtlas();
+  atSel = null; save(); renderAtlas(); renderNow(curStage());
 });
-$("atBody").addEventListener("toggle", (e) => { const p = e.target.dataset && e.target.dataset.ph; if (!p) return; const S = atS(); (S.open = S.open || {})[S.tree + p] = e.target.open; save(); }, true);
+$("atBody").addEventListener("click", (e) => { const s = e.target.closest("summary"), p = s && s.parentNode.dataset.ph; if (p) atOpen[atS().tree + p] = !s.parentNode.open; });
 
 /* ---------- levelling checklist ---------- */
 $("lvlStages").innerHTML = STAGES.map((s, i) => `<button data-i="${i}">${String(i + 1).padStart(2, "0")}</button>`).join("");
@@ -1346,7 +1480,7 @@ function renderCraft() {
   const M = METHOD[st.craft] || { steps: [] };
   const rows = CRAFT[st.craft].map((g) => {
     const top = g.tiers.slice(-3).reverse();
-    return top.map((t, j) => `<tr>${j ? "<td></td>" : `<td rowspan="1"><b>${esc(g.label)}</b><br><span class="mute" style="font-size:13px">${g.type}</span></td>`}<td>${esc(t.name)}</td><td>ilvl ${t.ilvl}</td><td>${esc(t.text.replace(/\//g, ", "))}</td></tr>`).join("");
+    return top.map((t, j) => `<tr>${j ? "<td></td>" : `<td rowspan="1"><b>${esc(g.label)}</b><br><span class="mute" style="font-size:14px">${g.type}</span></td>`}<td>${esc(t.name)}</td><td>ilvl ${t.ilvl}</td><td>${esc(t.text.replace(/\//g, ", "))}</td></tr>`).join("");
   }).join("");
   $("craftBody").innerHTML = `<div class="two"><div>
       <h3>Base</h3><p>${esc(M.base || "")}</p><h3>Aim for</h3><p>${esc(M.want || "")}</p>
@@ -1418,58 +1552,18 @@ function checkWaystone(text) {
   else { verdict = "Run it"; t = "great"; }
   return { found, bonus, loss, verdict, t, lines };
 }
+const isWaystone = (t) => /Item Class:\s*Waystones?/i.test(t) || (/Waystone/i.test(t) && !/Item Class:/i.test(t));
 function renderWaystone() {
-  const text = st.ws || "", out = $("wsOut");
-  if (!text.trim()) { out.innerHTML = ""; return; }
-  if (!/Waystone/i.test(text)) { out.innerHTML = `<p class="mute" style="margin:8px 0 0">That doesn't look like a waystone. Copy one with Ctrl+C in game.</p>`; return; }
+  const text = st.text || "", out = $("wsOut");
+  if (!isWaystone(text)) { out.innerHTML = ""; return; }
   const r = checkWaystone(text);
   out.innerHTML = `<div class="verdict ${r.t}" style="margin-top:10px"><b>${esc(r.verdict)}</b>${r.loss < -0.5 ? `<span> · about ${fmt(r.loss, 0)}% effective damage</span>` : ""}</div>
     ${r.found.length ? `<div class="maps" style="margin-top:8px">${r.found.map((x) => `<div class="mm ${x.tone}"><span class="t">${x.tone === "skip" ? "Bad" : "Careful"}</span><span><b>${esc(x.l)}</b></span><span>${esc(x.name)}${x.pct ? ` · ${fmt(x.pct, 0)}% damage` : ""}</span></div>`).join("")}</div>` : `<p style="margin:8px 0 0">No mods that hurt this build.</p>`}
-    ${r.bonus.length ? `<p class="mute" style="font-size:13px;margin:8px 0 0">${r.bonus.map(esc).join(" · ")}</p>` : ""}`;
+    ${r.bonus.length ? `<p class="mute" style="font-size:14px;margin:8px 0 0">${r.bonus.map(esc).join(" · ")}</p>` : ""}`;
 }
-$("playPaste").addEventListener("input", () => quickCheck($("playPaste").value));
-window.toolsQuick = (t) => { $("playPaste").value = t; quickCheck(t); };
-// Keep / Sell / Trash for anything pasted in the Play tab; waystones get the waystone verdict
+// always worth keeping, whatever the build
 const KEEP_CLS = /Currency|Socketable|Omen|Fragment|Tablet|Relic|Essence|Catalyst|Splinter|Expedition|Ritual|Breach|Delirium|Map Fragment|Uncut|Skill Gem|Support Gem/i;
-function quickCheck(text) {
-  const out = $("playOut");
-  if (!text || !text.trim()) { out.innerHTML = ""; return; }
-  const box = (tone, head, sub, btns = "") => `<div class="verdict ${tone}" style="margin-top:10px;padding:12px 14px"><div><b style="font-size:20px">${esc(head)}</b>${sub ? `<div class="vs">${sub}</div>` : ""}</div></div>${btns ? `<div class="row" style="margin-top:8px">${btns}</div>` : ""}`;
-  if (/Item Class:\s*Waystones?/i.test(text)) {
-    const w = checkWaystone(text);
-    out.innerHTML = box(w.t, w.verdict.split(":")[0].replace(/ with care.*/, " with care"), `${w.loss < -0.5 ? `About ${fmt(w.loss, 0)}% effective damage. ` : ""}${w.found.filter((x) => x.tone === "skip").map((x) => esc(x.name)).join(", ") || "No bad mods."}`);
-    return;
-  }
-  const it = C.parseItem(text);
-  if (!it.cls && !it.mods.length) { out.innerHTML = `<p class="mute" style="margin:8px 0 0">That doesn't look like item text. Hover it in game and press Ctrl+C.</p>`; return; }
-  const name = esc(it.name || it.base || it.cls);
-  const rare = /RARE|UNIQUE/.test(it.rarity);
-  const sellBtn = `<button data-qsell="1">Price search ↗</button>`;
-  const wire = () => out.querySelectorAll("[data-qsell]").forEach((b) => openSell(it, b));
-  if (KEEP_CLS.test(it.cls)) { out.innerHTML = box("great", "Keep", `${name}: currency, gems and crafting items always go in the stash.`); return; }
-  if (it.unidentified) { out.innerHTML = box("same", "Identify it first", `${name}: the mods decide if it is worth anything.`); return; }
-  if (/UNIQUE/.test(it.rarity) && C.BUILD_UNIQUES[it.name] && isIA()) { out.innerHTML = box("great", "Keep: build item", esc(C.BUILD_UNIQUES[it.name]), sellBtn); wire(); return; }
-  const stage = curStage();
-  it.slot = slotFor(it);
-  if (it.slot && isIA()) {
-    let best = null;
-    for (const c of currentFor(it.slot, stage)) {
-      const r = C.compare(C.statsOfParsed(it), c.stats, stage, spareFor(stage));
-      if (!best || r.dpsPct + r.ehpPct * 0.3 > best.r.dpsPct + best.r.ehpPct * 0.3) best = { c, r };
-    }
-    if (best && (best.r.tone === "great" || best.r.tone === "good" || best.r.tone === "mixed")) {
-      const r = best.r;
-      out.innerHTML = box(r.tone, r.tone === "mixed" ? "Keep: upgrade, fix resistances" : "Keep: upgrade", `${fmt(r.dpsPct, 1)}% damage, ${fmt(r.ehpPct, 1)}% effective HP vs ${esc(best.c.label)}. ${playOnly ? "Open Gear & trade \u203a Check an item" : "Use Check an item"} to save it as what you wear.`);
-      return;
-    }
-  }
-  if (rare) { out.innerHTML = box("mixed", "Sell? Check the price", `${name} is not an upgrade for you. Rares and uniques can be worth something: look it up before you sell or salvage it.`, sellBtn); wire(); return; }
-  out.innerHTML = box("bad", "Trash", `${name} (${esc((it.rarity || "normal").toLowerCase())}) is not an upgrade. Salvage it or sell it to a vendor.`);
-}
-$("wsPaste").value = st.ws || "";
-$("wsPaste").addEventListener("input", () => { st.ws = $("wsPaste").value; save(); renderWaystone(); });
-renderWaystone();
-
+$("wsGo").onclick = () => { showTab("checker", true); save(); };
 $("mapList").innerHTML = MAPMODS.map(([t, m, w]) => `<div class="mm ${t}"><span class="t">${{ skip: "Skip", care: "Careful", ok: "Fine" }[t]}</span><span><b>${esc(m)}</b></span><span>${esc(w)}</span></div>`).join("");
 
 /* filter legend: the label styles used in the .filter files */
@@ -1484,7 +1578,10 @@ $("labels").innerHTML = LAB.map(([t, s, d]) => `<div class="lab"><span style="${
 renderCraft();
 renderEnd();
 renderAtlas();
+renderCorrupt();
+renderTrials();
 render();
+fromOverlay();
 }
 </script>
 </body>

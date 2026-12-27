@@ -8,7 +8,7 @@ Open the pages on claude.ai:
 - Infernal Army guide: https://claude.ai/artifact/1XkQY5WKMeHxWA3udFfNTP (source: `infernal-army/out/`)
 - Build library: https://claude.ai/artifact/VQ6gi2zuMWxPT2i8keucyP (source: `library/out/`)
 - Side quests and quest items: https://claude.ai/artifact/PWfDRxkWN76KkhUSoHYp14 (source: `quests/`)
-- Item checker, my gear and loot filter: inside the Infernal Army guide (section "Item checker & my gear", files in `infernal-army/out/tools/`, copied from `infernal-army/loot/` by assemble.py because build.js has `tools:"tools/"`). The old separate artifact LWWBqr2JwwjxZpPA8CosmL is retired.
+- Item checker, my gear and loot filter: inside the Infernal Army guide (menu items Now, Gear, Check and Maps, files in `infernal-army/out/tools/`, copied from `infernal-army/loot/` by assemble.py because build.js has `tools:"tools/"`). The old separate artifact LWWBqr2JwwjxZpPA8CosmL is retired.
 - Budget endgame candidates: https://claude.ai/artifact/UXwFF1TiiZJQVCTUPSYGe3 (source: `requests/2026-12-15-budget-endgame/out/`)
 
 Path of Building codes are in each build's `pob/` folder (`.pob.txt` to paste into PoB's Import, `.xml` for the raw build).
@@ -29,3 +29,4 @@ Game art (passive tree, items, gems, ascendancy portraits) is from Path of Exile
 - requests/<date>-<slug>/: candidate comparisons
 - build-maker-design.md, build-maker-plan.md
 - tools/game_art.py: real PoE2 art (PoB 0.26 tree sheets, item/gem icons from github.com/FURYER/poe2-icons, ascendancy portraits). Run `python3 -I game_art.py guide <data_dir>` or `cards <data_dir> cands.js CANDS` before assemble.py; it writes <data_dir>/art/ + art.js.
+- Guide layout: five menu items (Now, Gear, Check, Maps, Guide). Every page is one line in `PAGES` in `_template/guide/index.html`; the menu, the pills, the Guide list and the search all read that table. The upgrade plan and corruption advice for the current character are in `infernal-army/loot/plan.js` (redo with `planner/src/build_mine.py` after a new Path of Building code). Tests: `node infernal-army/loot/src/test_plan.js`, `node tools/test_pages.js`.
