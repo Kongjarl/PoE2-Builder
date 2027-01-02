@@ -7,12 +7,14 @@ Writes to ../filters:
   Infernal-Army-Maps.filter      NeverSink 2-SEMI-STRICT below our rules
   Infernal-Army-Strict.filter    build_strict_rules() (only upgrades over the gear in ../mine.js) on top of
                                  NeverSink 4-VERY-STRICT, with the gear sections taken from 5-UBER-STRICT
-Test with: python3 -I test_filter.py
+The Strict filter reads ../prices.js (poe.ninja, made by fetch_prices.py) to decide which support gems, runes, spirit gems
+and uniques are worth a label, so run fetch_prices.py first when prices have moved.
+Test with: python3 -I test_filter.py   (--prices lists everything valuable the Strict filter hides)
 
 Every base type and keyword we use is checked against NeverSink's own filter, so the game
 cannot reject the file for an unknown name.
 """
-import os, re, subprocess, sys, datetime
+import json, os, re, subprocess, sys, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "filters")
@@ -59,6 +61,12 @@ STY = {
              "SetBackgroundColor 55 18 6 230", "PlayEffect Orange Temp", "MinimapIcon 2 Orange Circle"],
     "hide": ["SetFontSize 18", "SetBackgroundColor 20 20 0 0", "DisableDropSound True"],
     "base": ["SetFontSize 36", "SetBorderColor 255 112 40 200"],
+    # Gold: not for this build, sells for good money.
+    "sell": ["SetFontSize 44", "SetTextColor 30 20 0 255", "SetBorderColor 255 255 255 255",
+             "SetBackgroundColor 255 205 60 255", "PlayAlertSound 2 300", "PlayEffect Yellow",
+             "MinimapIcon 0 Yellow Star"],
+    "sellsmall": ["SetFontSize 38", "SetTextColor 255 215 90 255", "SetBorderColor 255 205 60 255",
+                  "SetBackgroundColor 50 38 0 230", "PlayEffect Yellow Temp", "MinimapIcon 2 Yellow Circle"],
 }
 
 
@@ -132,10 +140,94 @@ STRICT_BODY = ["Vile Robe", "Arcane Raiment", "Flowing Raiment", "Enlightened Ro
 STRICT_GLOVES = ["Opulent Gloves", "Vaal Gloves", "Sirenscale Gloves"]
 
 
-def build_strict_rules():
-    r = ["#" + "=" * 110 + "\n# INFERNAL ARMY STRICT RULES (made for Mads's level 75 character, 27 December 2026)\n"
-         "# Orange = can beat what you wear. Star = build unique, diamond = damage upgrade, circle = defence upgrade.\n"
-         "# Everything not matched here falls through to NeverSink's filter below.\n" + "#" + "=" * 110 + "\n"]
+# ---------------------------------------------------------------- money: what sells, whoever it is for
+SUPPORT_MIN, RUNE_MIN, SPIRIT_MIN = 100, 5, 50   # exalted
+LOUD_MIN = UNIQUE_MIN = 1                        # divines
+# White bases an Orb of Chance can turn into a unique worth about 1 divine or more. Checked on poe2db 2 January 2027: none of
+# these uniques has a "Dropped by" boss there (boss uniques can't be chanced). Heavy and Utility Belts are in NeverSink's filter.
+CHANCE = ["Leather Vest",        # The Wanderer
+          "Tribal Mask",         # The Vertex
+          "Cursed Blade",        # Makoto
+          "Vampiric Longsword",  # Agnar
+          "Shrine Sceptre",      # Guiding Palm
+          "Prismatic Ring",      # The Taming
+          "Stellar Amulet"]      # Astramentis
+# Support gems in NeverSink's "special" gem list (the rest of it is skill gems). 1 to 14 exalted on poeoverlay.com, 2 January 2027.
+RUNEFORGED_SUPPORTS = ["Concussive Runes", "Healing Runes", "Runeforged Blades", "Runic Extraction", "Runic Infusion", "Scouring Flame"]
+MARTIAL = ["Bows", "Crossbows", "Spears", "Quarterstaves", "Talismans", "Two Hand Maces", "Two Hand Swords",
+           "One Hand Maces", "One Hand Swords", "Daggers"]
+MOD_PHYS = ["Merciless", "Tyrannical", "Cruel"]                                      # 135-179% increased physical damage
+MOD_AMMY = ["of the Sorcerer", "of the Sharpshooter", "of Battle", "Countess'"]      # +3 skill levels, 47-50 Spirit
+
+
+def prices():
+    return json.loads(re.search(r"PRICES=(\{.*\})", open(os.path.join(HERE, "..", "prices.js"), encoding="utf-8").read(), re.S).group(1))
+
+
+def ns_list(text, tag, key="BaseType"):
+    """The names in one NeverSink block, found by its $type/$tier tag."""
+    m = re.search(r"^#?(?:Show|Hide) [^\n]*%s [^\n]*\n((?:#?\t[^\n]*\n)+)" % re.escape(tag), text, re.M)
+    assert m, "NeverSink changed " + tag
+    return re.findall(r'"([^"]+)"', re.search(r"%s ==? ([^\n]*)" % key, m.group(1)).group(1))
+
+
+def money_rules(a, ns_text):
+    """Show rules for what sells, and the hide rule for all other support gems."""
+    P, ex = prices(), prices()["div"]["ex"]
+    items = {n: v * ex for n, v in P["items"].items() if '"%s"' % n in ns_text}
+    lineage = sorted({n for t in "sabc" for n in ns_list(ns_text, "$type->gems->lineage $tier->" + t)})
+    gem = 'Class == "Skill Gems" "Support Gems"'
+    # A lineage gem without a price is one almost nobody sells: show it.
+    a("Lineage support worth 1 divine or more (or too rare to have a price)",
+      [gem, "BaseType == " + q([n for n in lineage if items.get(n, 1e9) >= LOUD_MIN * ex])], "sell")
+    a("Lineage support worth %d exalted or more" % SUPPORT_MIN,
+      [gem, "BaseType == " + q([n for n in lineage if SUPPORT_MIN <= items.get(n, 1e9) < LOUD_MIN * ex])], "sellsmall")
+    a("cheaper Lineage supports and runeforged supports", [gem, "BaseType == " + q(
+      [n for n in lineage if items.get(n, 1e9) < SUPPORT_MIN] + RUNEFORGED_SUPPORTS)], "hide", show=False)
+    a("all other support gems", ['Class == "Support Gems"'], "hide", show=False)
+    a("uncut support gems", ['BaseType == "Uncut Support Gem"'], "hide", show=False)
+    for lvl in range(1, 20):
+        if P["items"].get("Uncut Spirit Gem (Level %d)" % lvl, 0) * ex >= SPIRIT_MIN:
+            a("uncut spirit gem of a level that sells", ['BaseType == "Uncut Spirit Gem"', "GemLevel %d" % lvl], "sellsmall")
+    runes = {n: items.get(n, 0) for n in ns_list(ns_text, "$type->sockets->general $tier->supplylow")}
+    for what, style, lo, hi in (("rune worth half a divine or more", "sell", ex / 2, 1e9),
+                                ("rune worth %d exalted or more" % RUNE_MIN, "sellsmall", RUNE_MIN, ex / 2)):
+        names = [n for n in runes if lo <= runes[n] < hi]
+        if names:
+            a(what, ["BaseType == " + q(names)], style)
+    low = [n for n in ns_list(ns_text, "$type->currency->essence $tier->b") + ns_list(ns_text, "$type->currency->essence $tier->c")
+           + ns_list(ns_text, "$type->currency->essence $tier->d") if items.get(n, 0) >= LOUD_MIN * ex * .9]
+    if low:
+        a("essence worth about a divine", ["BaseType == " + q(low)], "sell")
+    # Uniques: NeverSink rates a base by its usual unique, so a rare jackpot on a cheap base gets a small label.
+    sys.path.insert(0, HERE)
+    import test_filter as sim
+    ns, bases = sim.parse(ns_text), []
+    for rows in P["uniques"].values():
+        for base, price, _, corrupted in rows:
+            if price >= UNIQUE_MIN and not corrupted and '"%s"' % base in ns_text and base not in UNIQUE_JEWELS:
+                tier = sim.drop(ns, BaseType=base, Rarity="Unique")[1]
+                if not re.search(r"uniques\S* \$tier->(t1|t2|multispecialhigh)\b", tier):
+                    bases.append(base)
+    a("unique base that can be worth 1 divine or more, identify it", ["Rarity Unique", "BaseType == " + q(sorted(set(bases)))], "sell")
+
+
+def craft_rules(a, ns_text):
+    t1, t2 = (ns_list(ns_text, "$type->endgame->normalcraft->any $tier->" + t) for t in ("t1ideallevel", "t2ideallevel"))
+    clean = ["Mirrored False", "Corrupted False"]
+    a("white base to chance for a valuable unique", clean + ["Rarity Normal", "BaseType == " + q(CHANCE)], "sellsmall")
+    a("weapon with 135%+ physical damage on a good base", clean + ["Identified True", "Rarity Magic Rare", "Class == " + q(MARTIAL),
+      "BaseType == " + q(t1 + t2), "HasExplicitMod >=1 " + q(MOD_PHYS)], "sellsmall")
+    a("amulet with +3 skill levels or 47+ Spirit", clean + ["Identified True", "Rarity Magic Rare", "Class == \"Amulets\"",
+      "HasExplicitMod >=1 " + q(MOD_AMMY)], "sellsmall")
+    a("crafting base: top wand, ilvl 81+ for the best spell mods", clean + ["ItemLevel >= 81", "Rarity Normal Magic", "Class == \"Wands\"",
+      "BaseType == " + q(ns_list(ns_text, "$type->endgame->normalcraft->extra $tier->wands"))], "base")
+
+
+def build_strict_rules(ns_text):
+    r = ["#" + "=" * 110 + "\n# INFERNAL ARMY STRICT RULES (made for Mads's level 75 character, 27 December 2026; prices %s)\n"
+         "# Gold = sells well. Orange = can beat what you wear. Star = build unique, diamond = damage upgrade, circle = defence upgrade.\n"
+         "# Everything not matched here falls through to NeverSink's filter below.\n" % prices()["at"][:10] + "#" + "=" * 110 + "\n"]
     a = lambda *x, **k: r.append(block(*x, **k))
     idd = ["Identified True", "Rarity Magic Rare"]
     a("Prism of Belief (Diamond) / Voices (Sapphire)", ["Rarity Unique", "Class == \"Jewels\"", "BaseType == " + q(UNIQUE_JEWELS)], "core")
@@ -155,8 +247,8 @@ def build_strict_rules():
     a("rare Sapphire jewel", ["Rarity Rare", "Class == \"Jewels\"", "BaseType == \"Sapphire\""], "good")
     a("crafting base: Rattling Sceptre ilvl 78+", ["Rarity Normal Magic", "Class == \"Sceptres\"", "BaseType == " + q(SCEPTRE_WARRIORS),
                                                  "ItemLevel >= 78", "Corrupted False"], "base")
-    a("magic jewels without the mods above", ["Rarity Normal Magic", "Class == \"Jewels\"", "BaseType == \"Emerald\" \"Ruby\" \"Sapphire\"",
-                                             "Corrupted False", "AreaLevel >= 65"], "hide", show=False)
+    money_rules(a, ns_text)
+    craft_rules(a, ns_text)
     a("waystones far below the map you are in", ["Class == \"Waystones\"", "WaystoneTier <= 5", "Rarity Normal Magic Rare", "Corrupted False",
                                                 "AreaLevel >= 75"], "hide", show=False)
     return "\n".join(r) + "\n"
@@ -208,11 +300,11 @@ def main():
     ver = subprocess.run(["git", "-C", src, "log", "-1", "--format=%cd %h", "--date=short"], capture_output=True, text=True).stdout.strip()
     load = lambda level: open(os.path.join(src, "NeverSink's filter 2 - %s.filter" % level), encoding="utf-8-sig").read()
     os.makedirs(OUT, exist_ok=True)
+    strict = strict_base(load("4-VERY-STRICT"), load("5-UBER-STRICT"))
     for out, level, rules, ns_text in (
             ("Infernal-Army-Campaign.filter", "1-REGULAR", build_rules(), load("1-REGULAR")),
             ("Infernal-Army-Maps.filter", "2-SEMI-STRICT", build_rules(), load("2-SEMI-STRICT")),
-            ("Infernal-Army-Strict.filter", "4-VERY-STRICT (gear: 5-UBER-STRICT)", build_strict_rules(),
-             strict_base(load("4-VERY-STRICT"), load("5-UBER-STRICT")))):
+            ("Infernal-Army-Strict.filter", "4-VERY-STRICT (gear: 5-UBER-STRICT)", build_strict_rules(strict), strict)):
         validate(rules, ns_text)
         nver = re.search(r"# VERSION:\s*(\S+)", ns_text).group(1)
         head = ("#" + "=" * 110 + "\n"

@@ -4,12 +4,12 @@
 # Base filter: 4-VERY-STRICT (gear: 5-UBER-STRICT), NeverSink's Filter 2 v1.0.3b (2026-12-25 1060872), MIT License, Copyright (c) 2026 NeverSink.
 # Install: put this file in %userprofile%/Documents/My Games/Path of Exile 2/, then in game:
 #          Escape > Options > UI > scroll down to Item Filter and pick it from the list.
-# Built 2026-12-27
+# Built 2027-01-02
 #==============================================================================================================
 
 #==============================================================================================================
-# INFERNAL ARMY STRICT RULES (made for Mads's level 75 character, 27 December 2026)
-# Orange = can beat what you wear. Star = build unique, diamond = damage upgrade, circle = defence upgrade.
+# INFERNAL ARMY STRICT RULES (made for Mads's level 75 character, 27 December 2026; prices 2027-01-02)
+# Gold = sells well. Orange = can beat what you wear. Star = build unique, diamond = damage upgrade, circle = defence upgrade.
 # Everything not matched here falls through to NeverSink's filter below.
 #==============================================================================================================
 
@@ -202,15 +202,206 @@ Show # Infernal Army: crafting base: Rattling Sceptre ilvl 78+
 	SetFontSize 36
 	SetBorderColor 255 112 40 200
 
-Hide # Infernal Army: magic jewels without the mods above
-	Rarity Normal Magic
-	Class == "Jewels"
-	BaseType == "Emerald" "Ruby" "Sapphire"
-	Corrupted False
-	AreaLevel >= 65
+Show # Infernal Army: Lineage support worth 1 divine or more (or too rare to have a price)
+	Class == "Skill Gems" "Support Gems"
+	BaseType == "Amanamu's Tithe" "Atalui's Bloodletting" "Atziri's Call" "Atziri's Communion" "Breachlord's Rift" "Dialla's Desire" "Dreamer's Knell" "Esh's Radiance" "Her Declaration" "Hyrri's Draw" "Khatal's Rejuvenation" "Lundara's Gale" "Medved's Felling" "Mórrigan's Insight" "Rakiata's Flow" "Rigwald's Ferocity" "Seraph's Heart" "Silas' Hunger" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Exodus" "Uhtred's Omen" "Uul-Netol's Embrace" "Vorana's Siege" "Xoph's Pyre" "Zerphi's Infamy"
+	SetFontSize 44
+	SetTextColor 30 20 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 205 60 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Star
+
+Show # Infernal Army: Lineage support worth 100 exalted or more
+	Class == "Skill Gems" "Support Gems"
+	BaseType == "Arbiter's Ignition" "Breachlord's Amalgam" "Esh's Prowess" "Garukhan's Resolve" "Greatwolf's Bane" "Sevira's Devotion" "Sione's Temper" "Uhtred's Rite"
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Hide # Infernal Army: cheaper Lineage supports and runeforged supports
+	Class == "Skill Gems" "Support Gems"
+	BaseType == "Ahn's Citadel" "Ailith's Chimes" "Arakaali's Lust" "Arbiter's Reach" "Arjun's Medal" "Atziri's Allure" "Atziri's Impatience" "Bhatair's Vengeance" "Cirel's Cultivation" "Daresso's Passion" "Darktongue's Reproach" "Doedre's Undoing" "Dominus' Grasp" "Einhar's Beastrite" "Eonyr's Thunder" "Guatelitzi's Ablation" "Hayoxi's Fulmination" "Helbrym's Hide" "Innocence's Ambition" "Ixchel's Torment" "Kalisa's Crescendo" "Kaom's Madness" "Kulemak's Dominion" "Kurgal's Leash" "Meginord's Pride" "Morgana's Tempest" "Ngamahu's Fire" "Oisín's Oath" "Olroth's Conviction" "Olroth's Hubris" "Paquate's Pact" "Prototype Seventeen" "Ratha's Assault" "Romira's Requital" "Sevira's Malice" "Sin's Lament" "Solerai's Spite" "Styrn's Ferocity" "Styrn's Mountain" "Tacati's Ire" "Tangmazu's Thurible" "Tasalio's Rhythm" "Tawhoa's Tending" "Tecrod's Revenge" "Trickster's Shard" "Tul's Avalanche" "Uhtred's Constellation" "Uruk's Smelting" "Varashta's Blessing" "Vilenta's Propulsion" "Viridi's Lead" "Vruun's Aftermath" "Vruun's Inevitability" "Xibaqua's Rending" "Zarokh's Refrain" "Zarokh's Revolt" "Concussive Runes" "Healing Runes" "Runeforged Blades" "Runic Extraction" "Runic Infusion" "Scouring Flame"
 	SetFontSize 18
 	SetBackgroundColor 20 20 0 0
 	DisableDropSound True
+
+Hide # Infernal Army: all other support gems
+	Class == "Support Gems"
+	SetFontSize 18
+	SetBackgroundColor 20 20 0 0
+	DisableDropSound True
+
+Hide # Infernal Army: uncut support gems
+	BaseType == "Uncut Support Gem"
+	SetFontSize 18
+	SetBackgroundColor 20 20 0 0
+	DisableDropSound True
+
+Show # Infernal Army: uncut spirit gem of a level that sells
+	BaseType == "Uncut Spirit Gem"
+	GemLevel 4
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: uncut spirit gem of a level that sells
+	BaseType == "Uncut Spirit Gem"
+	GemLevel 8
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: uncut spirit gem of a level that sells
+	BaseType == "Uncut Spirit Gem"
+	GemLevel 9
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: uncut spirit gem of a level that sells
+	BaseType == "Uncut Spirit Gem"
+	GemLevel 14
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: uncut spirit gem of a level that sells
+	BaseType == "Uncut Spirit Gem"
+	GemLevel 15
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: uncut spirit gem of a level that sells
+	BaseType == "Uncut Spirit Gem"
+	GemLevel 16
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: uncut spirit gem of a level that sells
+	BaseType == "Uncut Spirit Gem"
+	GemLevel 19
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: rune worth half a divine or more
+	BaseType == "Charging Rune"
+	SetFontSize 44
+	SetTextColor 30 20 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 205 60 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Star
+
+Show # Infernal Army: rune worth 5 exalted or more
+	BaseType == "Adept Rune" "Body Rune" "Iron Rune" "Lesser Body Rune" "Lesser Iron Rune" "Lesser Robust Rune" "Robust Rune" "Storm Rune"
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: essence worth about a divine
+	BaseType == "Lesser Essence of Ruin"
+	SetFontSize 44
+	SetTextColor 30 20 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 205 60 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Star
+
+Show # Infernal Army: unique base that can be worth 1 divine or more, identify it
+	Rarity Unique
+	BaseType == "Moulded Mitts" "Prismatic Ring" "Silk Robe" "Wide Belt"
+	SetFontSize 44
+	SetTextColor 30 20 0 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 255 205 60 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 0 Yellow Star
+
+Show # Infernal Army: white base to chance for a valuable unique
+	Mirrored False
+	Corrupted False
+	Rarity Normal
+	BaseType == "Leather Vest" "Tribal Mask" "Cursed Blade" "Vampiric Longsword" "Shrine Sceptre" "Prismatic Ring" "Stellar Amulet"
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: weapon with 135%+ physical damage on a good base
+	Mirrored False
+	Corrupted False
+	Identified True
+	Rarity Magic Rare
+	Class == "Bows" "Crossbows" "Spears" "Quarterstaves" "Talismans" "Two Hand Maces" "Two Hand Swords" "One Hand Maces" "One Hand Swords" "Daggers"
+	BaseType == "Abyssal Cuirass" "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Amphora Trap" "Ancestral Tiara" "Assassin Garb" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Chiming Staff" "Chronal Sceptre" "Cinquedea" "Conjurer Mantle" "Corsair Coat" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dark Blade" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dreaming Quarterstaff" "Dueling Wand" "Extravagant Crossbow" "Falconer's Jacket" "Flanged Mace" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Giant Maul" "Gladiatorial Helm" "Golden Targe" "Greatsword" "Grinning Mask" "Holy Longsword" "Honed Dagger" "Imperial Greathelm" "Jade Talisman" "Kalguuran Shortsword" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Masterwork Trap" "Mechanised Trap" "Messer" "Molten Shortsword" "Obliterator Bow" "Omen Sceptre" "Plate Piercer" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Slipstrike Vest" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Tyrant Blade" "Vile Robe" "Visceral Quiver" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle" "Acrid Wand" "Aegis Quarterstaff" "Akoyan Club" "Ancestral Sword" "Ancient Buckler" "Ancient Cuffs" "Apostle Leggings" "Ashbark Talisman" "Attuned Wand" "Austere Garb" "Barbed Bracers" "Baroque Targe" "Bolting Quarterstaff" "Cavalry Boots" "Champion Helm" "Charged Dirk" "Charmed Shoes" "Cinched Boots" "Commander Gauntlets" "Cryptic Helm" "Cultist Gauntlets" "Death Mantle" "Desert Cap" "Divine Crown" "Dragonscale Boots" "Elegant Crossbow" "Elegant Wraps" "Fang Talisman" "Faridun Mask" "Feathered Raiment" "Flexed Crossbow" "Flowing Raiment" "Fortified Hammer" "Fortress Sabatons" "Fortress Tower Shield" "Frigid Wand" "Fungal Talisman" "Gelid Staff" "Gemini Bow" "Gemini Crossbow" "Gleaming Cuffs" "Grand Bracers" "Grand Spear" "Guardian Bow" "Heavy Trap" "Hexed Blade" "Imperial Sword" "Infernal Crossbow" "Kamasan Tiara" "Khanda" "Lethal Trap" "Leyline Focus" "Luxurious Slippers" "Masked Greathelm" "Mortuary Sword" "Noble Sabatons" "Opulent Gloves" "Ornate Greaves" "Ornate Knife" "Ornate Mitts" "Ornate Plate" "Overclad Armour" "Paragon Greathelm" "Paralysing Staff" "Penetrating Quiver" "Quickslip Shoes" "Rambler Jacket" "Reaping Staff" "Regalia Longsword" "Rending Staff" "Ritual Dagger" "Sabre" "Sacramental Robe" "Sacred Focus" "Sacred Maul" "Saintly Crown" "Sandsworn Sandals" "Searing Wand" "Seastorm Mantle" "Shrine Sceptre" "Siphoning Wand" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Sorcerous Tiara" "Spectral Kris" "Spiked Spear" "Stalking Bracers" "Stalking Spear" "Stoic Sceptre" "Striking Quarterstaff" "Swiftstalker Coat" "Tawhoan Greatclub" "Temple Spear" "Thane Mail" "Thunder Talisman" "Torment Club" "Totemic Greatclub" "Toxic Quiver" "Trapper Hood" "Trarthan Cannon" "Umbral Garb" "Utzaal Cuirass" "Vaal Crest Shield" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Tower Shield" "Vaal Wraps" "Volant Quiver" "Voltaic Trap" "Warbow" "Warlock Leggings" "Woven Cap" "Wyrmscale Coat"
+	HasExplicitMod >=1 "Merciless" "Tyrannical" "Cruel"
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: amulet with +3 skill levels or 47+ Spirit
+	Mirrored False
+	Corrupted False
+	Identified True
+	Rarity Magic Rare
+	Class == "Amulets"
+	HasExplicitMod >=1 "of the Sorcerer" "of the Sharpshooter" "of Battle" "Countess'"
+	SetFontSize 38
+	SetTextColor 255 215 90 255
+	SetBorderColor 255 205 60 255
+	SetBackgroundColor 50 38 0 230
+	PlayEffect Yellow Temp
+	MinimapIcon 2 Yellow Circle
+
+Show # Infernal Army: crafting base: top wand, ilvl 81+ for the best spell mods
+	Mirrored False
+	Corrupted False
+	ItemLevel >= 81
+	Rarity Normal Magic
+	Class == "Wands"
+	BaseType == "Dueling Wand" "Galvanic Wand" "Withered Wand"
+	SetFontSize 36
+	SetBorderColor 255 112 40 200
 
 Hide # Infernal Army: waystones far below the map you are in
 	Class == "Waystones"

@@ -2,8 +2,9 @@
 (first matching block wins, a block with Continue only adds style).
 Run: python3 -I test_filter.py            the cases below
      python3 -I test_filter.py --compare  also counts how many rare base types each filter shows
+     python3 -I test_filter.py --prices   also lists the support gems hidden on purpose, with their prices
 """
-import os, re, sys
+import json, os, re, sys
 
 FILTERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "filters")
 STYLE = {"SetFontSize", "SetTextColor", "SetBorderColor", "SetBackgroundColor", "PlayAlertSound", "PlayEffect", "MinimapIcon",
@@ -83,7 +84,7 @@ CASES = [  # (what, item, shown?, by one of our rules?)
     ("top base ilvl 82, worth selling", R("Bows", "Warmonger Bow", ItemLevel=82), True, False),
     ("rare Sapphire", R("Jewels", "Sapphire"), True, True),
     ("rare Ruby jewel, worth selling", R("Jewels", "Ruby"), True, False),
-    ("magic Sapphire, one minion mod", dict(Class="Jewels", BaseType="Sapphire", Rarity="Magic", Identified=True, Mods=["Authoritative"]), False, True),
+    ("magic Sapphire, one minion mod", dict(Class="Jewels", BaseType="Sapphire", Rarity="Magic", Identified=True, Mods=["Authoritative"]), True, False),
     ("magic Sapphire, two minion mods", dict(Class="Jewels", BaseType="Sapphire", Rarity="Magic", Identified=True, Mods=["Authoritative", "of Gripping"]), True, True),
     ("magic sceptre +4 levels", dict(Class="Sceptres", BaseType="Rattling Sceptre", Rarity="Magic", Identified=True, Mods=["Slavedriver's"]), True, True),
     ("Bones of Ullr", dict(Class="Boots", BaseType="Lattice Sandals", Rarity="Unique"), True, True),
@@ -101,7 +102,52 @@ CASES = [  # (what, item, shown?, by one of our rules?)
     ("Djinn Barya", dict(Class="Trial Coins", BaseType="Djinn Barya", ItemLevel=78), True, False),
     ("white helmet", dict(Class="Helmets", BaseType="Archon Crown", Rarity="Normal"), False, False),
     ("unknown new item", C("Brand New Orb"), True, False),
+    # Mads, 2 January 2027: no support gems, and nothing valuable hidden.
+    ("uncut support gem", dict(BaseType="Uncut Support Gem", GemLevel=5), False, True),
+    ("uncut skill gem 20", dict(BaseType="Uncut Skill Gem", GemLevel=20), True, False),
+    ("uncut spirit gem 20", dict(BaseType="Uncut Spirit Gem", GemLevel=20), True, False),
+    ("runeforged support gem", dict(Class="Support Gems", BaseType="Healing Runes"), False, True),
+    ("runeforged skill gem", dict(Class="Skill Gems", BaseType="Grim Pillars"), True, False),
+    ("cheap Lineage support", dict(Class="Support Gems", BaseType="Uhtred's Crest of the Chalice"), False, True),
+    ("top Lineage support", dict(Class="Support Gems", BaseType="Atziri's Communion"), True, True),
+    ("Temporalis base", dict(Class="Body Armours", BaseType="Silk Robe", Rarity="Unique"), True, True),
+    ("Headhunter", dict(Class="Belts", BaseType="Heavy Belt", Rarity="Unique"), True, False),
+    ("white Heavy Belt", dict(Class="Belts", BaseType="Heavy Belt"), True, False),
+    ("white Stellar Amulet", dict(Class="Amulets", BaseType="Stellar Amulet"), True, True),
+    ("magic Stellar Amulet", dict(Class="Amulets", BaseType="Stellar Amulet", Rarity="Magic", Identified=True), False, False),
+    ("magic amulet +3 spells", dict(Class="Amulets", BaseType="Stellar Amulet", Rarity="Magic", Identified=True, Mods=["of the Sorcerer"]), True, True),
+    ("magic sword, 170% physical", dict(Class="One Hand Swords", BaseType="Dark Blade", Rarity="Magic", Identified=True, Mods=["Merciless"]), True, True),
+    ("magic sword, 50% physical", dict(Class="One Hand Swords", BaseType="Dark Blade", Rarity="Magic", Identified=True, Mods=["Serrated"]), False, False),
+    ("white top wand ilvl 81", dict(Class="Wands", BaseType="Galvanic Wand", ItemLevel=81), True, True),
+    ("white top base ilvl 82", dict(Class="Body Armours", BaseType="Vile Robe", ItemLevel=82), True, False),
 ]
+
+PRICE_FLOOR = 5  # exalted: anything dearer than this must be shown
+
+
+def price_check(blocks):
+    """Drop everything poe.ninja has a price for. Returns [(exalted, name, rule)] of what is hidden above PRICE_FLOOR."""
+    text = open(os.path.join(FILTERS, "..", "prices.js"), encoding="utf-8").read()
+    P = json.loads(re.search(r"PRICES=(\{.*\})", text, re.S).group(1))
+    ex, cls, hidden = P["div"]["ex"], {}, []
+    for b in blocks:
+        names = {k: v for k, _, _, v in b["conds"] if k in ("Class", "BaseType")}
+        if len(names) == 2 and len(names["Class"]) < 8:
+            for n in names["BaseType"]:
+                cls.setdefault(n, set()).update(names["Class"])
+    for n, price in P["items"].items():
+        m = re.match(r"(Uncut .*) \(Level (\d+)\)", n)
+        item = dict(BaseType=m.group(1), GemLevel=int(m.group(2))) if m else dict(BaseType=n)
+        res = [drop(blocks, Class=c, **item) for c in cls.get(n, [""])]
+        if price * ex >= PRICE_FLOOR and not any(s for s, _ in res):
+            hidden.append((price * ex, n, res[0][1]))
+    for n, rows in P["uniques"].items():
+        for base, price, _, corrupted in rows:
+            if not corrupted:
+                s, rule = drop(blocks, BaseType=base, Rarity="Unique")
+                if not s and price * ex >= PRICE_FLOOR:
+                    hidden.append((price * ex, n, rule))
+    return sorted(hidden, reverse=True)
 
 
 def main():
@@ -122,6 +168,15 @@ def main():
         for lvl in (70, 78, 80, 82):
             n = {f: sum(drop(load_[f], **R(cls_of(b), b, ItemLevel=lvl, AreaLevel=lvl))[0] for b in bases) for f in load_}
             print("item level %d: of %d rare base types" % (lvl, len(bases)), n)
+    hidden = price_check(strict)
+    gems = [h for h in hidden if "support" in h[2]]
+    for h in hidden:
+        if h not in gems or "--prices" in sys.argv:
+            print("%7.1f ex hidden: %s  (%s)" % h)
+    n = len(hidden) - len(gems)
+    dear = [h for h in gems if h[0] >= 100]
+    bad += n + len(dear)
+    print("prices: %d items worth %d+ exalted hidden, apart from %d support gems (dearest %.0f)" % (n, PRICE_FLOOR, len(gems), max([0] + [h[0] for h in gems])))
     print("%d cases, %d failed" % (len(CASES), bad))
     return bad
 
